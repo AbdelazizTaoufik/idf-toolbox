@@ -1,0 +1,16 @@
+{$APP_DOMAIN} {
+	root * public
+	encode zstd gzip
+	php_server
+	log {
+		output file /app/storage/logs/caddy-access.log
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+			}
+		}
+	}
+}
