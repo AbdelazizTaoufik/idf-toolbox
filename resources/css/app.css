@@ -22,4 +22,51 @@
   .rotate-y-180 {
     transform: rotateY(180deg);
   }
+
+  /* Shared entrance animation for list/card rows (Task 3). --stagger-delay
+     is set per-item via an inline style to cascade the entrance. */
+  @keyframes fade-slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-slide-in {
+    animation: fade-slide-in 300ms ease-out both;
+    animation-delay: calc(var(--stagger-delay, 0) * 60ms);
+  }
+
+  /* Fades Flowbite-driven modals (Task 5) without fighting their own
+     hidden-class toggle: display stays constant, only opacity/visibility
+     transition, and the combined selector out-specifies the bare .hidden
+     utility so no !important is needed. */
+  .modal-fade {
+    transition: opacity 200ms ease-in-out, visibility 200ms;
+  }
+  .modal-fade.hidden {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .modal-fade:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* .icon-morph-line is a placeholder: Task 7 puts this class on the
+     mobile hamburger-to-X icon's bars so this guard has something to
+     match. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-slide-in,
+    .modal-fade,
+    .icon-morph-line {
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
+    }
+  }
 }
