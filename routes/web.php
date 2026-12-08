@@ -86,6 +86,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/avatars/{filename}', [ProfileController::class, 'avatar'])->name('avatar');
+
 Route::middleware(['auth', 'verified'])->prefix('buecher')->group(function () {
     Route::get('/', [BookLoanController::class, 'index'])->name('book-loans.index');
     Route::get('/titles', [BookLoanController::class, 'titleSuggestions'])->name('book-loans.titles');

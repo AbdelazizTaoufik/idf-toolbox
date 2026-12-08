@@ -25,9 +25,13 @@
                 @endguest
 
                 @auth
-                    <span class="text-brand-100/90 font-medium">
+                    <button type="button"
+                            x-data=""
+                            x-on:click="$dispatch('open-modal', 'profile-edit')"
+                            class="flex items-center gap-2 text-brand-100/90 font-medium hover:text-white transition rounded-full focus:outline-none focus:ring-2 focus:ring-white/50">
+                        <x-avatar :user="Auth::user()" size="sm" />
                         {{ Auth::user()->name }}
-                    </span>
+                    </button>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -93,9 +97,13 @@
             @endguest
 
             @auth
-                <div class="font-medium text-center">
+                <button type="button"
+                        x-data=""
+                        x-on:click="$dispatch('open-modal', 'profile-edit')"
+                        class="flex items-center justify-center gap-2 font-medium w-full">
+                    <x-avatar :user="Auth::user()" size="sm" />
                     {{ Auth::user()->name }}
-                </div>
+                </button>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -107,6 +115,10 @@
             @endauth
         </div>
     </div>
+
+    @auth
+        <x-modals.profile-edit :user="Auth::user()" />
+    @endauth
 </nav>
 
 <script>

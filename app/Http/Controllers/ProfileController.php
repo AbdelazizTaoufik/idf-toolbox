@@ -3,14 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Services\AvatarStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProfileController extends Controller
 {
+    public function __construct(private AvatarStorage $avatars)
+    {
+    }
+
     /**
      * Display the user's profile form.
      */
@@ -26,15 +33,42 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $validated = $request->validated();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->name = trim($validated['first_name'].' '.($validated['last_name'] ?? ''));
+        $user->email = $validated['email'];
+
+        if ($request->boolean('remove_avatar')) {
+            $this->avatars->delete($user->avatar);
+            $user->avatar = null;
         }
 
-        $request->user()->save();
+        if ($request->hasFile('avatar')) {
+            $this->avatars->delete($user->avatar);
+            $user->avatar = $this->avatars->store($request->file('avatar'));
+        }
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        return Redirect::back()->with('status', 'profile-updated');
+    }
+
+    /**
+     * Serve an avatar image. Public (no auth required) so avatars can be
+     * shown anywhere in the app without depending on the storage symlink.
+     */
+    public function avatar(string $filename): StreamedResponse
+    {
+        $path = 'avatars/'.basename($filename);
+
+        abort_unless(Storage::disk('public')->exists($path), 404);
+
+        return Storage::disk('public')->response($path);
     }
 
     /**

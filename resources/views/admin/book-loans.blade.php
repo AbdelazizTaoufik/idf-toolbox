@@ -40,7 +40,10 @@
             @forelse($userGroups as $group)
                 <details class="group bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
                     <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between">
-                        <span class="font-medium text-stone-900 dark:text-white">{{ $group['user']->name }}</span>
+                        <span class="flex items-center gap-3 font-medium text-stone-900 dark:text-white">
+                            <x-avatar :user="$group['user']" size="sm" />
+                            {{ $group['user']->name }}
+                        </span>
                         <span class="flex items-center gap-3">
                             <span class="px-3 py-1 bg-brand-100 dark:bg-wine-900/50 text-brand-800 dark:text-wine-200 rounded-full text-xs font-semibold">
                                 {{ $group['loans']->count() }} {{ $group['loans']->count() === 1 ? 'Buch' : 'Bücher' }}

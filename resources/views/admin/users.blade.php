@@ -94,7 +94,10 @@
                         @forelse($users as $user)
                             <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition">
                                 <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">
-                                    {{ $user->name }}
+                                    <div class="flex items-center gap-3">
+                                        <x-avatar :user="$user" size="sm" />
+                                        {{ $user->name }}
+                                    </div>
                                 </td>
                                 <td class="px-4 py-4 text-stone-600 dark:text-stone-400">
                                     {{ $user->email }}
