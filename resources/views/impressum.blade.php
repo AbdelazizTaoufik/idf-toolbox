@@ -1,6 +1,6 @@
 <x-layout title="Impressum">
     <div class="max-w-3xl mx-auto px-4 py-16">
-        <div class="bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-6 md:p-12">
+        <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-6 md:p-12">
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-2">
                 Impressum
             </h1>
@@ -21,21 +21,21 @@
 
                 <section>
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">Kontakt</h2>
-                    <p>E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-brand-300 hover:underline">info@islamischedenkfabrik.de</a></p>
+                    <p>E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-wine-300 hover:underline">info@islamischedenkfabrik.de</a></p>
                 </section>
 
                 <section>
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">Registereintrag</h2>
                     <p>Eintragung im Vereinsregister</p>
                     <p>Registergericht: Amtsgericht Krefeld</p>
-                    <p>Registernummer: <span class="bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 px-2 py-0.5 rounded-full font-medium">[wird nachgetragen]</span></p>
+                    <p>Registernummer: <span class="bg-brand-50 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 px-2 py-0.5 rounded-full font-medium">[wird nachgetragen]</span></p>
                 </section>
 
                 <section>
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">EU-Streitschlichtung</h2>
                     <p>
                         Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
-                        <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-300 hover:underline">https://ec.europa.eu/consumers/odr/</a>.
+                        <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" class="text-brand-600 dark:text-wine-300 hover:underline">https://ec.europa.eu/consumers/odr/</a>.
                         Unsere E-Mail-Adresse finden Sie oben im Impressum. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
                     </p>
                 </section>

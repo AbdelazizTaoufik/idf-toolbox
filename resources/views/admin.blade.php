@@ -2,7 +2,7 @@
     <div class="flex flex-col items-center justify-center py-16 px-4">
         @php $user = auth()->user(); @endphp
         <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-sm font-semibold">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 text-sm font-semibold">
                 Admin-Bereich
             </span>
             <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white">

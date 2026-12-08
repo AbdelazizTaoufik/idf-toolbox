@@ -35,7 +35,7 @@
             :style="'height: ' + height + 'px; transition: transform 500ms ease-in-out, height 500ms ease-in-out;'"
         >
             {{-- Vorderseite: Anmelden --}}
-            <section x-ref="loginFace" class="absolute inset-x-0 top-0 backface-hidden bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-8 space-y-6">
+            <section x-ref="loginFace" class="absolute inset-x-0 top-0 backface-hidden bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 space-y-6">
                 <div class="text-center">
                     <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Anmelden
@@ -70,14 +70,14 @@
                     </div>
 
                     <div class="flex items-center">
-                        <input id="remember_me" type="checkbox" class="h-4 w-4 rounded text-brand-600 dark:text-brand-500 dark:bg-stone-800 border-stone-300 dark:border-stone-600 focus:ring-brand-400 dark:focus:ring-brand-400 dark:focus:ring-offset-stone-800" name="remember">
+                        <input id="remember_me" type="checkbox" class="h-4 w-4 rounded text-brand-600 dark:text-wine-500 dark:bg-night-900 border-stone-300 dark:border-night-600 focus:ring-brand-400 dark:focus:ring-wine-400 dark:focus:ring-wine-400 dark:focus:ring-offset-night-900" name="remember">
                         <label for="remember_me" class="ml-2 block text-sm text-stone-700 dark:text-stone-300">
                             Anmeldedaten merken
                         </label>
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-warm transition">
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-500 dark:hover:bg-wine-500 text-white font-semibold shadow-warm transition">
                             Anmelden
                         </button>
                     </div>
@@ -85,7 +85,7 @@
                     <div class="text-center">
                         <p class="text-sm text-stone-600 dark:text-stone-300">
                             Noch kein Konto?
-                            <a href="{{ route('register') }}" @click.prevent="toggle('register')" class="text-brand-600 dark:text-brand-300 hover:underline font-medium">
+                            <a href="{{ route('register') }}" @click.prevent="toggle('register')" class="text-brand-600 dark:text-wine-300 hover:underline font-medium">
                                 Jetzt registrieren
                             </a>
                         </p>
@@ -94,7 +94,7 @@
             </section>
 
             {{-- Rückseite: Registrieren --}}
-            <section x-ref="registerFace" class="absolute inset-x-0 top-0 rotate-y-180 backface-hidden bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-8 space-y-6">
+            <section x-ref="registerFace" class="absolute inset-x-0 top-0 rotate-y-180 backface-hidden bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 space-y-6">
                 <div class="text-center">
                     <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Registrieren
@@ -148,7 +148,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-warm transition">
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-500 dark:hover:bg-wine-500 text-white font-semibold shadow-warm transition">
                             Registrieren
                         </button>
                     </div>
@@ -156,7 +156,7 @@
                     <div class="text-center">
                         <p class="text-sm text-stone-600 dark:text-stone-300">
                             Bereits registriert?
-                            <a href="{{ route('login') }}" @click.prevent="toggle('login')" class="text-brand-600 dark:text-brand-300 hover:underline font-medium">
+                            <a href="{{ route('login') }}" @click.prevent="toggle('login')" class="text-brand-600 dark:text-wine-300 hover:underline font-medium">
                                 Hier anmelden
                             </a>
                         </p>

@@ -33,7 +33,7 @@
                     <p class="text-sm mt-2 text-stone-800 dark:text-stone-200">
                         Ihre E-Mail-Adresse ist nicht bestätigt.
 
-                        <button form="send-verification" class="underline text-sm text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 dark:focus:ring-offset-stone-800">
+                        <button form="send-verification" class="underline text-sm text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 dark:focus:ring-offset-night-900">
                             Klicken Sie hier, um die Bestätigungs-E-Mail erneut zu senden.
                         </button>
                     </p>

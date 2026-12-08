@@ -23,7 +23,7 @@
 
         @vite(['resources/css/app.css','resources/js/app.js'])
     </head>
-    <body class="min-h-screen flex flex-col bg-stone-50 dark:bg-brand-950 text-stone-800 dark:text-stone-200 font-sans antialiased">
+    <body class="min-h-screen flex flex-col bg-stone-50 dark:bg-night-950 text-stone-800 dark:text-stone-200 font-sans antialiased">
         <x-navbar/>
 
         <main class="flex-1">

@@ -1,6 +1,6 @@
 <x-layout title="Datenschutzerklärung">
     <div class="max-w-3xl mx-auto px-4 py-16">
-        <div class="bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-6 md:p-12">
+        <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-6 md:p-12">
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-8">
                 Datenschutzerklärung
             </h1>
@@ -10,7 +10,7 @@
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">1. Verantwortlicher</h2>
                     <p>
                         Islamische Denkfabrik e.V., Gladbacher Str. 127, 47805 Krefeld, vertreten durch Merdan Kilic,
-                        E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-brand-300 hover:underline">info@islamischedenkfabrik.de</a>
+                        E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-wine-300 hover:underline">info@islamischedenkfabrik.de</a>
                     </p>
                 </section>
 
@@ -29,7 +29,7 @@
                             Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO), zuständig ist:
                             Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW),
                             Kavalleriestr. 2–4, 40213 Düsseldorf,
-                            <a href="mailto:poststelle@ldi.nrw.de" class="text-brand-600 dark:text-brand-300 hover:underline">poststelle@ldi.nrw.de</a>
+                            <a href="mailto:poststelle@ldi.nrw.de" class="text-brand-600 dark:text-wine-300 hover:underline">poststelle@ldi.nrw.de</a>
                         </li>
                     </ul>
                 </section>
@@ -38,9 +38,9 @@
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">3. Hosting und Server-Logfiles</h2>
                     <p>
                         Beim Aufruf dieser Website erhebt unser Hosting-Provider automatisch Informationen in sogenannten Server-Logfiles, die Ihr Browser übermittelt (IP-Adresse, Datum/Uhrzeit der Anfrage, aufgerufene Seite, Browsertyp, Referrer-URL). Diese Daten dienen der technischen Bereitstellung und Sicherheit der Website und werden nach
-                        <span class="bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 px-2 py-0.5 rounded-full font-medium">[Frist wird nachgetragen]</span>
+                        <span class="bg-brand-50 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 px-2 py-0.5 rounded-full font-medium">[Frist wird nachgetragen]</span>
                         gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an sicherem und funktionsfähigem Betrieb). Hosting-Anbieter:
-                        <span class="bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 px-2 py-0.5 rounded-full font-medium">[wird nachgetragen]</span>.
+                        <span class="bg-brand-50 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 px-2 py-0.5 rounded-full font-medium">[wird nachgetragen]</span>.
                     </p>
                 </section>
 
@@ -76,8 +76,8 @@
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">8. Weitergabe von Daten</h2>
                     <p>
                         Eine Übermittlung Ihrer Daten an Dritte erfolgt nicht, außer an:
-                        <span class="bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 px-2 py-0.5 rounded-full font-medium">[Hosting-Provider wird nachgetragen]</span>,
-                        <span class="bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 px-2 py-0.5 rounded-full font-medium">[E-Mail-/SMTP-Versanddienstleister wird nachgetragen]</span>,
+                        <span class="bg-brand-50 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 px-2 py-0.5 rounded-full font-medium">[Hosting-Provider wird nachgetragen]</span>,
+                        <span class="bg-brand-50 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 px-2 py-0.5 rounded-full font-medium">[E-Mail-/SMTP-Versanddienstleister wird nachgetragen]</span>,
                         sowie soweit gesetzlich vorgeschrieben oder zur Rechtsverfolgung erforderlich. Mit allen externen Dienstleistern, die im Auftrag Daten verarbeiten, wurde ein Auftragsverarbeitungsvertrag (Art. 28 DSGVO) geschlossen.
                     </p>
                 </section>

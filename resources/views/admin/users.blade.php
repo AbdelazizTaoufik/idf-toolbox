@@ -3,7 +3,7 @@
         <!-- Zurück zum Admin -->
         <div class="mb-6">
             <a href="{{ route('admin.view') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-stone-800 dark:text-stone-300 dark:border-stone-600 dark:hover:bg-stone-700 dark:hover:text-white">
+               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 Zurück zur Admin-Seite
             </a>
@@ -12,12 +12,12 @@
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Benutzerverwaltung</h1>
 
         <!-- Filter & Suche -->
-        <form method="GET" action="{{ route('admin.users.index') }}" class="bg-white dark:bg-stone-800 rounded-2xl shadow-warm border border-stone-100 dark:border-stone-700 p-6 mb-8">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                 <!-- Suche -->
                 <div class="lg:col-span-2">
                     <label for="search" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Suche (Name, E-Mail)</label>
-                    <input type="text" name="search" id="search" list="user-search-suggestions" value="{{ request('search') }}" placeholder="Suchen..." autocomplete="off" class="w-full px-4 py-2 border border-stone-200 dark:border-stone-600 rounded-xl bg-stone-50 dark:bg-stone-700 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="text" name="search" id="search" list="user-search-suggestions" value="{{ request('search') }}" placeholder="Suchen..." autocomplete="off" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
                     <datalist id="user-search-suggestions">
                         @foreach($searchSuggestions as $suggestion)
                             <option value="{{ $suggestion }}">
@@ -28,7 +28,7 @@
                 <!-- Filter: Admin -->
                 <div>
                     <label for="is_admin" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Rolle</label>
-                    <select name="is_admin" id="is_admin" class="w-full px-4 py-2 border border-stone-200 dark:border-stone-600 rounded-xl bg-stone-50 dark:bg-stone-700 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <select name="is_admin" id="is_admin" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
                         <option value="">Alle Rollen</option>
                         <option value="1" {{ request('is_admin') === '1' ? 'selected' : '' }}>Admin</option>
                         <option value="0" {{ request('is_admin') === '0' ? 'selected' : '' }}>Benutzer</option>
@@ -38,7 +38,7 @@
                 <!-- Filter: Status -->
                 <div>
                     <label for="status" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Status</label>
-                    <select name="status" id="status" class="w-full px-4 py-2 border border-stone-200 dark:border-stone-600 rounded-xl bg-stone-50 dark:bg-stone-700 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <select name="status" id="status" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
                         <option value="">Alle Status</option>
                         <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Aktiviert</option>
                         <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inaktiv</option>
@@ -48,7 +48,7 @@
                 <!-- Per Page -->
                 <div>
                     <label for="per_page" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Anzeigen</label>
-                    <select name="per_page" id="per_page" class="w-full px-4 py-2 border border-stone-200 dark:border-stone-600 rounded-xl bg-stone-50 dark:bg-stone-700 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <select name="per_page" id="per_page" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
                         <option value="5" {{ request('per_page') == 5 ? 'selected' : '' }}>5</option>
                         <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10</option>
                         <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
@@ -57,8 +57,8 @@
             </div>
 
             <div class="flex justify-end gap-2 mt-4">
-                <a href="{{ route('admin.users.index') }}" class="px-4 py-2 bg-stone-200 dark:bg-stone-600 text-stone-700 dark:text-white rounded-full hover:bg-stone-300 dark:hover:bg-stone-500 transition duration-300 font-medium">Zurücksetzen</a>
-                <button type="submit" class="px-6 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full transition duration-300 font-medium">Filtern</button>
+                <a href="{{ route('admin.users.index') }}" class="px-4 py-2 bg-stone-200 dark:bg-night-600 text-stone-700 dark:text-white rounded-full hover:bg-stone-300 dark:hover:bg-stone-500 transition duration-300 font-medium">Zurücksetzen</a>
+                <button type="submit" class="px-6 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white rounded-full transition duration-300 font-medium">Filtern</button>
             </div>
         </form>
 
@@ -76,10 +76,10 @@
             </div>
         @endif
 
-        <div class="bg-white dark:bg-stone-800 rounded-2xl shadow-warm border border-stone-100 dark:border-stone-700 overflow-hidden mb-8">
+        <div class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden mb-8">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 border-b-2 border-brand-200 dark:border-brand-800">
+                    <thead class="bg-brand-50 dark:bg-wine-900/30 text-brand-800 dark:text-wine-200 border-b-2 border-brand-200 dark:border-wine-800">
                         <tr>
                             <th class="px-4 py-3 text-left font-semibold">Name</th>
                             <th class="px-4 py-3 text-left font-semibold">E-Mail</th>
@@ -90,9 +90,9 @@
                             <th class="px-4 py-3 text-center font-semibold">Aktionen</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-stone-100 dark:divide-stone-700">
+                    <tbody class="divide-y divide-stone-100 dark:divide-night-700">
                         @forelse($users as $user)
-                            <tr class="hover:bg-stone-50 dark:hover:bg-stone-700/50 transition">
+                            <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition">
                                 <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">
                                     {{ $user->name }}
                                 </td>
@@ -117,7 +117,7 @@
                                     @if($user->is_admin)
                                         <span class="inline-block px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 text-xs font-semibold rounded-full">Ja</span>
                                     @else
-                                        <span class="inline-block px-2 py-1 bg-stone-100 dark:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold rounded-full">Nein</span>
+                                        <span class="inline-block px-2 py-1 bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-300 text-xs font-semibold rounded-full">Nein</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-4">
@@ -127,7 +127,7 @@
                                                 <form action="{{ route('admin.users.toggle-module', $user) }}" method="POST">
                                                     @csrf
                                                     <input type="hidden" name="module" value="{{ $module->key }}">
-                                                    <button type="submit" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full transition {{ $user->adminModules->contains('key', $module->key) ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 hover:bg-green-200 dark:hover:bg-green-800' : 'bg-stone-100 dark:bg-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-600' }}" title="{{ $module->label }} {{ $user->adminModules->contains('key', $module->key) ? 'entziehen' : 'zuweisen' }}">
+                                                    <button type="submit" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full transition {{ $user->adminModules->contains('key', $module->key) ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 hover:bg-green-200 dark:hover:bg-green-800' : 'bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-night-600' }}" title="{{ $module->label }} {{ $user->adminModules->contains('key', $module->key) ? 'entziehen' : 'zuweisen' }}">
                                                         {{ $module->label }}
                                                     </button>
                                                 </form>

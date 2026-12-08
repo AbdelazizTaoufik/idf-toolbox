@@ -2,7 +2,7 @@
     <div class="max-w-screen-xl mx-auto px-4 py-16">
         <div class="mb-6">
             <a href="{{ route('welcome') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-stone-800 dark:text-stone-300 dark:border-stone-600 dark:hover:bg-stone-700 dark:hover:text-white">
+               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 Zurück zur Startseite
             </a>
@@ -19,15 +19,15 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
             @foreach($weekdays as $key => $label)
-                <div class="bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 overflow-hidden flex flex-col">
-                    <div class="bg-brand-600 text-white text-center font-semibold py-3">
+                <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden flex flex-col">
+                    <div class="bg-brand-600 dark:bg-wine-600 text-white text-center font-semibold py-3">
                         {{ $label }}
                     </div>
                     <div class="p-3 flex-1 flex flex-col gap-3">
                         @forelse($meetingGroups->get($key, collect()) as $group)
-                            <div class="rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-900 p-3">
+                            <div class="rounded-2xl bg-brand-50 dark:bg-wine-900/30 border border-brand-100 dark:border-wine-900 p-3">
                                 @if($group->time)
-                                    <p class="text-sm font-bold text-brand-700 dark:text-brand-300">{{ $group->time->format('H:i') }} Uhr</p>
+                                    <p class="text-sm font-bold text-brand-700 dark:text-wine-300">{{ $group->time->format('H:i') }} Uhr</p>
                                 @endif
                                 <p class="font-semibold text-stone-900 dark:text-white">{{ $group->name }}</p>
                                 @if($group->description)
@@ -47,9 +47,9 @@
                 <h2 class="text-xl font-bold text-stone-900 dark:text-white mb-4">Ohne festen Wochentag</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach($meetingGroups->get('', collect()) as $group)
-                        <div class="rounded-2xl bg-white dark:bg-stone-800 shadow-warm border border-stone-100 dark:border-stone-700 p-4">
+                        <div class="rounded-2xl bg-white dark:bg-night-900 shadow-warm border border-stone-100 dark:border-night-700 p-4">
                             @if($group->time)
-                                <p class="text-sm font-bold text-brand-700 dark:text-brand-300">{{ $group->time->format('H:i') }} Uhr</p>
+                                <p class="text-sm font-bold text-brand-700 dark:text-wine-300">{{ $group->time->format('H:i') }} Uhr</p>
                             @endif
                             <p class="font-semibold text-stone-900 dark:text-white">{{ $group->name }}</p>
                             @if($group->description)

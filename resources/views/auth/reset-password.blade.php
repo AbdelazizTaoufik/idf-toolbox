@@ -1,7 +1,7 @@
 <x-layout title="Passwort zurücksetzen">
     <div class="flex-1 flex items-center justify-center py-16 px-4">
         <div class="w-full max-w-md">
-            <section class="bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-8 space-y-6">
+            <section class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 space-y-6">
                 <div class="text-center">
                     <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Passwort zurücksetzen
@@ -40,7 +40,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-warm transition">
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-500 dark:hover:bg-wine-500 text-white font-semibold shadow-warm transition">
                             Passwort zurücksetzen
                         </button>
                     </div>

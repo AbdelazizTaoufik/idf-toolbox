@@ -5,19 +5,19 @@
                 Profil
             </h2>
 
-            <div class="p-6 sm:p-8 bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700">
+            <div class="p-6 sm:p-8 bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700">
                 <div class="max-w-xl">
                     @include('profile.partials.update-profile-information-form')
                 </div>
             </div>
 
-            <div class="p-6 sm:p-8 bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700">
+            <div class="p-6 sm:p-8 bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700">
                 <div class="max-w-xl">
                     @include('profile.partials.update-password-form')
                 </div>
             </div>
 
-            <div class="p-6 sm:p-8 bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700">
+            <div class="p-6 sm:p-8 bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700">
                 <div class="max-w-xl">
                     @include('profile.partials.delete-user-form')
                 </div>
