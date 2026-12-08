@@ -4,7 +4,11 @@ import Alpine from 'alpinejs';
 
 import 'flowbite';
 
+import { openProfileModalMorph, closeProfileModalMorph } from './profile-modal-morph';
+
 window.Alpine = Alpine;
+window.openProfileModalMorph = openProfileModalMorph;
+window.closeProfileModalMorph = closeProfileModalMorph;
 
 Alpine.start();
 

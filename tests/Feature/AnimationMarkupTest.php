@@ -162,4 +162,40 @@ class AnimationMarkupTest extends TestCase
         $response->assertSee('x-transition:enter', false);
         $response->assertSee(':aria-expanded', false);
     }
+
+    public function test_navbar_has_view_transition_anchors(): void
+    {
+        $user = \App\Models\User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertOk();
+        // both desktop and mobile trigger buttons call the morph helper
+        $this->assertSame(2, substr_count($response->getContent(), 'openProfileModalMorph'));
+        // 2 on the navbar buttons + 1 inside the modal itself (added in Step 6) = 3
+        $this->assertSame(3, substr_count($response->getContent(), 'data-vt="profile-avatar"'));
+        $this->assertSame(3, substr_count($response->getContent(), 'data-vt="profile-name"'));
+    }
+
+    public function test_profile_modal_close_button_uses_morph_close(): void
+    {
+        $user = \App\Models\User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertOk();
+        $response->assertSee('closeProfileModalMorph', false);
+    }
+
+    public function test_profile_modal_has_view_transition_anchors(): void
+    {
+        $user = \App\Models\User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertOk();
+        // 2 on the navbar buttons + 1 inside the modal each
+        $this->assertSame(3, substr_count($response->getContent(), 'data-vt="profile-avatar"'));
+        $this->assertSame(3, substr_count($response->getContent(), 'data-vt="profile-name"'));
+    }
 }

@@ -35,7 +35,7 @@
             <input type="hidden" name="remove_avatar" :value="removeAvatar ? 1 : 0">
 
             <div class="flex items-center gap-4">
-                <div class="h-28 w-28 shrink-0">
+                <div class="h-28 w-28 shrink-0" data-vt="profile-avatar">
                     <img x-show="preview" :src="preview" class="h-28 w-28 rounded-full object-cover">
                     <img x-show="!preview && selectedPreset" :src="presetUrl(selectedPreset)" class="h-28 w-28 rounded-full object-cover">
                     <div x-show="!preview && !selectedPreset">
@@ -77,7 +77,7 @@
             </div>
         </div>
 
-        <div>
+        <div data-vt="profile-name">
             <x-input-label for="name" value="Name" />
             <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
             <x-input-error class="mt-2" :messages="$errors->profileUpdate->get('name')" />
@@ -87,7 +87,7 @@
             <x-primary-button>Speichern</x-primary-button>
 
             @if ($closable ?? false)
-                <x-secondary-button type="button" x-data="" x-on:click="$dispatch('close')">
+                <x-secondary-button type="button" x-data="" x-on:click="closeProfileModalMorph()">
                     Schließen
                 </x-secondary-button>
             @endif
