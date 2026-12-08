@@ -121,4 +121,34 @@ class AnimationMarkupTest extends TestCase
         $this->assertStringContainsString('modal-fade', \Illuminate\Support\Facades\Blade::render('<x-modals.photo id="1" title="x" src="x" />'));
         $this->assertStringContainsString('modal-fade', view('components.modals.information', ['id' => 1, 'title' => 'x', 'text' => 'x'])->render());
     }
+
+    public function test_meeting_group_edit_modal_uses_shared_modal_component(): void
+    {
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $admin->adminModules()->attach(\App\Models\AdminModule::where('key', \App\Models\AdminModule::MEETING_GROUPS)->firstOrFail());
+        \App\Models\MeetingGroup::create(['name' => 'Test Gruppe']);
+
+        $response = $this->actingAs($admin)->get('/admin/meeting-groups');
+
+        $response->assertOk();
+        // this button sits in a plain onclick="" attribute, outside any Alpine
+        // scope, so it dispatches via vanilla CustomEvent rather than Alpine's
+        // $dispatch() magic (which isn't reachable there)
+        $response->assertSee("new CustomEvent('open-modal', { detail: 'meeting-group-edit'", false);
+        $response->assertDontSee('data-modal-target="editModal"', false);
+    }
+
+    public function test_edit_buttons_carry_each_rows_own_data(): void
+    {
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $admin->adminModules()->attach(\App\Models\AdminModule::where('key', \App\Models\AdminModule::MEETING_GROUPS)->firstOrFail());
+        $a = \App\Models\MeetingGroup::create(['name' => 'Gruppe A', 'weekday' => 'monday']);
+        $b = \App\Models\MeetingGroup::create(['name' => 'Gruppe B', 'weekday' => 'friday']);
+
+        $response = $this->actingAs($admin)->get('/admin/meeting-groups');
+
+        $response->assertOk();
+        $response->assertSee("editGroup('{$a->id}', 'Gruppe A'", false);
+        $response->assertSee("editGroup('{$b->id}', 'Gruppe B'", false);
+    }
 }
