@@ -2,9 +2,12 @@
     "private": true,
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "generate:avatars": "node scripts/generate-avatar-presets.mjs"
     },
     "devDependencies": {
+        "@dicebear/collection": "^9.4.2",
+        "@dicebear/core": "^9.4.3",
         "@tailwindcss/forms": "^0.5.2",
         "alpinejs": "^3.4.2",
         "autoprefixer": "^10.4.2",

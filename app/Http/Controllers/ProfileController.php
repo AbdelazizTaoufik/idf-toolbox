@@ -38,14 +38,18 @@ class ProfileController extends Controller
 
         $user->name = $validated['name'];
 
-        if ($request->boolean('remove_avatar')) {
+        if ($request->filled('avatar_preset')) {
             $this->avatars->delete($user->avatar);
             $user->avatar = null;
-        }
-
-        if ($request->hasFile('avatar')) {
+            $user->avatar_preset = (int) $validated['avatar_preset'];
+        } elseif ($request->hasFile('avatar')) {
             $this->avatars->delete($user->avatar);
             $user->avatar = $this->avatars->store($request->file('avatar'));
+            $user->avatar_preset = null;
+        } elseif ($request->boolean('remove_avatar')) {
+            $this->avatars->delete($user->avatar);
+            $user->avatar = null;
+            $user->avatar_preset = null;
         }
 
         $user->save();

@@ -15,6 +15,23 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
+     * Preset profile picture ids (see public/images/avatars/preset-{id}.svg),
+     * mapped to their display label.
+     *
+     * @var array<int, string>
+     */
+    public const AVATAR_PRESETS = [
+        1 => 'Standard',
+        2 => 'Kopftuch',
+        3 => 'Vollbart',
+        4 => 'Schnurrbart',
+        5 => 'Mütze',
+        6 => 'Brille',
+        7 => 'Sonnenbrille',
+        8 => 'Neutral',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -25,6 +42,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'is_admin',
         'avatar',
+        'avatar_preset',
     ];
 
     /**
@@ -62,6 +80,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getAvatarUrlAttribute(): ?string
     {
+        if ($this->avatar_preset) {
+            return asset("images/avatars/preset-{$this->avatar_preset}.svg");
+        }
+
         return $this->avatar ? route('avatar', basename($this->avatar)) : null;
     }
 
