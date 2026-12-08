@@ -25,6 +25,23 @@ class BookLoanController extends Controller
         return view('book-loans-index', compact('bookLoans'));
     }
 
+    public function titleSuggestions(Request $request)
+    {
+        $search = trim((string) $request->input('q', ''));
+
+        if ($search === '') {
+            return response()->json([]);
+        }
+
+        $titles = BookLoan::where('title', 'like', '%' . $search . '%')
+            ->orderBy('title')
+            ->distinct()
+            ->limit(8)
+            ->pluck('title');
+
+        return response()->json($titles);
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
