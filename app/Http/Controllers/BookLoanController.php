@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\BookLoanPhotoStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class BookLoanController extends Controller
@@ -50,13 +51,26 @@ class BookLoanController extends Controller
             'photo' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
         ]);
 
-        BookLoan::create([
-            'user_id' => Auth::id(),
-            'title' => $validated['title'],
-            'note' => $validated['note'] ?? null,
-            'loan_photo_path' => $this->photoStorage->store($request->file('photo')),
-            'loaned_at' => now(),
-        ]);
+        $lock = Cache::lock('book-loan-store:' . Auth::id(), 10);
+
+        if (! $lock->get()) {
+            // A previous submission from the same user is still being processed
+            // (e.g. a double click) - treat this as a no-op instead of creating a duplicate loan.
+            return redirect()->route('book-loans.index')
+                ->with('success', 'Buch wurde erfolgreich als ausgeliehen vermerkt.');
+        }
+
+        try {
+            BookLoan::create([
+                'user_id' => Auth::id(),
+                'title' => $validated['title'],
+                'note' => $validated['note'] ?? null,
+                'loan_photo_path' => $this->photoStorage->store($request->file('photo')),
+                'loaned_at' => now(),
+            ]);
+        } finally {
+            $lock->release();
+        }
 
         return redirect()->route('book-loans.index')
             ->with('success', 'Buch wurde erfolgreich als ausgeliehen vermerkt.');

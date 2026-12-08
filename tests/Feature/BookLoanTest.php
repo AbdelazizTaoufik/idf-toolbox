@@ -5,11 +5,53 @@ namespace Tests\Feature;
 use App\Models\BookLoan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class BookLoanTest extends TestCase
 {
     use DatabaseTransactions;
+
+    public function test_store_creates_a_book_loan_for_the_authenticated_user()
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $countBefore = BookLoan::count();
+
+        $response = $this->actingAs($user)->post('/buecher', [
+            'title' => 'Ein echtes Buch',
+            'note' => 'Testnotiz',
+            'photo' => UploadedFile::fake()->image('cover.jpg'),
+        ]);
+
+        $response->assertRedirect(route('book-loans.index'));
+        $this->assertSame($countBefore + 1, BookLoan::count());
+        $this->assertDatabaseHas('book_loans', ['user_id' => $user->id, 'title' => 'Ein echtes Buch']);
+    }
+
+    public function test_store_ignores_duplicate_submission_while_previous_request_is_still_in_flight()
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $countBefore = BookLoan::count();
+
+        $lock = Cache::lock('book-loan-store:' . $user->id, 10);
+        $lock->get();
+
+        try {
+            $response = $this->actingAs($user)->post('/buecher', [
+                'title' => 'Doppelt geklickt',
+                'photo' => UploadedFile::fake()->image('cover.jpg'),
+            ]);
+
+            $response->assertRedirect(route('book-loans.index'));
+            $this->assertSame($countBefore, BookLoan::count());
+        } finally {
+            $lock->release();
+        }
+    }
 
     public function test_index_page_renders_lend_button_and_photo_instruction()
     {

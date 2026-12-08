@@ -28,7 +28,8 @@
                     title: @js(old('title', '')),
                     suggestions: [],
                     showSuggestions: false,
-                    open() { this.show = true; this.step = 1; this.$nextTick(() => this.$refs.titleInput.focus()); },
+                    submitting: false,
+                    open() { this.show = true; this.step = 1; this.submitting = false; this.$nextTick(() => this.$refs.titleInput.focus()); },
                     cancel() {
                         if (this.title.trim() !== '' || this.$refs.note.value.trim() !== '') {
                             if (!confirm('Eingaben verwerfen?')) return;
@@ -82,13 +83,14 @@
                         <button
                             type="button"
                             x-on:click="cancel()"
+                            x-show="!submitting"
                             aria-label="Abbrechen"
                             class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 text-white z-10"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
 
-                        <form action="{{ route('book-loans.store') }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('book-loans.store') }}" method="POST" enctype="multipart/form-data" x-on:submit="submitting = true">
                             @csrf
 
                             <div class="p-6 pb-4">
@@ -218,7 +220,8 @@
                                     type="button"
                                     x-show="step === 2"
                                     x-on:click="step = 1"
-                                    class="mr-auto inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-stone-700 border border-stone-200 dark:border-stone-600 rounded-full hover:bg-stone-100 dark:hover:bg-stone-600 whitespace-nowrap"
+                                    :disabled="submitting"
+                                    class="mr-auto inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-stone-700 border border-stone-200 dark:border-stone-600 rounded-full hover:bg-stone-100 dark:hover:bg-stone-600 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                                     Zurück
@@ -235,9 +238,15 @@
                                 <button
                                     type="submit"
                                     x-show="step === 2"
-                                    class="px-4 py-2 text-sm font-semibold text-white bg-green-600 hover:bg-green-700 rounded-full transition shadow-warm hover:shadow-warm-lg whitespace-nowrap"
+                                    :disabled="submitting"
+                                    :class="submitting ? 'bg-stone-400 dark:bg-stone-600 cursor-not-allowed shadow-none' : 'bg-green-600 hover:bg-green-700 shadow-warm hover:shadow-warm-lg'"
+                                    class="min-w-[11rem] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-full transition whitespace-nowrap"
                                 >
-                                    Ausleihe bestätigen
+                                    <svg x-show="submitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                    </svg>
+                                    <span x-text="submitting ? 'Wird gespeichert…' : 'Ausleihe bestätigen'"></span>
                                 </button>
                             </div>
                         </form>
