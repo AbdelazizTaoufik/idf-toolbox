@@ -16,21 +16,23 @@
         <div x-data="{
                 preview: null,
                 selectedPreset: @js($user->avatar_preset),
+                removeAvatar: false,
                 presetUrl(id) { return '{{ asset('images/avatars') }}/preset-' + id + '.svg'; },
                 pickPreset(id) {
                     this.selectedPreset = id;
                     this.preview = null;
+                    this.removeAvatar = false;
                     this.$refs.avatarFileInput.value = '';
-                    if (this.$refs.removeAvatarCheckbox) this.$refs.removeAvatarCheckbox.checked = false;
                 },
                 pickFile(event) {
                     const file = event.target.files[0];
                     this.preview = file ? URL.createObjectURL(file) : null;
                     this.selectedPreset = null;
-                    if (this.$refs.removeAvatarCheckbox) this.$refs.removeAvatarCheckbox.checked = false;
+                    this.removeAvatar = false;
                 },
             }" class="space-y-4">
             <input type="hidden" name="avatar_preset" :value="selectedPreset">
+            <input type="hidden" name="remove_avatar" :value="removeAvatar ? 1 : 0">
 
             <div class="flex items-center gap-4">
                 <div class="h-28 w-28 shrink-0">
@@ -42,19 +44,20 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="inline-block px-4 py-2 bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-200 rounded-full text-sm font-medium cursor-pointer hover:bg-stone-200 dark:hover:bg-night-700 transition">
-                        Bild auswählen
-                        <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" class="hidden" x-ref="avatarFileInput" x-on:change="pickFile($event)">
-                    </label>
-
-                    @if ($user->avatar || $user->avatar_preset)
-                        <label class="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
-                            <input type="checkbox" name="remove_avatar" value="1" x-ref="removeAvatarCheckbox"
-                                   x-on:change="if ($event.target.checked) { selectedPreset = null; preview = null; }"
-                                   class="rounded border-stone-300 dark:border-night-600 text-brand-600 focus:ring-brand-500">
-                            Profilbild entfernen
+                    <div class="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+                        <label class="px-4 py-2 bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-200 rounded-full text-sm font-medium text-center cursor-pointer hover:bg-stone-200 dark:hover:bg-night-700 transition">
+                            Bild auswählen
+                            <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" class="hidden" x-ref="avatarFileInput" x-on:change="pickFile($event)">
                         </label>
-                    @endif
+
+                        @if ($user->avatar || $user->avatar_preset)
+                            <button type="submit" x-on:click="removeAvatar = true; selectedPreset = null; preview = null"
+                                    class="flex items-center justify-center gap-1.5 px-4 py-2 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/50 transition">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                Bild entfernen
+                            </button>
+                        @endif
+                    </div>
 
                     <x-input-error class="mt-2" :messages="$errors->profileUpdate->get('avatar')" />
                 </div>
