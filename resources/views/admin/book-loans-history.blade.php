@@ -59,7 +59,7 @@
                     </thead>
                     <tbody class="divide-y divide-stone-100 dark:divide-night-700">
                         @forelse($bookLoans as $loan)
-                            <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition">
+                            <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                                 <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">{{ $loan->user->name }}</td>
                                 <td class="px-4 py-4 text-stone-700 dark:text-stone-300">{{ $loan->title }}</td>
                                 <td class="px-4 py-4 text-stone-600 dark:text-stone-400">{{ $loan->loaned_at->format('d.m.Y H:i') }} Uhr</td>

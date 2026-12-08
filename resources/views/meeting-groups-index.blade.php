@@ -154,7 +154,7 @@
                             </thead>
                             <tbody class="divide-y divide-stone-100 dark:divide-night-700">
                                 @forelse($meetingGroups as $group)
-                                    <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition">
+                                    <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                                         <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">
                                             {{ $group->name }}
                                         </td>

@@ -56,4 +56,33 @@ class AnimationMarkupTest extends TestCase
         $this->assertMatchesRegularExpression('/class="(?=[^"]*transition)(?=[^"]*hover:underline)[^"]*"/', $datenschutz);
         $this->assertMatchesRegularExpression('/class="(?=[^"]*transition)(?=[^"]*hover:underline)[^"]*"/', $impressum);
     }
+
+    public function test_admin_users_table_rows_have_stagger_animation(): void
+    {
+        \App\Models\User::factory()->count(3)->create();
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $admin->adminModules()->attach(\App\Models\AdminModule::where('key', \App\Models\AdminModule::USERS)->firstOrFail());
+
+        $response = $this->actingAs($admin)->get('/admin/users');
+
+        $response->assertOk();
+        $response->assertSee('animate-fade-slide-in', false);
+        $response->assertSee('--stagger-delay', false);
+    }
+
+    public function test_book_loans_index_cards_have_stagger_animation(): void
+    {
+        $user = \App\Models\User::factory()->create();
+        \App\Models\BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Testbuch',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->get('/buecher');
+
+        $response->assertOk();
+        $response->assertSee('animate-fade-slide-in', false);
+    }
 }

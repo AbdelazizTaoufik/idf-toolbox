@@ -277,7 +277,8 @@
                                     this.show = false;
                                 },
                             }"
-                            class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-4 flex gap-4"
+                            class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-4 flex gap-4 animate-fade-slide-in"
+                            style="--stagger-delay: {{ min($loop->index, 10) }}"
                         >
                             <img
                                 src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"

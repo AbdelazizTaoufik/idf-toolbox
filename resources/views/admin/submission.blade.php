@@ -80,7 +80,7 @@
             </thead>
             <tbody class="divide-y divide-stone-100 dark:divide-night-700">
                 @foreach($submissions as $submission)
-                    <tr class="bg-white hover:bg-stone-50 dark:bg-night-900 dark:hover:bg-night-800/50 transition">
+                    <tr class="bg-white hover:bg-stone-50 dark:bg-night-900 dark:hover:bg-night-800/50 transition animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                         <th scope="row" class="px-6 py-4 font-medium text-stone-900 dark:text-white whitespace-nowrap">
                             {{$submission->title}}
                         </th>

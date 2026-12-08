@@ -38,7 +38,7 @@
 
         <div class="space-y-3">
             @forelse($userGroups as $group)
-                <details class="group bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
+                <details class="group bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                     <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between">
                         <span class="flex items-center gap-3 font-medium text-stone-900 dark:text-white">
                             <x-avatar :user="$group['user']" size="sm" />
@@ -53,7 +53,7 @@
                     </summary>
                     <div class="border-t border-stone-100 dark:border-night-700 divide-y divide-stone-100 dark:divide-night-700">
                         @foreach($group['loans'] as $loan)
-                            <div class="px-6 py-4 flex items-center gap-4">
+                            <div class="px-6 py-4 flex items-center gap-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                                 <x-modals.photo
                                     :id="'loan-photo-'.$loan->id"
                                     title="Leihfoto – {{ $loan->title }}"
