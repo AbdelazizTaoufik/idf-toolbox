@@ -22,7 +22,11 @@
                 <form id="delete-form-{{ $id }}" action="{{ route('destroy.submission', ['submission' => $id]) }}" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button data-modal-hide="delete-item-{{ $id }}" type="submit" class="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-full text-sm inline-flex items-center px-5 py-2.5 text-center">
+                    <button id="delete-submit-{{ $id }}" data-modal-hide="delete-item-{{ $id }}" type="submit" class="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-full text-sm inline-flex items-center px-5 py-2.5 text-center disabled:opacity-60 disabled:cursor-not-allowed">
+                        <svg class="delete-submit-spinner hidden w-4 h-4 mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
                         Ja, ich bin sicher
                     </button>
                     <button data-modal-hide="delete-item-{{ $id }}" type="button" class="py-2.5 px-5 ms-3 text-sm font-medium text-stone-900 focus:outline-none bg-white rounded-full border border-stone-200 hover:bg-stone-100 hover:text-red-700 focus:z-10 focus:ring-4 focus:ring-stone-100 dark:focus:ring-night-700 dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:text-white dark:hover:bg-night-800">
@@ -37,6 +41,11 @@
 <script>
     document.getElementById("delete-form-{{ $id }}").addEventListener("submit", function(event) {
         event.preventDefault(); // Verhindert das Standard-Formularverhalten
+
+        const submitButton = document.getElementById("delete-submit-{{ $id }}");
+        if (submitButton.disabled) return;
+        submitButton.disabled = true;
+        submitButton.querySelector('.delete-submit-spinner')?.classList.remove('hidden');
 
         fetch(this.action, {
             method: "POST",
