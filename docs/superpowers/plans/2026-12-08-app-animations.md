@@ -413,7 +413,7 @@ git commit -m "feat: migrate meeting-group edit modal onto the shared animated m
 
 **Files:**
 - Modify: `resources/views/components/navbar.blade.php` (hamburger button ~lines 62-78, mobile menu ~lines 83-110, inline script ~lines 117-149)
-- Modify: `resources/css/app.css` (replace the `.icon-morph-line` placeholder from Task 1 with real rules, if CSS-driven rather than pure Tailwind utility classes)
+- No change needed to `resources/css/app.css` in this task — Task 1 already added the `.icon-morph-line` reduced-motion rule; this task only needs to put that class name on the 3 markup elements (see Step 3)
 - Test: `tests/Feature/AnimationMarkupTest.php` (extend)
 
 **Interfaces:**
@@ -443,7 +443,7 @@ Expected: FAIL
 - Wrap the hamburger button and the `#mobile-menu` div in a shared `<div class="md:hidden" x-data="{ mobileMenuOpen: false }">`.
 - Button: `x-on:click="mobileMenuOpen = !mobileMenuOpen"`, `:aria-expanded="mobileMenuOpen.toString()"` (remove the old `aria-controls`/manual `setAttribute` JS for this button).
 - Menu div: replace `class="md:hidden hidden px-4 pb-4"` with `x-show="mobileMenuOpen"` plus `x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"` and `class="px-4 pb-4"`.
-- Replace the two separate `#icon-open`/`#icon-close` `<svg>` elements with a single `<svg>` containing 3 `<path>` "bar" elements bound via `:class`, e.g. top bar `:class="mobileMenuOpen ? 'translate-y-[5px] rotate-45' : ''"`, middle bar `:class="mobileMenuOpen ? 'opacity-0' : 'opacity-100'"`, bottom bar `:class="mobileMenuOpen ? '-translate-y-[5px] -rotate-45' : ''"`, each with `class="origin-center transition duration-200"` as their base class so they morph instead of hard-swapping.
+- Replace the two separate `#icon-open`/`#icon-close` `<svg>` elements with a single `<svg>` containing 3 `<path>` "bar" elements bound via `:class`, e.g. top bar `:class="mobileMenuOpen ? 'translate-y-[5px] rotate-45' : ''"`, middle bar `:class="mobileMenuOpen ? 'opacity-0' : 'opacity-100'"`, bottom bar `:class="mobileMenuOpen ? '-translate-y-[5px] -rotate-45' : ''"`, each with base `class="icon-morph-line origin-center transition duration-200"` (the `icon-morph-line` class is the one Task 1's reduced-motion guard targets — it must be present on all 3 bars, alongside the Tailwind utility classes, not instead of them) so they morph instead of hard-swapping.
 - In the inline `<script>` block, delete the hamburger-specific JS (the `btn`/`menu`/`iconOpen`/`iconClose` toggle logic) — Alpine now owns that entirely. Leave the theme-toggle JS untouched.
 
 - [ ] **Step 4: Run test to verify it passes**
