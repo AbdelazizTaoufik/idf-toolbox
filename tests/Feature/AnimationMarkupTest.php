@@ -112,4 +112,13 @@ class AnimationMarkupTest extends TestCase
         // (backdrop+panel), which renders on every authenticated page via x-layout
         $this->assertSame(7, substr_count($response->getContent(), 'x-transition:enter='));
     }
+
+    public function test_flowbite_modals_have_fade_treatment(): void
+    {
+        $this->assertStringContainsString('modal-fade', view('components.modals.delete-item', ['id' => 1])->render());
+        // photo.blade.php reads $slot (a component-slot object), which only
+        // exists via real <x-...> tag resolution, not the plain view() helper
+        $this->assertStringContainsString('modal-fade', \Illuminate\Support\Facades\Blade::render('<x-modals.photo id="1" title="x" src="x" />'));
+        $this->assertStringContainsString('modal-fade', view('components.modals.information', ['id' => 1, 'title' => 'x', 'text' => 'x'])->render());
+    }
 }
