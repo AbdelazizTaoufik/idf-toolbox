@@ -109,8 +109,9 @@ class AnimationMarkupTest extends TestCase
         // 5 from this page's own 3 overlays (backdrop+panel for create-loan and
         // return-loan modals = 4, + 1 for the single-element photo-zoom overlay),
         // plus 2 more from the navbar's shared <x-modal> profile-edit component
-        // (backdrop+panel), which renders on every authenticated page via x-layout
-        $this->assertSame(7, substr_count($response->getContent(), 'x-transition:enter='));
+        // (backdrop+panel), plus 1 from the navbar's mobile menu (Task 7) -
+        // all of which render on every authenticated page via x-layout
+        $this->assertSame(8, substr_count($response->getContent(), 'x-transition:enter='));
     }
 
     public function test_flowbite_modals_have_fade_treatment(): void
@@ -150,5 +151,15 @@ class AnimationMarkupTest extends TestCase
         $response->assertOk();
         $response->assertSee("editGroup('{$a->id}', 'Gruppe A'", false);
         $response->assertSee("editGroup('{$b->id}', 'Gruppe B'", false);
+    }
+
+    public function test_mobile_menu_uses_alpine_transition(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('mobileMenuOpen', false);
+        $response->assertSee('x-transition:enter', false);
+        $response->assertSee(':aria-expanded', false);
     }
 }
