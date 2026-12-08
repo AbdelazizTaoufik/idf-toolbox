@@ -53,6 +53,51 @@ class BookLoanTest extends TestCase
         }
     }
 
+    public function test_return_marks_the_loan_as_returned()
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $loan = BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Zurückzugebendes Buch',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->post("/buecher/{$loan->id}/return", [
+            'return_photo' => UploadedFile::fake()->image('shelf.jpg'),
+        ]);
+
+        $response->assertRedirect(route('book-loans.index'));
+        $this->assertTrue($loan->fresh()->isReturned());
+    }
+
+    public function test_return_ignores_duplicate_submission_while_previous_request_is_still_in_flight()
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $loan = BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Doppelt zurückgegeben',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $lock = Cache::lock('book-loan-return:' . $loan->id, 10);
+        $lock->get();
+
+        try {
+            $response = $this->actingAs($user)->post("/buecher/{$loan->id}/return", [
+                'return_photo' => UploadedFile::fake()->image('shelf.jpg'),
+            ]);
+
+            $response->assertRedirect(route('book-loans.index'));
+            $this->assertFalse($loan->fresh()->isReturned());
+        } finally {
+            $lock->release();
+        }
+    }
+
     public function test_index_page_renders_lend_button_and_photo_instruction()
     {
         $user = User::factory()->create();

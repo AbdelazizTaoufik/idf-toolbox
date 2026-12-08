@@ -262,7 +262,23 @@
 
                 <div class="space-y-4">
                     @forelse($bookLoans as $loan)
-                        <div x-data="{ returning: false }" class="bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-4 flex gap-4">
+                        <div
+                            x-data="{
+                                show: false,
+                                step: 1,
+                                submitting: false,
+                                returnPhotoName: '',
+                                zoomed: false,
+                                open() { this.show = true; this.step = 1; this.submitting = false; this.returnPhotoName = ''; this.zoomed = false; },
+                                cancel() {
+                                    if (this.step === 2 && this.returnPhotoName) {
+                                        if (!confirm('Eingaben verwerfen?')) return;
+                                    }
+                                    this.show = false;
+                                },
+                            }"
+                            class="bg-white dark:bg-stone-800 rounded-3xl shadow-warm border border-stone-100 dark:border-stone-700 p-4 flex gap-4"
+                        >
                             <img
                                 src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
                                 alt="Foto von {{ $loan->title }}"
@@ -279,48 +295,167 @@
                                 </p>
 
                                 <button
-                                    x-show="!returning"
-                                    @click="returning = true"
                                     type="button"
+                                    @click="open()"
                                     class="mt-3 px-3 py-1.5 text-sm bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full transition duration-200"
                                 >
                                     Zurückgeben
                                 </button>
+                            </div>
 
-                                <form
-                                    x-show="returning"
-                                    action="{{ route('book-loans.return', $loan->id) }}"
-                                    method="POST"
-                                    enctype="multipart/form-data"
-                                    class="mt-3 space-y-2"
-                                >
-                                    @csrf
-                                    <label class="block text-sm font-medium text-stone-700 dark:text-stone-300">
-                                        Foto: Buch ist wieder im Regal <span class="text-brand-600 dark:text-brand-400">*</span>
-                                    </label>
-                                    <input
-                                        type="file"
-                                        name="return_photo"
-                                        accept="image/jpeg,image/png,image/webp"
-                                        class="w-full text-sm text-stone-700 dark:text-stone-300 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-brand-600 file:text-white file:font-semibold hover:file:bg-brand-700"
-                                        required
+                            <!-- Rückgabe-Modal -->
+                            <div
+                                x-show="show"
+                                x-on:keydown.escape.window="show = false"
+                                class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50"
+                                style="display: none;"
+                            >
+                                <div class="fixed inset-0 bg-gray-500 dark:bg-gray-900 opacity-75" x-on:click="cancel()"></div>
+
+                                <div class="relative mb-6 bg-white dark:bg-stone-800 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left">
+                                    <button
+                                        type="button"
+                                        x-on:click="cancel()"
+                                        x-show="!submitting"
+                                        aria-label="Abbrechen"
+                                        class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 text-white z-10"
                                     >
-                                    <div class="flex gap-2">
-                                        <button
-                                            type="submit"
-                                            class="px-3 py-1.5 text-sm bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
-                                        >
-                                            Rückgabe bestätigen
-                                        </button>
-                                        <button
-                                            type="button"
-                                            @click="returning = false"
-                                            class="px-3 py-1.5 text-sm bg-stone-200 dark:bg-stone-600 hover:bg-stone-300 dark:hover:bg-stone-500 text-stone-900 dark:text-white font-semibold rounded-full transition duration-200"
-                                        >
-                                            Abbrechen
-                                        </button>
-                                    </div>
-                                </form>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+
+                                    <form action="{{ route('book-loans.return', $loan->id) }}" method="POST" enctype="multipart/form-data" x-on:submit="submitting = true">
+                                        @csrf
+
+                                        <div class="p-6 pb-4">
+                                            <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Buch zurückgeben</h3>
+                                            <p class="text-xs text-stone-500 dark:text-stone-400 mb-5">Schritt <span x-text="step"></span> von 2</p>
+
+                                            <!-- Schritt 1: Übersicht -->
+                                            <div x-show="step === 1">
+                                                <p class="text-xs text-stone-400 dark:text-stone-500 mb-3">
+                                                    Ausgeliehen am {{ $loan->loaned_at->format('d.m.Y H:i') }} Uhr
+                                                </p>
+
+                                                <button type="button" x-on:click="zoomed = true" class="block mb-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                                    <img
+                                                        src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
+                                                        alt="Cover von {{ $loan->title }} - antippen zum Vergrößern"
+                                                        class="w-24 h-24 object-cover rounded-2xl border border-stone-100 dark:border-stone-700"
+                                                    >
+                                                </button>
+
+                                                <p class="text-sm font-semibold text-stone-900 dark:text-white mb-1">{{ $loan->title }}</p>
+                                                @if($loan->note)
+                                                    <p class="text-sm text-stone-600 dark:text-stone-400">{{ $loan->note }}</p>
+                                                @endif
+                                            </div>
+
+                                            <!-- Schritt 2: Foto -->
+                                            <div x-show="step === 2">
+                                                <div class="bg-brand-50 dark:bg-stone-700 border border-brand-100 dark:border-stone-600 rounded-2xl p-3 mb-4 flex gap-3 items-start">
+                                                    <svg class="w-5 h-5 text-brand-700 dark:text-brand-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+                                                    <p class="text-sm text-brand-800 dark:text-brand-200">
+                                                        Bitte fotografiere das Buch <strong>zurück im Regal</strong>, um die Rückgabe zu bestätigen.
+                                                    </p>
+                                                </div>
+
+                                                <label class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
+                                                    Rückgabefoto <span class="text-brand-600 dark:text-brand-400">*</span>
+                                                </label>
+                                                <p class="text-sm text-stone-500 dark:text-stone-400 mb-2" x-text="returnPhotoName || 'Keine Datei ausgewählt'"></p>
+                                                <button
+                                                    type="button"
+                                                    x-on:click="$refs.returnPhotoInput.click()"
+                                                    class="w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full transition duration-200"
+                                                >
+                                                    Datei auswählen
+                                                </button>
+                                                <input
+                                                    type="file"
+                                                    name="return_photo"
+                                                    x-ref="returnPhotoInput"
+                                                    x-on:change="returnPhotoName = $event.target.files[0] ? $event.target.files[0].name : ''"
+                                                    accept="image/jpeg,image/png,image/webp"
+                                                    capture="environment"
+                                                    class="sr-only"
+                                                    required
+                                                >
+                                                <p class="mt-1 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
+                                            </div>
+
+                                            <!-- Fortschritt -->
+                                            <div class="flex items-start justify-center gap-2 mt-6">
+                                                <div class="flex flex-col items-center">
+                                                    <div
+                                                        class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+                                                        :class="step >= 1 ? 'bg-brand-600 text-white' : 'bg-stone-200 dark:bg-stone-600 text-stone-500 dark:text-stone-300'"
+                                                    >
+                                                        <svg x-show="step > 1" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                                                        <span x-show="step <= 1">1</span>
+                                                    </div>
+                                                    <span class="text-[11px] mt-1 font-medium" :class="step >= 1 ? 'text-brand-700 dark:text-brand-300' : 'text-stone-400'">Details</span>
+                                                </div>
+                                                <div class="h-0.5 w-10 rounded-full mt-[13px]" :class="step >= 2 ? 'bg-brand-600' : 'bg-stone-200 dark:bg-stone-600'"></div>
+                                                <div class="flex flex-col items-center">
+                                                    <div
+                                                        class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+                                                        :class="step >= 2 ? 'bg-brand-600 text-white' : 'bg-stone-200 dark:bg-stone-600 text-stone-500 dark:text-stone-300'"
+                                                    >2</div>
+                                                    <span class="text-[11px] mt-1 font-medium" :class="step >= 2 ? 'text-brand-700 dark:text-brand-300' : 'text-stone-400'">Foto</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-stone-700/50 border-t border-stone-100 dark:border-stone-700">
+                                            <button
+                                                type="button"
+                                                x-show="step === 2"
+                                                x-on:click="step = 1"
+                                                :disabled="submitting"
+                                                class="mr-auto inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-stone-700 border border-stone-200 dark:border-stone-600 rounded-full hover:bg-stone-100 dark:hover:bg-stone-600 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+                                            >
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                                Zurück
+                                            </button>
+                                            <button
+                                                type="button"
+                                                x-show="step === 1"
+                                                x-on:click="step = 2"
+                                                class="inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-full transition whitespace-nowrap"
+                                            >
+                                                Weiter
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                x-show="step === 2"
+                                                :disabled="submitting"
+                                                :class="submitting ? 'bg-stone-400 dark:bg-stone-600 cursor-not-allowed shadow-none' : 'bg-green-600 hover:bg-green-700 shadow-warm hover:shadow-warm-lg'"
+                                                class="min-w-[11rem] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-full transition whitespace-nowrap"
+                                            >
+                                                <svg x-show="submitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                                </svg>
+                                                <span x-text="submitting ? 'Wird gespeichert…' : 'Rückgabe bestätigen'"></span>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Cover-Foto vergrößert -->
+                            <div
+                                x-show="zoomed"
+                                x-on:click="zoomed = false"
+                                style="display: none;"
+                                class="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4"
+                            >
+                                <img
+                                    src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
+                                    alt="Cover von {{ $loan->title }} (groß)"
+                                    class="max-w-full max-h-full rounded-xl"
+                                >
                             </div>
                         </div>
                     @empty

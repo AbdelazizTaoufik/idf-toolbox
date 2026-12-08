@@ -85,10 +85,23 @@ class BookLoanController extends Controller
             'return_photo' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
         ]);
 
-        $bookLoan->update([
-            'return_photo_path' => $this->photoStorage->store($request->file('return_photo')),
-            'returned_at' => now(),
-        ]);
+        $lock = Cache::lock('book-loan-return:' . $bookLoan->id, 10);
+
+        if (! $lock->get()) {
+            // A previous submission for this loan is still being processed
+            // (e.g. a double click) - treat this as a no-op instead of overwriting it again.
+            return redirect()->route('book-loans.index')
+                ->with('success', 'Buch wurde erfolgreich zurückgegeben.');
+        }
+
+        try {
+            $bookLoan->update([
+                'return_photo_path' => $this->photoStorage->store($request->file('return_photo')),
+                'returned_at' => now(),
+            ]);
+        } finally {
+            $lock->release();
+        }
 
         return redirect()->route('book-loans.index')
             ->with('success', 'Buch wurde erfolgreich zurückgegeben.');
