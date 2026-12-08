@@ -103,7 +103,7 @@
 
                         <button
                             type="submit"
-                            class="w-full px-4 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white font-semibold rounded-full transition duration-200"
+                            class="w-full px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
                         >
                             Hinzufügen
                         </button>
@@ -123,12 +123,32 @@
                 <div class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
+                            @php
+                                $sortLink = fn (string $column) => route('meeting-groups.index', array_merge(
+                                    request()->query(),
+                                    ['sort' => $column, 'direction' => $sort === $column && $direction === 'asc' ? 'desc' : 'asc']
+                                ));
+                            @endphp
                             <thead class="bg-brand-50 dark:bg-wine-900/30 text-brand-800 dark:text-wine-200 border-b-2 border-brand-200 dark:border-wine-800">
                                 <tr>
-                                    <th class="px-4 py-3 text-left font-semibold">Name</th>
-                                    <th class="px-4 py-3 text-left font-semibold">Wochentag</th>
-                                    <th class="px-4 py-3 text-left font-semibold">Uhrzeit</th>
-                                    <th class="px-4 py-3 text-center font-semibold">Öffentlich</th>
+                                    @foreach(['name' => 'Name', 'weekday' => 'Wochentag', 'time' => 'Uhrzeit', 'is_public' => 'Öffentlichkeit'] as $column => $label)
+                                        <th class="px-4 py-3 {{ $column === 'is_public' ? 'text-center' : 'text-left' }} font-semibold">
+                                            <a href="{{ $sortLink($column) }}" class="inline-flex items-center gap-1 hover:underline">
+                                                {{ $label }}
+                                                @if($sort === $column)
+                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        @if($direction === 'asc')
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 15.75l7.5-7.5 7.5 7.5"/>
+                                                        @else
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                                                        @endif
+                                                    </svg>
+                                                @else
+                                                    <svg class="w-3.5 h-3.5 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
+                                                @endif
+                                            </a>
+                                        </th>
+                                    @endforeach
                                     <th class="px-4 py-3 text-center font-semibold">Aktionen</th>
                                 </tr>
                             </thead>
@@ -304,7 +324,7 @@
                 <div class="flex gap-2 pt-4">
                     <button
                         type="submit"
-                        class="flex-1 px-4 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white font-semibold rounded-full transition duration-200"
+                        class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
                     >
                         Speichern
                     </button>

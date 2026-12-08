@@ -23,11 +23,29 @@ class MeetingGroupController extends Controller
         return view('meeting-groups-schedule', compact('meetingGroups', 'weekdays'));
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $meetingGroups = MeetingGroup::orderBy('name')->paginate(10);
+        $sortable = ['name', 'weekday', 'time', 'is_public'];
+        $sort = in_array($request->query('sort'), $sortable, true) ? $request->query('sort') : 'name';
+        $direction = $request->query('direction') === 'desc' ? 'desc' : 'asc';
+
+        $query = MeetingGroup::query();
+
+        if ($sort === 'weekday') {
+            $weekdayOrder = array_keys(MeetingGroup::getWeekdays());
+            $query->orderByRaw(
+                'CASE weekday '
+                . collect($weekdayOrder)->map(fn ($day, $i) => "WHEN '{$day}' THEN {$i}")->implode(' ')
+                . ' ELSE ' . count($weekdayOrder) . ' END ' . $direction
+            );
+        } else {
+            $query->orderBy($sort, $direction);
+        }
+
+        $meetingGroups = $query->paginate(10)->withQueryString();
         $weekdays = MeetingGroup::getWeekdays();
-        return view('meeting-groups-index', compact('meetingGroups', 'weekdays'));
+
+        return view('meeting-groups-index', compact('meetingGroups', 'weekdays', 'sort', 'direction'));
     }
 
     public function store(Request $request)

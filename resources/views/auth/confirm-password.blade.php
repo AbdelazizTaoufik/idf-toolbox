@@ -28,7 +28,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-500 dark:hover:bg-wine-500 text-white font-semibold shadow-warm transition">
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold shadow-warm transition">
                             Bestätigen
                         </button>
                     </div>
