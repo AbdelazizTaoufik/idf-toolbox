@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AnimationMarkupTest extends TestCase
 {
+    use RefreshDatabase;
+
+
     private function appCss(): string
     {
         return file_get_contents(resource_path('css/app.css'));
