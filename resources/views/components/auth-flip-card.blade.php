@@ -85,7 +85,7 @@
                     <div class="text-center">
                         <p class="text-sm text-stone-600 dark:text-stone-300">
                             Noch kein Konto?
-                            <a href="{{ route('register') }}" @click.prevent="toggle('register')" class="text-brand-600 dark:text-wine-300 hover:underline font-medium">
+                            <a href="{{ route('register') }}" @click.prevent="toggle('register')" class="text-brand-600 dark:text-wine-300 hover:underline font-medium transition duration-150">
                                 Jetzt registrieren
                             </a>
                         </p>
@@ -156,7 +156,7 @@
                     <div class="text-center">
                         <p class="text-sm text-stone-600 dark:text-stone-300">
                             Bereits registriert?
-                            <a href="{{ route('login') }}" @click.prevent="toggle('login')" class="text-brand-600 dark:text-wine-300 hover:underline font-medium">
+                            <a href="{{ route('login') }}" @click.prevent="toggle('login')" class="text-brand-600 dark:text-wine-300 hover:underline font-medium transition duration-150">
                                 Hier anmelden
                             </a>
                         </p>

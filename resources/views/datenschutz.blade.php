@@ -10,7 +10,7 @@
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">1. Verantwortlicher</h2>
                     <p>
                         Islamische Denkfabrik e.V., Gladbacher Str. 127, 47805 Krefeld, vertreten durch Merdan Kilic,
-                        E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-wine-300 hover:underline">info@islamischedenkfabrik.de</a>
+                        E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-wine-300 hover:underline transition duration-150">info@islamischedenkfabrik.de</a>
                     </p>
                 </section>
 
@@ -29,7 +29,7 @@
                             Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO), zuständig ist:
                             Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW),
                             Kavalleriestr. 2–4, 40213 Düsseldorf,
-                            <a href="mailto:poststelle@ldi.nrw.de" class="text-brand-600 dark:text-wine-300 hover:underline">poststelle@ldi.nrw.de</a>
+                            <a href="mailto:poststelle@ldi.nrw.de" class="text-brand-600 dark:text-wine-300 hover:underline transition duration-150">poststelle@ldi.nrw.de</a>
                         </li>
                     </ul>
                 </section>

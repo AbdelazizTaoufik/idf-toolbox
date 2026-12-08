@@ -21,7 +21,7 @@
 
                 <section>
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">Kontakt</h2>
-                    <p>E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-wine-300 hover:underline">info@islamischedenkfabrik.de</a></p>
+                    <p>E-Mail: <a href="mailto:info@islamischedenkfabrik.de" class="text-brand-600 dark:text-wine-300 hover:underline transition duration-150">info@islamischedenkfabrik.de</a></p>
                 </section>
 
                 <section>
@@ -35,7 +35,7 @@
                     <h2 class="font-bold text-lg text-stone-900 dark:text-white mb-2">EU-Streitschlichtung</h2>
                     <p>
                         Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
-                        <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" class="text-brand-600 dark:text-wine-300 hover:underline">https://ec.europa.eu/consumers/odr/</a>.
+                        <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" class="text-brand-600 dark:text-wine-300 hover:underline transition duration-150">https://ec.europa.eu/consumers/odr/</a>.
                         Unsere E-Mail-Adresse finden Sie oben im Impressum. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
                     </p>
                 </section>
