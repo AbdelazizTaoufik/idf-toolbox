@@ -44,7 +44,7 @@
 
                 @auth
                     <button type="button"
-                            x-data="{ open: false }"
+                            x-data="{ open: @js($errors->profileUpdate->isNotEmpty() || session('status') === 'profile-updated') }"
                             x-show="!open"
                             x-on:click="openProfileModalMorph($el, 'profile-edit')"
                             x-on:open-modal.window="if ($event.detail === 'profile-edit') open = true"
@@ -65,6 +65,7 @@
             <button id="mobile-menu-button"
                     x-on:click="mobileMenuOpen = !mobileMenuOpen"
                     :aria-expanded="mobileMenuOpen.toString()"
+                    aria-expanded="false"
                     class="md:hidden inline-flex items-center justify-center p-2 rounded-full text-white hover:bg-white/10 focus:outline-none transition"
                     aria-controls="mobile-menu">
                 <span class="sr-only">Open main menu</span>
@@ -94,7 +95,8 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 translate-y-0"
          x-transition:leave-end="opacity-0 -translate-y-2"
-         class="menu-fade md:hidden px-4 pb-4">
+         class="menu-fade md:hidden px-4 pb-4"
+         style="display: none;">
         <div class="flex flex-col space-y-3 bg-brand-950/50 rounded-2xl p-4 text-white">
             @guest
                 <a href="{{ route('login') }}"
@@ -109,7 +111,7 @@
 
             @auth
                 <button type="button"
-                        x-data="{ open: false }"
+                        x-data="{ open: @js($errors->profileUpdate->isNotEmpty() || session('status') === 'profile-updated') }"
                         x-show="!open"
                         x-on:click="openProfileModalMorph($el, 'profile-edit')"
                         x-on:open-modal.window="if ($event.detail === 'profile-edit') { open = true; mobileMenuOpen = false }"

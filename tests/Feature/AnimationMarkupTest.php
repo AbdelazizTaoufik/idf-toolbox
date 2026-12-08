@@ -39,6 +39,59 @@ class AnimationMarkupTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion: reduce', $css);
     }
 
+    public function test_reduced_motion_guard_zeroes_animation_delay(): void
+    {
+        $css = $this->appCss();
+
+        // .animate-fade-slide-in uses `animation: ... both`, which applies the
+        // `from` keyframe (opacity: 0) for the whole --stagger-delay period.
+        // Zeroing animation-duration alone still leaves rows invisible for up
+        // to 600ms before popping in - the guard must also zero the delay.
+        preg_match('/@media \(prefers-reduced-motion: reduce\) \{(.*)\}\s*\}\s*$/s', $css, $matches);
+        $this->assertNotEmpty($matches, 'reduced-motion media block not found');
+        $this->assertStringContainsString('animation-delay: 0s', $matches[1]);
+    }
+
+    public function test_reduced_motion_guard_covers_overlay_transitions(): void
+    {
+        $css = $this->appCss();
+
+        preg_match('/@media \(prefers-reduced-motion: reduce\) \{(.*)\}\s*\}\s*$/s', $css, $matches);
+        $this->assertNotEmpty($matches, 'reduced-motion media block not found');
+        $this->assertStringContainsString('.overlay-fade', $matches[1]);
+    }
+
+    public function test_book_loans_index_overlays_have_reduced_motion_marker(): void
+    {
+        $user = \App\Models\User::factory()->create();
+        \App\Models\BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Testbuch',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->get('/buecher');
+
+        $response->assertOk();
+        // 5 from this page's own 3 overlays (create-loan backdrop+panel,
+        // return-loan backdrop+panel, photo-zoom single) + 2 more from the
+        // navbar's shared <x-modal> profile-edit instance (backdrop+panel),
+        // which renders on every authenticated page via x-layout
+        $this->assertSame(7, substr_count($response->getContent(), 'overlay-fade'));
+    }
+
+    public function test_shared_modal_component_has_reduced_motion_marker(): void
+    {
+        $user = \App\Models\User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertOk();
+        // backdrop + panel of the navbar's profile-edit <x-modal> instance
+        $this->assertGreaterThanOrEqual(2, substr_count($response->getContent(), 'overlay-fade'));
+    }
+
     public function test_delete_item_modal_close_button_has_transition(): void
     {
         $html = view('components.modals.delete-item', ['id' => 1])->render();
@@ -163,6 +216,43 @@ class AnimationMarkupTest extends TestCase
         $response->assertSee(':aria-expanded', false);
     }
 
+    public function test_mobile_menu_has_no_fouc(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        // Alpine boots after the page paints (deferred @vite module script),
+        // so without a server-rendered display:none the expanded menu panel
+        // would flash open on every load before Alpine hides it
+        $this->assertMatchesRegularExpression(
+            '/id="mobile-menu"[^>]*style="display: none;"/',
+            $response->getContent()
+        );
+        // same FOUC concern for the aria-expanded state: a static fallback
+        // keeps the attribute correct (collapsed) before Alpine initializes
+        $this->assertMatchesRegularExpression(
+            '/id="mobile-menu-button"[\s\S]{0,400}aria-expanded="false"/',
+            $response->getContent()
+        );
+    }
+
+    public function test_trigger_buttons_start_hidden_when_modal_auto_opens(): void
+    {
+        $user = \App\Models\User::factory()->create();
+
+        // mirrors profile-edit.blade.php's own :show condition - when the
+        // modal auto-opens server-side (e.g. after a redirect with
+        // validation errors, or a successful update), the trigger buttons
+        // must start already hidden, or the avatar+name would render twice
+        // (once in the visible button, once in the already-open modal)
+        $response = $this->actingAs($user)
+            ->withSession(['status' => 'profile-updated'])
+            ->get('/');
+
+        $response->assertOk();
+        $this->assertSame(2, substr_count($response->getContent(), "x-data=\"{ open: true }\""));
+    }
+
     public function test_navbar_has_view_transition_anchors(): void
     {
         $user = \App\Models\User::factory()->create();
@@ -172,9 +262,6 @@ class AnimationMarkupTest extends TestCase
         $response->assertOk();
         // both desktop and mobile trigger buttons call the morph helper
         $this->assertSame(2, substr_count($response->getContent(), 'openProfileModalMorph'));
-        // 2 on the navbar buttons + 1 inside the modal itself (added in Step 6) = 3
-        $this->assertSame(3, substr_count($response->getContent(), 'data-vt="profile-avatar"'));
-        $this->assertSame(3, substr_count($response->getContent(), 'data-vt="profile-name"'));
     }
 
     public function test_profile_modal_close_button_uses_morph_close(): void

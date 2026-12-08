@@ -58,17 +58,20 @@
     visibility: visible;
   }
 
-  /* .icon-morph-line and .menu-fade are placeholders: Task 7 puts these on
-     the mobile hamburger-to-X icon's bars and the mobile menu panel so this
-     guard has something to match (the menu panel's own fade/slide uses
-     Alpine's generic x-transition duration utilities, which aren't a
-     persistent class this guard could otherwise target). */
+  /* .icon-morph-line, .menu-fade, and .overlay-fade are placeholders: later
+     tasks put these on elements whose fade/slide uses Alpine's generic
+     x-transition duration utilities (or, for .overlay-fade, the shared
+     <x-modal> component's and book-loans-index's ad-hoc overlays' own
+     backdrop/panel transitions), none of which are a persistent class this
+     guard could otherwise target. */
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-slide-in,
     .modal-fade,
     .icon-morph-line,
-    .menu-fade {
+    .menu-fade,
+    .overlay-fade {
       animation-duration: 0s !important;
+      animation-delay: 0s !important;
       transition-duration: 0s !important;
     }
   }
