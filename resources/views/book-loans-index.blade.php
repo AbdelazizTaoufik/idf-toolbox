@@ -77,9 +77,28 @@
                     class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50"
                     style="display: {{ $errors->any() ? 'block' : 'none' }};"
                 >
-                    <div class="fixed inset-0 bg-gray-500 dark:bg-gray-900 opacity-75" x-on:click="cancel()"></div>
+                    <div
+                        x-show="show"
+                        class="fixed inset-0 bg-gray-500 dark:bg-gray-900 opacity-75"
+                        x-on:click="cancel()"
+                        x-transition:enter="ease-out duration-300"
+                        x-transition:enter-start="opacity-0"
+                        x-transition:enter-end="opacity-100"
+                        x-transition:leave="ease-in duration-200"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                    ></div>
 
-                    <div class="relative mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left">
+                    <div
+                        x-show="show"
+                        class="relative mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
+                        x-transition:enter="ease-out duration-300"
+                        x-transition:enter-start="opacity-0 translate-y-4 sm:scale-95"
+                        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                        x-transition:leave="ease-in duration-200"
+                        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                        x-transition:leave-end="opacity-0 translate-y-4 sm:scale-95"
+                    >
                         <button
                             type="button"
                             x-on:click="cancel()"
@@ -311,9 +330,28 @@
                                 class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50"
                                 style="display: none;"
                             >
-                                <div class="fixed inset-0 bg-gray-500 dark:bg-gray-900 opacity-75" x-on:click="cancel()"></div>
+                                <div
+                                    x-show="show"
+                                    class="fixed inset-0 bg-gray-500 dark:bg-gray-900 opacity-75"
+                                    x-on:click="cancel()"
+                                    x-transition:enter="ease-out duration-300"
+                                    x-transition:enter-start="opacity-0"
+                                    x-transition:enter-end="opacity-100"
+                                    x-transition:leave="ease-in duration-200"
+                                    x-transition:leave-start="opacity-100"
+                                    x-transition:leave-end="opacity-0"
+                                ></div>
 
-                                <div class="relative mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left">
+                                <div
+                                    x-show="show"
+                                    class="relative mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
+                                    x-transition:enter="ease-out duration-300"
+                                    x-transition:enter-start="opacity-0 translate-y-4 sm:scale-95"
+                                    x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                                    x-transition:leave="ease-in duration-200"
+                                    x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                                    x-transition:leave-end="opacity-0 translate-y-4 sm:scale-95"
+                                >
                                     <button
                                         type="button"
                                         x-on:click="cancel()"
@@ -451,6 +489,12 @@
                                 x-on:click="zoomed = false"
                                 style="display: none;"
                                 class="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4"
+                                x-transition:enter="ease-out duration-300"
+                                x-transition:enter-start="opacity-0"
+                                x-transition:enter-end="opacity-100"
+                                x-transition:leave="ease-in duration-200"
+                                x-transition:leave-start="opacity-100"
+                                x-transition:leave-end="opacity-0"
                             >
                                 <img
                                     src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"

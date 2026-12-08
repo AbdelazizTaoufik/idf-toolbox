@@ -89,4 +89,27 @@ class AnimationMarkupTest extends TestCase
         $response->assertOk();
         $response->assertSee('animate-fade-slide-in', false);
     }
+
+    public function test_book_loans_index_overlays_have_transitions(): void
+    {
+        // the return-loan modal and photo-zoom overlay only render per loan card,
+        // inside @forelse($bookLoans as $loan) - a user with no loans would only
+        // ever produce the page-level create-loan modal's transition block
+        $user = \App\Models\User::factory()->create();
+        \App\Models\BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Testbuch',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->get('/buecher');
+
+        $response->assertOk();
+        // 5 from this page's own 3 overlays (backdrop+panel for create-loan and
+        // return-loan modals = 4, + 1 for the single-element photo-zoom overlay),
+        // plus 2 more from the navbar's shared <x-modal> profile-edit component
+        // (backdrop+panel), which renders on every authenticated page via x-layout
+        $this->assertSame(7, substr_count($response->getContent(), 'x-transition:enter='));
+    }
 }
