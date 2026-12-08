@@ -5,13 +5,9 @@
         </h2>
 
         <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            Aktualisieren Sie Ihre Profilinformationen, Ihr Profilbild und Ihre E-Mail-Adresse.
+            Aktualisieren Sie Ihren Namen und Ihr Profilbild.
         </p>
     </header>
-
-    <form id="send-verification" method="post" action="{{ route('verification.send') }}">
-        @csrf
-    </form>
 
     <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
         @csrf
@@ -49,32 +45,14 @@
             <x-input-error class="mt-2" :messages="$errors->profileUpdate->get('name')" />
         </div>
 
-        <div>
-            <x-input-label for="email" value="E-Mail-Adresse" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
-            <x-input-error class="mt-2" :messages="$errors->profileUpdate->get('email')" />
-
-            @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div>
-                    <p class="text-sm mt-2 text-stone-800 dark:text-stone-200">
-                        Ihre E-Mail-Adresse ist nicht bestätigt.
-
-                        <button form="send-verification" class="underline text-sm text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 dark:focus:ring-offset-night-900">
-                            Klicken Sie hier, um die Bestätigungs-E-Mail erneut zu senden.
-                        </button>
-                    </p>
-
-                    @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-medium text-sm text-green-600 dark:text-green-400">
-                            Ein neuer Bestätigungslink wurde an Ihre E-Mail-Adresse gesendet.
-                        </p>
-                    @endif
-                </div>
-            @endif
-        </div>
-
         <div class="flex items-center gap-4">
             <x-primary-button>Speichern</x-primary-button>
+
+            @if ($closable ?? false)
+                <x-secondary-button type="button" x-data="" x-on:click="$dispatch('close')">
+                    Schließen
+                </x-secondary-button>
+            @endif
 
             @if (session('status') === 'profile-updated')
                 <p

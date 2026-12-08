@@ -28,9 +28,13 @@
                     <button type="button"
                             x-data=""
                             x-on:click="$dispatch('open-modal', 'profile-edit')"
+                            title="Profil bearbeiten"
                             class="flex items-center gap-2 text-brand-100/90 font-medium hover:text-white transition rounded-full focus:outline-none focus:ring-2 focus:ring-white/50">
                         <x-avatar :user="Auth::user()" size="sm" />
                         {{ Auth::user()->name }}
+                        <svg class="w-4 h-4 text-brand-200/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
                     </button>
 
                     <form method="POST" action="{{ route('logout') }}">
@@ -103,6 +107,9 @@
                         class="flex items-center justify-center gap-2 font-medium w-full">
                     <x-avatar :user="Auth::user()" size="sm" />
                     {{ Auth::user()->name }}
+                    <svg class="w-4 h-4 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
                 </button>
 
                 <form method="POST" action="{{ route('logout') }}">

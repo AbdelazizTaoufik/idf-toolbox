@@ -37,7 +37,6 @@ class ProfileController extends Controller
         $validated = $request->validated();
 
         $user->name = $validated['name'];
-        $user->email = $validated['email'];
 
         if ($request->boolean('remove_avatar')) {
             $this->avatars->delete($user->avatar);
@@ -47,10 +46,6 @@ class ProfileController extends Controller
         if ($request->hasFile('avatar')) {
             $this->avatars->delete($user->avatar);
             $user->avatar = $this->avatars->store($request->file('avatar'));
-        }
-
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
         }
 
         $user->save();
