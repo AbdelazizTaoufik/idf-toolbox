@@ -36,7 +36,7 @@ class ProfileController extends Controller
         $user = $request->user();
         $validated = $request->validated();
 
-        $user->name = trim($validated['first_name'].' '.($validated['last_name'] ?? ''));
+        $user->name = $validated['name'];
         $user->email = $validated['email'];
 
         if ($request->boolean('remove_avatar')) {

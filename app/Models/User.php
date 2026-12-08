@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Support\Str;
 use App\Notifications\VerifyEmailNotification;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -64,16 +63,6 @@ class User extends Authenticatable implements MustVerifyEmail
     public function getAvatarUrlAttribute(): ?string
     {
         return $this->avatar ? route('avatar', basename($this->avatar)) : null;
-    }
-
-    public function getFirstNameAttribute(): string
-    {
-        return Str::before($this->name, ' ');
-    }
-
-    public function getLastNameAttribute(): string
-    {
-        return Str::contains($this->name, ' ') ? Str::after($this->name, ' ') : '';
     }
 
     /**
