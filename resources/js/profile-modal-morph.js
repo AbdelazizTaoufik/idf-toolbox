@@ -184,34 +184,32 @@ function revealEnd(root, prepared) {
         }
 
         const endSnap = snapshot(target);
-        const scaleX = snap.width / endSnap.width;
-        const scaleY = snap.height / endSnap.height;
-        const dx = snap.left - endSnap.left;
-        const dy = snap.top - endSnap.top;
+        const scaleX = endSnap.width / snap.width;
+        const scaleY = endSnap.height / snap.height;
+        const dx = endSnap.left - snap.left;
+        const dy = endSnap.top - snap.top;
 
-        // Re-anchor the clone to its *final* layout box now that it's
-        // known; the starting transform below compensates so it still
-        // looks exactly like it did a moment ago. From here on only
-        // transform/color/shadow/radius animate - no geometry, no reflow.
-        Object.assign(clone.style, {
-            top: `${endSnap.top}px`,
-            left: `${endSnap.left}px`,
-            width: `${endSnap.width}px`,
-            height: `${endSnap.height}px`,
-        });
-
+        // The clone's own box stays at its *source* size/position for the
+        // whole flight (set once, in createClone) - only `transform` moves
+        // and scales it to the destination. Scaling the box itself (the
+        // earlier approach) only looks right if every descendant is sized
+        // in percentages; the avatar form's preview images are fixed-size
+        // (h-28 w-28) regardless of their wrapper, so resizing the wrapper
+        // left them uncropped-but-clipped instead of shrinking. A transform
+        // scales the whole painted subtree uniformly no matter how its
+        // descendants size themselves.
         const animation = clone.animate(
             [
                 {
-                    transform: `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`,
-                    borderRadius: correctedBorderRadius(snap.borderRadiusPx, scaleX, scaleY),
+                    transform: 'translate(0px, 0px) scale(1, 1)',
+                    borderRadius: `${snap.borderRadiusPx}px`,
                     backgroundColor: snap.backgroundColor,
                     boxShadow: snap.boxShadow,
                     color: snap.color,
                 },
                 {
-                    transform: 'translate(0px, 0px) scale(1, 1)',
-                    borderRadius: `${endSnap.borderRadiusPx}px`,
+                    transform: `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`,
+                    borderRadius: correctedBorderRadius(endSnap.borderRadiusPx, scaleX, scaleY),
                     backgroundColor: endSnap.backgroundColor,
                     boxShadow: endSnap.boxShadow,
                     color: endSnap.color,
@@ -261,7 +259,12 @@ export function initProfileModalMorph() {
         if (prefersReducedMotion()) return;
 
         const prepared = captureStart(trigger);
+        // Hide both ends: the panel is about to appear there, and the
+        // trigger button should stay hidden for as long as the modal is
+        // open (it's revealed again - symmetrically - by close()'s own
+        // revealEnd once the modal has shrunk back into it).
         hideTargets(panel, prepared);
+        hideTargets(trigger, prepared);
         // Double rAF: give Alpine's reactive `show = true` a chance to
         // actually remove `display: none` and paint before we measure the
         // now-visible panel's real (settled) position.
