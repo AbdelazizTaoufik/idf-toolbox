@@ -35,7 +35,7 @@
             <input type="hidden" name="remove_avatar" :value="removeAvatar ? 1 : 0">
 
             <div class="flex items-center gap-4">
-                <div data-transition-id="profile-avatar" class="h-28 w-28 shrink-0">
+                <div data-transition-id="profile-avatar" class="h-28 w-28 shrink-0 rounded-full overflow-hidden">
                     <img x-show="preview" :src="preview" class="h-28 w-28 rounded-full object-cover">
                     <img x-show="!preview && selectedPreset" :src="presetUrl(selectedPreset)" class="h-28 w-28 rounded-full object-cover">
                     <div x-show="!preview && !selectedPreset">
