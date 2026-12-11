@@ -8,6 +8,13 @@
             </a>
         </div>
 
+        @php
+            // x-avatar expects ->avatar_url / ->name; fall back to a stand-in for comments whose
+            // author was deleted (user_id is nullable with nullOnDelete on submission_comments).
+            // Same pattern as resources/views/components/marker-stack.blade.php.
+            $fallbackUser = (object) ['avatar_url' => null, 'name' => 'Ehemaliger Nutzer'];
+        @endphp
+
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-1">{{ $submission->title }}</h1>
         <p class="text-stone-500 dark:text-stone-400 mb-6">Kommentare</p>
 
@@ -22,15 +29,7 @@
                     </div>
                 @endif
                 <div class="px-6 py-4 flex items-start gap-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
-                    @if($comment->user)
-                        <x-avatar :user="$comment->user" size="sm" />
-                    @else
-                        <span class="h-7 w-7 inline-flex items-center justify-center rounded-full bg-stone-200 dark:bg-night-700 overflow-hidden shrink-0">
-                            <svg class="h-2/3 w-2/3 text-stone-400 dark:text-stone-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-11 1.944-11 5.8V22h22v-2.2c0-3.856-7.134-5.8-11-5.8z"/>
-                            </svg>
-                        </span>
-                    @endif
+                    <x-avatar :user="$comment->user ?? $fallbackUser" size="sm" />
                     <div class="flex-1">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="font-medium text-stone-900 dark:text-white">

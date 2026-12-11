@@ -77,6 +77,25 @@ class SubmissionCommentTest extends TestCase
         $this->actingAs($admin)->post(route('admin.submission.comments.store', $submission), ['body' => 'x'])->assertForbidden();
     }
 
+    public function test_comment_of_a_deleted_author_renders_the_shared_avatar_fallback(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        $author = User::factory()->create();
+        $submission = Submission::create(['title' => 't', 'text' => 'x']);
+        $submission->comments()->create(['user_id' => $author->id, 'body' => 'Verwaister Kommentar']);
+
+        $author->delete(); // nullOnDelete leaves the comment with user_id = null
+
+        $response = $this->actingAs($admin)->get(route('admin.submission.comments.index', $submission));
+
+        $response->assertOk();
+        $response->assertSee('Verwaister Kommentar');
+        $response->assertSee('Ehemaliger Nutzer');
+        // rendered through the shared <x-avatar> component (same fallback-object pattern as
+        // marker-stack), not a hand-copied duplicate of its internals
+        $response->assertSee('inline-flex items-center justify-center rounded-full bg-stone-200 dark:bg-night-700 overflow-hidden shrink-0', false);
+    }
+
     public function test_comment_input_is_pinned_to_the_bottom_of_the_viewport(): void
     {
         // Spec: "Eingabefeld unten fixiert, direkt über der Tastatur" - one of the two
