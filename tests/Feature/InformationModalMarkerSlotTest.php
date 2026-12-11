@@ -39,15 +39,38 @@ class InformationModalMarkerSlotTest extends TestCase
     public function test_submission_card_passes_marker_stack_into_information_modal(): void
     {
         $admin = $this->adminWithSubmissionsAccess();
+        // The marking user is deliberately NOT the viewer: the navbar prints the logged-in
+        // user's name twice, which would blur the marker-stack occurrence count below.
+        $marker = User::factory()->create(['name' => 'Marker Markiererin']);
         $submission = Submission::create(['title' => 'Mit Marker', 'text' => 'x']);
-        SubmissionMark::toggleFor($submission, $admin);
+        SubmissionMark::toggleFor($submission, $marker);
 
         $response = $this->actingAs($admin)->get('/admin/submissions');
 
         $response->assertOk();
-        // the marker-stack for this submission's active mark appears inside the page once,
-        // and the information-modal id ties it to the right submission
-        $response->assertSee("id=\"{$submission->id}\"", false);
-        $response->assertSee($admin->name);
+        $content = $response->getContent();
+
+        // The information modal for this submission must exist (its wrapper id is the
+        // submission id) ...
+        $this->assertStringContainsString("id=\"{$submission->id}\"", $content);
+
+        // ... and the marker-stack must be rendered TWICE for this one active mark:
+        // once in the always-visible card body, once inside the information modal's slot.
+        // A count of 1 means one of the two <x-marker-stack> instances was dropped —
+        // exactly the regression this test guards.
+        $this->assertSame(
+            2,
+            substr_count($content, $marker->name),
+            'Expected the marking user to appear twice: once in the card-body marker-stack '
+            .'and once in the information-modal slot.'
+        );
+
+        // And one of those occurrences has to be inside the modal wrapper, not both in the card.
+        $modalStart = strpos($content, "id=\"{$submission->id}\"");
+        $this->assertStringContainsString(
+            $marker->name,
+            substr($content, $modalStart),
+            'Expected the marker-stack to be rendered inside the information modal.'
+        );
     }
 }
