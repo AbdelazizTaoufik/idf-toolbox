@@ -458,7 +458,10 @@ public function test_marker_stack_renders_nothing_for_empty_marks(): void
 public function test_marker_stack_lists_all_names_up_to_three(): void
 {
     $users = User::factory()->count(2)->create();
-    $marks = $users->map(fn ($u) => new SubmissionMark(['user_id' => $u->id]))->each(fn ($m, $i) => $m->setRelation('user', $users[$i]));
+    $marks = $users->map(fn ($u) => new SubmissionMark(['user_id' => $u->id]))->each(function ($m, $i) use ($users) {
+        $m->created_at = now()->subHours($i); // set directly: not mass-assignable, and the overflow list needs a real timestamp to format
+        $m->setRelation('user', $users[$i]);
+    });
 
     $html = \Illuminate\Support\Facades\Blade::render('<x-marker-stack :marks="$marks" />', ['marks' => $marks]);
 
@@ -470,7 +473,10 @@ public function test_marker_stack_lists_all_names_up_to_three(): void
 public function test_marker_stack_shows_overflow_badge_above_three(): void
 {
     $users = User::factory()->count(5)->create();
-    $marks = $users->map(fn ($u) => new SubmissionMark(['user_id' => $u->id]))->each(fn ($m, $i) => $m->setRelation('user', $users[$i]));
+    $marks = $users->map(fn ($u) => new SubmissionMark(['user_id' => $u->id]))->each(function ($m, $i) use ($users) {
+        $m->created_at = now()->subHours($i); // set directly: not mass-assignable, and the overflow list needs a real timestamp to format
+        $m->setRelation('user', $users[$i]);
+    });
 
     $html = \Illuminate\Support\Facades\Blade::render('<x-marker-stack :marks="$marks" />', ['marks' => $marks]);
 
