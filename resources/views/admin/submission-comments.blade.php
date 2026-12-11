@@ -64,21 +64,21 @@
              so scrolled comments don't shine through. -mx-4 px-4 lets that background bleed
              to the container's padding edges. --}}
         <div class="sticky bottom-0 z-30 -mx-4 px-4 pt-4 pb-6 bg-stone-50 dark:bg-night-950">
-        <form method="POST" action="{{ route('admin.submission.comments.store', $submission) }}"
-              class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6">
-            @csrf
-            <label for="body" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-2">Neuer Kommentar</label>
-            <textarea id="body" name="body" rows="3" maxlength="2000" required
-                      class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">{{ old('body') }}</textarea>
-            @error('body')
-                <p class="text-sm text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
-            @enderror
-            <div class="mt-4 flex justify-end">
-                <button type="submit" class="px-6 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white rounded-full transition duration-300 font-medium">
-                    Senden
-                </button>
-            </div>
-        </form>
+            <form method="POST" action="{{ route('admin.submission.comments.store', $submission) }}"
+                  class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6">
+                @csrf
+                <label for="body" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-2">Neuer Kommentar</label>
+                <textarea id="body" name="body" rows="3" maxlength="2000" required
+                          class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">{{ old('body') }}</textarea>
+                @error('body')
+                    <p class="text-sm text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
+                @enderror
+                <div class="mt-4 flex justify-end">
+                    <button type="submit" class="px-6 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white rounded-full transition duration-300 font-medium">
+                        Senden
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </x-layout>
