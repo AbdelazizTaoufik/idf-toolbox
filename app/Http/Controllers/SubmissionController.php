@@ -72,7 +72,8 @@ class SubmissionController extends Controller
 
         $this->applySubmissionFilters($query, $request);
 
-        $query->with('activeMarks.user')->withCount('comments')->withMax('comments', 'created_at');
+        // meetingGroup is eager-loaded because every card renders its group chip.
+        $query->with(['activeMarks.user', 'meetingGroup'])->withCount('comments')->withMax('comments', 'created_at');
 
         $submissions = $query->orderBy('created_at', 'desc')->paginate(10);
         $meetingGroups = MeetingGroup::orderBy('name')->get();

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AdminModule;
+use App\Models\MeetingGroup;
 use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -92,8 +93,13 @@ class SubmissionCardLayoutTest extends TestCase
     public function test_marked_card_is_highlighted_without_firing_extra_queries_per_card(): void
     {
         $admin = $this->adminWithSubmissionsAccess();
-        $markedSubmission = Submission::create(['title' => 'Markiert', 'text' => 'x']);
-        $unmarkedSubmission = Submission::create(['title' => 'Unmarkiert', 'text' => 'x']);
+        // At least one submission needs a real meeting group: the card renders
+        // $submission->meetingGroup for its group chip, and a null FK short-circuits the
+        // BelongsTo without ever querying - which would leave this test blind to a missing
+        // meetingGroup eager-load.
+        $group = MeetingGroup::create(['name' => 'Redaktion']);
+        $markedSubmission = Submission::create(['title' => 'Markiert', 'text' => 'x', 'meeting_group_id' => $group->id]);
+        $unmarkedSubmission = Submission::create(['title' => 'Unmarkiert', 'text' => 'x', 'meeting_group_id' => $group->id]);
 
         $this->actingAs($admin)->post(route('admin.submission.mark', $markedSubmission))->assertRedirect();
 
@@ -111,11 +117,12 @@ class SubmissionCardLayoutTest extends TestCase
         preg_match_all('/title="(Markieren|Markierung entfernen)"/', $response->getContent(), $markButtonTitles);
         $this->assertSame(['Markierung entfernen', 'Markieren'], $markButtonTitles[1], 'Expected exactly one marked and one unmarked mark-button state.');
 
-        // Eager-loaded activeMarks must be reused per card (no N+1): with the fix in place this
-        // request fires 7 queries total (submissions, counts, max dates, comment-views, meeting
-        // groups, search-suggestions, session/auth lookups). A regression back to calling
-        // isMarkedBy() per card adds one extra query per card (9 total for these 2 cards) —
-        // verified by temporarily reverting the fix during review.
-        $this->assertLessThanOrEqual(8, $queryCount, "Unexpectedly high query count ({$queryCount}); possible N+1 on activeMarks.");
+        // activeMarks and meetingGroup must both be eager-loaded and reused per card (no N+1):
+        // with both eager-loads in place this request fires exactly 8 queries (submissions,
+        // counts, max dates, active marks, meeting group of the cards, comment-views, the
+        // meeting-group filter list / search-suggestions, auth lookup). Dropping either
+        // eager-load adds one query per card — verified by temporarily removing `meetingGroup`
+        // from the controller's with([...]) call, which pushes this to 9 and fails here.
+        $this->assertLessThanOrEqual(8, $queryCount, "Unexpectedly high query count ({$queryCount}); possible N+1 on activeMarks or meetingGroup.");
     }
 }
