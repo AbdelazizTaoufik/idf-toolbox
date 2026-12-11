@@ -11,6 +11,7 @@ class SubmissionComment extends Model
         'submission_id',
         'user_id',
         'body',
+        'created_at',
     ];
 
     public function submission(): BelongsTo

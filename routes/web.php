@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookLoanController;
 use App\Http\Controllers\MeetingGroupController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubmissionCommentController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\SubmissionMarkController;
 use App\Http\Controllers\UserController;
@@ -50,6 +51,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
             ->name('admin.submission.view');
         Route::post('/admin/submissions/{submission}/mark', [SubmissionMarkController::class, 'toggle'])
             ->name('admin.submission.mark');
+        Route::get('/admin/submissions/{submission}/comments', [SubmissionCommentController::class, 'index'])
+            ->name('admin.submission.comments.index');
+        Route::post('/admin/submissions/{submission}/comments', [SubmissionCommentController::class, 'store'])
+            ->name('admin.submission.comments.store');
+        Route::delete('/admin/submissions/{submission}/comments/{comment}', [SubmissionCommentController::class, 'destroy'])
+            ->name('admin.submission.comments.destroy');
     });
 
     // Benutzerverwaltung
