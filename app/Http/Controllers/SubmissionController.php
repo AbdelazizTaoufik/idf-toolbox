@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSubmissionsRequesst;
 use App\Models\MeetingGroup;
 use App\Models\Submission;
+use App\Models\SubmissionCommentView;
 use Illuminate\Http\Request;
 
 class SubmissionController extends Controller
@@ -59,8 +60,14 @@ class SubmissionController extends Controller
             $query->whereHas('activeMarks', fn ($q) => $q->where('user_id', auth()->id()));
         }
 
+        $query->with('activeMarks.user')->withCount('comments')->withMax('comments', 'created_at');
+
         $submissions = $query->orderBy('created_at', 'desc')->paginate(10);
         $meetingGroups = MeetingGroup::orderBy('name')->get();
+
+        $lastViewedMap = SubmissionCommentView::where('user_id', auth()->id())
+            ->whereIn('submission_id', $submissions->pluck('id'))
+            ->pluck('viewed_at', 'submission_id');
 
         // Get search suggestions from filtered query (clone to avoid pagination effects)
         $suggestionQuery = Submission::query();
@@ -85,6 +92,6 @@ class SubmissionController extends Controller
         }
         $searchSuggestions = $suggestionQuery->orderBy('title')->pluck('title')->unique();
 
-        return view('admin.submission', compact('submissions', 'meetingGroups', 'searchSuggestions'));
+        return view('admin.submission', compact('submissions', 'meetingGroups', 'searchSuggestions', 'lastViewedMap'));
     }
 }
