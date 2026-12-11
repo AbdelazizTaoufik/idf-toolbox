@@ -4,12 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\AdminModule;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AdminModuleAccessTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     public function test_admin_without_any_module_sees_no_buttons_and_cannot_open_sub_pages()
     {

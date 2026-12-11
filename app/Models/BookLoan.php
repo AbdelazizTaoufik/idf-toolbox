@@ -21,6 +21,7 @@ class BookLoan extends Model
     ];
 
     protected $casts = [
+        'user_id' => 'integer',
         'loaned_at' => 'datetime',
         'returned_at' => 'datetime',
     ];

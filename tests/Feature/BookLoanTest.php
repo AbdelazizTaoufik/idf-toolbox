@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\BookLoan;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 class BookLoanTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     public function test_store_creates_a_book_loan_for_the_authenticated_user()
     {

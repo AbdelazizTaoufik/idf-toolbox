@@ -5,12 +5,12 @@ namespace Tests\Feature;
 use App\Models\AdminModule;
 use App\Models\MeetingGroup;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AdminMeetingGroupSortingTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     protected function setUp(): void
     {

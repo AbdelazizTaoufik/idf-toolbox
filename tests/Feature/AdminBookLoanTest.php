@@ -5,14 +5,14 @@ namespace Tests\Feature;
 use App\Models\AdminModule;
 use App\Models\BookLoan;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminBookLoanTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     private function adminWithBookLoansAccess(): User
     {
