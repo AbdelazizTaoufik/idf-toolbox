@@ -17,7 +17,8 @@ use App\Http\Controllers\SubmissionController;
 
 
 Route::post('/submissions', [SubmissionController::class, 'store'])->name('store.submission');
-Route::delete('/submissions/{submission}', [SubmissionController::class, 'destroy'])->name('destroy.submission');
+// Note: the submission delete route lives in routes/web.php so it is covered by auth,
+// the admin.module:submissions gate and CSRF protection.
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();

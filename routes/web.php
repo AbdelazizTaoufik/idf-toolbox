@@ -49,6 +49,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::middleware('admin.module:submissions')->group(function () {
         Route::get('/admin/submissions', [SubmissionController::class, 'getAdminSubmissionView'])
             ->name('admin.submission.view');
+        Route::delete('/admin/submissions/{submission}', [SubmissionController::class, 'destroy'])
+            ->name('destroy.submission');
         Route::post('/admin/submissions/{submission}/mark', [SubmissionMarkController::class, 'toggle'])
             ->name('admin.submission.mark');
         Route::get('/admin/submissions/{submission}/comments', [SubmissionCommentController::class, 'index'])
