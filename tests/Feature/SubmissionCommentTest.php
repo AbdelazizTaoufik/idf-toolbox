@@ -77,6 +77,25 @@ class SubmissionCommentTest extends TestCase
         $this->actingAs($admin)->post(route('admin.submission.comments.store', $submission), ['body' => 'x'])->assertForbidden();
     }
 
+    public function test_comment_input_is_pinned_to_the_bottom_of_the_viewport(): void
+    {
+        // Spec: "Eingabefeld unten fixiert, direkt über der Tastatur" - one of the two
+        // reasons the comment thread is a full page instead of a modal.
+        $admin = $this->adminWithSubmissionsAccess();
+        $submission = Submission::create(['title' => 't', 'text' => 'x']);
+
+        $response = $this->actingAs($admin)->get(route('admin.submission.comments.index', $submission));
+
+        $response->assertOk();
+        // the sticky wrapper must sit directly before the comment form and carry an opaque
+        // page-coloured background so scrolled comments don't show through it
+        $response->assertSeeInOrder([
+            'sticky bottom-0',
+            'bg-stone-50 dark:bg-night-950',
+            route('admin.submission.comments.store', $submission),
+        ], false);
+    }
+
     public function test_unread_divider_marks_comments_created_after_previous_visit(): void
     {
         $admin = $this->adminWithSubmissionsAccess();
