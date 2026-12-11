@@ -17,7 +17,14 @@
                 preview: null,
                 selectedPreset: @js($user->avatar_preset),
                 removeAvatar: false,
+                zoomed: false,
+                avatarUrl: @js($user->avatar_url),
                 presetUrl(id) { return '{{ asset('images/avatars') }}/preset-' + id + '.svg'; },
+                currentImage() {
+                    if (this.preview) return this.preview;
+                    if (this.selectedPreset) return this.presetUrl(this.selectedPreset);
+                    return this.avatarUrl;
+                },
                 pickPreset(id) {
                     this.selectedPreset = id;
                     this.preview = null;
@@ -35,12 +42,33 @@
             <input type="hidden" name="remove_avatar" :value="removeAvatar ? 1 : 0">
 
             <div class="flex items-center gap-4">
-                <div data-transition-id="profile-avatar" class="h-28 w-28 shrink-0 rounded-full overflow-hidden">
+                <button type="button"
+                        data-transition-id="profile-avatar"
+                        x-on:click="currentImage() && (zoomed = true)"
+                        :class="currentImage() ? 'cursor-zoom-in' : 'cursor-default'"
+                        :aria-label="currentImage() ? 'Profilbild vergrößern' : false"
+                        class="h-28 w-28 shrink-0 rounded-full overflow-hidden block focus:outline-none">
                     <img x-show="preview" :src="preview" class="h-28 w-28 rounded-full object-cover">
                     <img x-show="!preview && selectedPreset" :src="presetUrl(selectedPreset)" class="h-28 w-28 rounded-full object-cover">
                     <div x-show="!preview && !selectedPreset">
                         <x-avatar :user="$user" size="xl" />
                     </div>
+                </button>
+
+                <!-- Profilbild vergrößert - nur für eigene Bilder/Standard-Profilbilder, nicht für "kein Profilbild" -->
+                <div
+                    x-show="zoomed"
+                    x-on:click="zoomed = false"
+                    style="display: none;"
+                    class="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4"
+                    x-transition:enter="ease-out duration-300"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="ease-in duration-200"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                >
+                    <img :src="currentImage()" alt="Profilbild (groß)" class="max-w-full max-h-full rounded-xl">
                 </div>
 
                 <div class="space-y-2">
@@ -90,16 +118,6 @@
                 <x-secondary-button type="button" data-modal-close x-data="" x-on:click="$dispatch('close')">
                     Schließen
                 </x-secondary-button>
-            @endif
-
-            @if (session('status') === 'profile-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-stone-600 dark:text-stone-400"
-                >Gespeichert.</p>
             @endif
         </div>
     </form>
