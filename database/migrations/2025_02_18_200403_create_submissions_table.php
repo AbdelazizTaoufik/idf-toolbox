@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('submissions', function (Blueprint $table) {
-            $table->uuid('id');
+            $table->uuid('id')->primary();
             $table->string('title');
             $table->text('text');
             $table->timestamps();
