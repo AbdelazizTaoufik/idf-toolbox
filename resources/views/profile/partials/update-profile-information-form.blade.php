@@ -35,7 +35,7 @@
             <input type="hidden" name="remove_avatar" :value="removeAvatar ? 1 : 0">
 
             <div class="flex items-center gap-4">
-                <div class="h-28 w-28 shrink-0">
+                <div data-transition-id="profile-avatar" class="h-28 w-28 shrink-0">
                     <img x-show="preview" :src="preview" class="h-28 w-28 rounded-full object-cover">
                     <img x-show="!preview && selectedPreset" :src="presetUrl(selectedPreset)" class="h-28 w-28 rounded-full object-cover">
                     <div x-show="!preview && !selectedPreset">
@@ -87,7 +87,7 @@
             <x-primary-button>Speichern</x-primary-button>
 
             @if ($closable ?? false)
-                <x-secondary-button type="button" x-data="" x-on:click="$dispatch('close')">
+                <x-secondary-button type="button" data-modal-close x-data="" x-on:click="$dispatch('close')">
                     Schließen
                 </x-secondary-button>
             @endif
