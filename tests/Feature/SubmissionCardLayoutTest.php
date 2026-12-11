@@ -6,6 +6,7 @@ use App\Models\AdminModule;
 use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class SubmissionCardLayoutTest extends TestCase
@@ -37,13 +38,31 @@ class SubmissionCardLayoutTest extends TestCase
         $other = $this->adminWithSubmissionsAccess();
         $submission = Submission::create(['title' => 'Mit Kommentar', 'text' => 'x']);
         $submission->comments()->create(['user_id' => $other->id, 'body' => 'hi']);
+        $uncommented = Submission::create(['title' => 'Ohne Kommentar', 'text' => 'x']);
 
         $response = $this->actingAs($admin)->get('/admin/submissions');
 
         $response->assertOk();
         $response->assertSee(route('admin.submission.mark', $submission), false);
         $response->assertSee(route('admin.submission.comments.index', $submission), false);
-        $response->assertSee('1'); // comment count badge
+
+        // Verify the rendered comment-count badge value itself, not merely that a "1"
+        // substring exists somewhere on the page (it would, via IDs in the route URLs).
+        $commentsLinkHtml = $this->extractCommentsLinkMarkup($response->getContent(), $submission);
+        $this->assertStringContainsString('>1<', $commentsLinkHtml, 'Expected comment-count badge of "1" inside the commented submission\'s comments link.');
+
+        $uncommentedLinkHtml = $this->extractCommentsLinkMarkup($response->getContent(), $uncommented);
+        $this->assertStringContainsString('>0<', $uncommentedLinkHtml, 'Expected comment-count badge of "0" inside the uncommented submission\'s comments link.');
+    }
+
+    private function extractCommentsLinkMarkup(string $html, Submission $submission): string
+    {
+        $url = route('admin.submission.comments.index', $submission);
+        $start = strpos($html, 'href="' . $url . '"');
+        $this->assertNotFalse($start, "Comments link for submission {$submission->id} not found in response.");
+        $end = strpos($html, '</a>', $start);
+
+        return substr($html, $start, $end - $start);
     }
 
     public function test_filter_pills_for_marked_and_mine_are_present(): void
@@ -56,5 +75,47 @@ class SubmissionCardLayoutTest extends TestCase
         $response->assertOk();
         $response->assertSee('marked=any', false);
         $response->assertSee('marked=mine', false);
+    }
+
+    public function test_search_form_preserves_active_marked_pill_via_hidden_field(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        Submission::create(['title' => 'x', 'text' => 'x']);
+
+        $response = $this->actingAs($admin)->get('/admin/submissions?marked=mine');
+
+        $response->assertOk();
+        $response->assertSee('name="marked"', false);
+        $response->assertSee('value="mine"', false);
+    }
+
+    public function test_marked_card_is_highlighted_without_firing_extra_queries_per_card(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        $markedSubmission = Submission::create(['title' => 'Markiert', 'text' => 'x']);
+        $unmarkedSubmission = Submission::create(['title' => 'Unmarkiert', 'text' => 'x']);
+
+        $this->actingAs($admin)->post(route('admin.submission.mark', $markedSubmission))->assertRedirect();
+
+        DB::enableQueryLog();
+        $response = $this->actingAs($admin)->get('/admin/submissions');
+        $queryCount = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        $response->assertOk();
+
+        // "Markierung entfernen" (remove mark) only renders for the card the viewer has marked.
+        $response->assertSeeInOrder(['Markiert', 'Markierung entfernen'], false);
+
+        $markButtonTitles = [];
+        preg_match_all('/title="(Markieren|Markierung entfernen)"/', $response->getContent(), $markButtonTitles);
+        $this->assertSame(['Markierung entfernen', 'Markieren'], $markButtonTitles[1], 'Expected exactly one marked and one unmarked mark-button state.');
+
+        // Eager-loaded activeMarks must be reused per card (no N+1): with the fix in place this
+        // request fires 7 queries total (submissions, counts, max dates, comment-views, meeting
+        // groups, search-suggestions, session/auth lookups). A regression back to calling
+        // isMarkedBy() per card adds one extra query per card (9 total for these 2 cards) —
+        // verified by temporarily reverting the fix during review.
+        $this->assertLessThanOrEqual(8, $queryCount, "Unexpectedly high query count ({$queryCount}); possible N+1 on activeMarks.");
     }
 }

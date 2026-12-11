@@ -1,7 +1,7 @@
 @props(['submission', 'lastViewed' => null])
 
 @php
-    $isMarked = $submission->isMarkedBy(auth()->user());
+    $isMarked = $submission->activeMarks->contains('user_id', auth()->id());
     $commentsCount = $submission->comments_count ?? 0;
     $hasUnreadComments = $commentsCount > 0 && (
         $lastViewed === null

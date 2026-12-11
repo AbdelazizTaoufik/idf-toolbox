@@ -9,6 +9,7 @@
         </div>
 
         <form method="GET" action="{{ route('admin.submission.view') }}" class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-8">
+            <input type="hidden" name="marked" value="{{ request('marked') }}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                 <!-- Search -->
                 <div class="flex items-center space-x-2 md:col-span-4">
