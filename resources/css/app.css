@@ -36,7 +36,14 @@
     }
   }
   .animate-fade-slide-in {
-    animation: fade-slide-in 300ms ease-out both;
+    /* `backwards`, not `both`: keeps the row hidden through its
+       --stagger-delay, but - unlike `both` - doesn't leave the `to`
+       keyframe's `transform: translateY(0)` applied forever afterwards.
+       Any transform at all, even a no-op identity one, makes the element a
+       new containing block for `position: fixed` descendants, which was
+       trapping return/photo modals rendered inside these cards instead of
+       covering the viewport. */
+    animation: fade-slide-in 300ms ease-out backwards;
     animation-delay: calc(var(--stagger-delay, 0) * 60ms);
   }
 

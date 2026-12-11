@@ -153,6 +153,23 @@ class AnimationMarkupTest extends TestCase
         $response->assertSee("editGroup('{$b->id}', 'Gruppe B'", false);
     }
 
+    public function test_fade_slide_in_does_not_leave_a_persistent_transform(): void
+    {
+        // `animation-fill-mode: both` holds the `to` keyframe's
+        // `transform: translateY(0)` forever after the animation ends. Any
+        // transform at all - even a no-op identity one - makes the element a
+        // new containing block for `position: fixed` descendants (CSS
+        // Transforms spec), so a return/photo modal rendered inside a
+        // .animate-fade-slide-in card gets trapped inside that card's box
+        // instead of covering the viewport (issues #8/#9). `backwards` keeps
+        // the pre-delay hidden state (needed for the stagger effect) without
+        // leaving anything applied once the animation completes.
+        $css = $this->appCss();
+
+        $this->assertMatchesRegularExpression('/animation:\s*fade-slide-in [^;]*\bbackwards\b/', $css);
+        $this->assertDoesNotMatchRegularExpression('/animation:\s*fade-slide-in [^;]*\bboth\b/', $css);
+    }
+
     public function test_mobile_menu_uses_alpine_transition(): void
     {
         $response = $this->get('/');
