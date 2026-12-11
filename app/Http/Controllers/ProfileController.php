@@ -37,6 +37,7 @@ class ProfileController extends Controller
         $validated = $request->validated();
 
         $user->name = $validated['name'];
+        $user->theme = $validated['theme'];
 
         if ($request->filled('avatar_preset')) {
             $this->avatars->delete($user->avatar);

@@ -111,6 +111,23 @@
             <x-input-error class="mt-2" :messages="$errors->profileUpdate->get('name')" />
         </div>
 
+        <div x-data="{ selectedTheme: @js(old('theme', $user->theme)) }">
+            <input type="hidden" name="theme" :value="selectedTheme">
+
+            <p class="text-sm font-medium text-stone-700 dark:text-stone-300 mb-2">Farb-Theme</p>
+            <div class="flex items-center gap-3">
+                @foreach (\App\Models\User::THEMES as $themeId => $label)
+                    <button type="button" title="{{ $label }}" x-on:click="selectedTheme = '{{ $themeId }}'"
+                            class="h-9 w-9 shrink-0 rounded-full border-2 transition"
+                            style="background-color: {{ ['red' => '#972d26', 'green' => '#26974f', 'purple' => '#682697', 'blue' => '#265b97', 'yellow' => '#977b26'][$themeId] }}"
+                            :class="selectedTheme === '{{ $themeId }}' ? 'border-stone-900 dark:border-white ring-2 ring-offset-2 ring-stone-400 dark:ring-offset-night-900' : 'border-transparent'">
+                        <span class="sr-only">{{ $label }}</span>
+                    </button>
+                @endforeach
+            </div>
+            <x-input-error class="mt-2" :messages="$errors->profileUpdate->get('theme')" />
+        </div>
+
         <div class="flex items-center gap-4">
             <x-primary-button>Speichern</x-primary-button>
 

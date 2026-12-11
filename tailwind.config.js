@@ -15,30 +15,34 @@ module.exports = {
         sans: ['Nunito', ...defaultTheme.fontFamily.sans],
       },
       colors: {
+        // brand/wine are driven by CSS custom properties (see resources/css/app.css)
+        // so the active color theme (data-theme="red"|"green"|"purple"|"blue"|"yellow"
+        // on <html>, picked per-user in profile settings) can swap every shade without
+        // touching any of the ~330 `bg-brand-*`/`border-wine-*` etc. call sites.
         brand: {
-          50: '#fceeee',
-          100: '#f7dbd9',
-          200: '#edb8b6',
-          300: '#df8c86',
-          400: '#cd5951',
-          500: '#b53930',
-          600: '#972d26',
-          700: '#78221c',
-          800: '#5a1b16',
-          900: '#3f1512',
-          950: '#260e0d',
+          50: 'rgb(var(--color-brand-50) / <alpha-value>)',
+          100: 'rgb(var(--color-brand-100) / <alpha-value>)',
+          200: 'rgb(var(--color-brand-200) / <alpha-value>)',
+          300: 'rgb(var(--color-brand-300) / <alpha-value>)',
+          400: 'rgb(var(--color-brand-400) / <alpha-value>)',
+          500: 'rgb(var(--color-brand-500) / <alpha-value>)',
+          600: 'rgb(var(--color-brand-600) / <alpha-value>)',
+          700: 'rgb(var(--color-brand-700) / <alpha-value>)',
+          800: 'rgb(var(--color-brand-800) / <alpha-value>)',
+          900: 'rgb(var(--color-brand-900) / <alpha-value>)',
+          950: 'rgb(var(--color-brand-950) / <alpha-value>)',
         },
         // Muted dark-mode-only red accent (deep wine) - replaces `brand` wherever
         // the vivid light-mode red would feel too intense against a dark page.
         wine: {
-          200: '#d9a8a1',
-          300: '#c68b82',
-          400: '#b5726a',
-          500: '#95564d',
-          600: '#6b2b26',
-          700: '#5a1b16',
-          800: '#4a1612',
-          900: '#32100d',
+          200: 'rgb(var(--color-wine-200) / <alpha-value>)',
+          300: 'rgb(var(--color-wine-300) / <alpha-value>)',
+          400: 'rgb(var(--color-wine-400) / <alpha-value>)',
+          500: 'rgb(var(--color-wine-500) / <alpha-value>)',
+          600: 'rgb(var(--color-wine-600) / <alpha-value>)',
+          700: 'rgb(var(--color-wine-700) / <alpha-value>)',
+          800: 'rgb(var(--color-wine-800) / <alpha-value>)',
+          900: 'rgb(var(--color-wine-900) / <alpha-value>)',
         },
         // Neutral near-black dark-mode surfaces - replaces `stone` card/page
         // backgrounds in dark mode so they read as black, not warm brown-grey.

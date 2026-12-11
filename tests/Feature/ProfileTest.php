@@ -33,13 +33,42 @@ class ProfileTest extends TestCase
             ->from('/profile')
             ->patch('/profile', [
                 'name' => 'Test User',
+                'theme' => 'green',
             ]);
 
         $response
             ->assertSessionHasNoErrors()
             ->assertRedirect('/profile');
 
-        $this->assertSame('Test User', $user->refresh()->name);
+        $user->refresh();
+        $this->assertSame('Test User', $user->name);
+        $this->assertSame('green', $user->theme);
+    }
+
+    public function test_an_invalid_theme_is_rejected(): void
+    {
+        $user = User::factory()->create(['theme' => 'red']);
+
+        $response = $this
+            ->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile', [
+                'name' => 'Test User',
+                'theme' => 'not-a-real-theme',
+            ]);
+
+        $response->assertSessionHasErrors('theme', null, 'profileUpdate');
+        $this->assertSame('red', $user->fresh()->theme);
+    }
+
+    public function test_the_selected_theme_is_rendered_as_a_data_attribute_on_html(): void
+    {
+        $user = User::factory()->create(['theme' => 'blue']);
+
+        $response = $this->actingAs($user)->get('/profile');
+
+        $response->assertOk();
+        $response->assertSee('data-theme="blue"', false);
     }
 
     public function test_user_can_delete_their_account(): void

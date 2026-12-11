@@ -26,6 +26,7 @@ class ProfileUpdateRequest extends FormRequest
             'avatar' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
             'avatar_preset' => ['nullable', 'integer', Rule::in(array_keys(User::AVATAR_PRESETS))],
             'remove_avatar' => ['nullable', 'boolean'],
+            'theme' => ['required', 'string', Rule::in(array_keys(User::THEMES))],
         ];
     }
 }
