@@ -61,7 +61,29 @@ class SubmissionController extends Controller
 
         $submissions = $query->orderBy('created_at', 'desc')->paginate(10);
         $meetingGroups = MeetingGroup::orderBy('name')->get();
-        $searchSuggestions = Submission::orderBy('title')->pluck('title')->unique();
+
+        // Get search suggestions from filtered query (clone to avoid pagination effects)
+        $suggestionQuery = Submission::query();
+        if ($request->has('search') && !empty($request->search)) {
+            $searchTerm = '%' . $request->search . '%';
+            $suggestionQuery->where(function ($q) use ($searchTerm) {
+                $q->where('title', 'like', $searchTerm)
+                ->orWhere('text', 'like', $searchTerm);
+            });
+        }
+        if ($request->has('meeting_group_id') && !empty($request->meeting_group_id)) {
+            if ($request->meeting_group_id === 'none') {
+                $suggestionQuery->whereNull('meeting_group_id');
+            } else {
+                $suggestionQuery->where('meeting_group_id', $request->meeting_group_id);
+            }
+        }
+        if ($request->input('marked') === 'any') {
+            $suggestionQuery->whereHas('activeMarks');
+        } elseif ($request->input('marked') === 'mine') {
+            $suggestionQuery->whereHas('activeMarks', fn ($q) => $q->where('user_id', auth()->id()));
+        }
+        $searchSuggestions = $suggestionQuery->orderBy('title')->pluck('title')->unique();
 
         return view('admin.submission', compact('submissions', 'meetingGroups', 'searchSuggestions'));
     }
