@@ -28,8 +28,6 @@
                 </span>
             </div>
         </div>
-
-        <x-marker-stack :marks="$submission->activeMarks" />
     </div>
 
     <div class="mt-4 flex items-center gap-2 border-t border-stone-100 dark:border-night-700 pt-4">
@@ -38,7 +36,9 @@
             :id="$submission->id"
             :title="$submission->title"
             :text="$submission->text"
-        />
+        >
+            <x-marker-stack :marks="$submission->activeMarks" />
+        </x-modals.information>
 
         <!-- Markieren -->
         <form method="POST" action="{{ route('admin.submission.mark', $submission) }}">

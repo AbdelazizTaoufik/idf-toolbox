@@ -27,6 +27,7 @@
                 <p class="text-base leading-relaxed text-stone-600 dark:text-stone-300">
                     {{ $text }}
                 </p>
+                @if(isset($slot) && trim((string) $slot) !== '')<div class="mt-4">{{ $slot }}</div>@endif
             </div>
             <!-- Modal footer -->
             <div class="flex items-center p-4 md:p-5 border-t border-stone-200 dark:border-night-700 rounded-b">
