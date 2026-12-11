@@ -6,6 +6,7 @@ use App\Http\Requests\StoreSubmissionsRequesst;
 use App\Models\MeetingGroup;
 use App\Models\Submission;
 use App\Models\SubmissionCommentView;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class SubmissionController extends Controller
@@ -34,10 +35,14 @@ class SubmissionController extends Controller
         return view('create-submission', compact('meetingGroups'));
     }
 
-    public function getAdminSubmissionView(Request $request)
+    /**
+     * Apply the admin submission list's search / meeting-group / marked filters.
+     *
+     * Used for both the paginated list query and the search-suggestion query, so the
+     * suggestions always stay in sync with what the list actually shows.
+     */
+    private function applySubmissionFilters(Builder $query, Request $request): void
     {
-        $query = Submission::query();
-
         if ($request->has('search') && !empty($request->search)) {
             $searchTerm = '%' . $request->search . '%';
             $query->where(function ($q) use ($searchTerm) {
@@ -59,6 +64,13 @@ class SubmissionController extends Controller
         } elseif ($request->input('marked') === 'mine') {
             $query->whereHas('activeMarks', fn ($q) => $q->where('user_id', auth()->id()));
         }
+    }
+
+    public function getAdminSubmissionView(Request $request)
+    {
+        $query = Submission::query();
+
+        $this->applySubmissionFilters($query, $request);
 
         $query->with('activeMarks.user')->withCount('comments')->withMax('comments', 'created_at');
 
@@ -69,27 +81,10 @@ class SubmissionController extends Controller
             ->whereIn('submission_id', $submissions->pluck('id'))
             ->pluck('viewed_at', 'submission_id');
 
-        // Get search suggestions from filtered query (clone to avoid pagination effects)
+        // Get search suggestions from a separately filtered query (not the paginated one,
+        // to avoid pagination effects)
         $suggestionQuery = Submission::query();
-        if ($request->has('search') && !empty($request->search)) {
-            $searchTerm = '%' . $request->search . '%';
-            $suggestionQuery->where(function ($q) use ($searchTerm) {
-                $q->where('title', 'like', $searchTerm)
-                ->orWhere('text', 'like', $searchTerm);
-            });
-        }
-        if ($request->has('meeting_group_id') && !empty($request->meeting_group_id)) {
-            if ($request->meeting_group_id === 'none') {
-                $suggestionQuery->whereNull('meeting_group_id');
-            } else {
-                $suggestionQuery->where('meeting_group_id', $request->meeting_group_id);
-            }
-        }
-        if ($request->input('marked') === 'any') {
-            $suggestionQuery->whereHas('activeMarks');
-        } elseif ($request->input('marked') === 'mine') {
-            $suggestionQuery->whereHas('activeMarks', fn ($q) => $q->where('user_id', auth()->id()));
-        }
+        $this->applySubmissionFilters($suggestionQuery, $request);
         $searchSuggestions = $suggestionQuery->orderBy('title')->pluck('title')->unique();
 
         return view('admin.submission', compact('submissions', 'meetingGroups', 'searchSuggestions', 'lastViewedMap'));
