@@ -5,6 +5,7 @@ use App\Http\Controllers\BookLoanController;
 use App\Http\Controllers\MeetingGroupController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\SubmissionMarkController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +48,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::middleware('admin.module:submissions')->group(function () {
         Route::get('/admin/submissions', [SubmissionController::class, 'getAdminSubmissionView'])
             ->name('admin.submission.view');
+        Route::post('/admin/submissions/{submission}/mark', [SubmissionMarkController::class, 'toggle'])
+            ->name('admin.submission.mark');
     });
 
     // Benutzerverwaltung
