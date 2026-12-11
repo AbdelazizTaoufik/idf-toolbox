@@ -34,6 +34,7 @@ class SubmissionCommentController extends Controller
     public function destroy(Submission $submission, SubmissionComment $comment)
     {
         abort_if($comment->submission_id !== $submission->id, 404);
+        abort_if($comment->user_id === null, 403);
         abort_unless((int) $comment->user_id === (int) auth()->id(), 403);
 
         $comment->delete();

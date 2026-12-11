@@ -4,7 +4,7 @@
             <a href="{{ route('admin.submission.view') }}"
                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                Zurück zur Admin-Seite
+                Zurück zur Übersicht
             </a>
         </div>
 
@@ -13,6 +13,7 @@
 
         <div class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 divide-y divide-stone-100 dark:divide-night-700 mb-6">
             @forelse($comments as $comment)
+                {{-- Uses >= (not strict >) because both created_at and viewed_at have second precision only: a comment created in the same second as a prior visit's viewed_at must be shown as new, since strict > would hide it. The alternative risk (old comment re-flagged as new due to second-precision collision) cannot occur because previousViewedAt is always from a prior visit. --}}
                 @if($previousViewedAt !== null && !$comment->created_at->lessThan($previousViewedAt) && (!isset($dividerShown)))
                     @php($dividerShown = true)
                     <div class="px-6 py-2 text-center text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-wine-300 bg-brand-50 dark:bg-wine-900/30">

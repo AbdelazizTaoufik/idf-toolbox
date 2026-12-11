@@ -11,6 +11,8 @@ class SubmissionComment extends Model
         'submission_id',
         'user_id',
         'body',
+        // Included to allow tests to seed comments with explicit historical timestamps for chronological ordering validation.
+        // Production code (SubmissionCommentController::store) must never pass created_at from request input.
         'created_at',
     ];
 
