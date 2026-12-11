@@ -1,6 +1,14 @@
 <x-layout title="Admin">
     <div class="flex flex-col items-center justify-center py-16 px-4">
         @php $user = auth()->user(); @endphp
+        <div class="w-full max-w-4xl mb-6">
+            <a href="{{ route('welcome') }}"
+               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Zurück zur Startseite
+            </a>
+        </div>
+
         <div class="text-center max-w-2xl mx-auto mb-10">
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 text-sm font-semibold">
                 Admin-Bereich

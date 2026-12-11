@@ -42,6 +42,17 @@ class AdminModuleAccessTest extends TestCase
         $this->actingAs($admin)->get('/admin/meeting-groups')->assertForbidden();
     }
 
+    public function test_admin_home_has_a_back_to_start_page_link()
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $response = $this->actingAs($admin)->get('/admin');
+
+        $response->assertOk();
+        $response->assertSee('Zurück zur Startseite');
+        $response->assertSee('href="'.route('welcome').'"', false);
+    }
+
     public function test_non_admin_is_still_blocked_from_admin_area_entirely()
     {
         $user = User::factory()->create(['is_admin' => false]);
