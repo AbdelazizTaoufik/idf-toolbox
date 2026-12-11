@@ -28,6 +28,8 @@
                 </span>
             </div>
         </div>
+
+        <x-marker-stack :marks="$submission->activeMarks" />
     </div>
 
     <div class="mt-4 flex items-center gap-2 border-t border-stone-100 dark:border-night-700 pt-4">
