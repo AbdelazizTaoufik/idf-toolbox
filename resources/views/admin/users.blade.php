@@ -82,7 +82,6 @@
                     <thead class="bg-brand-50 dark:bg-wine-900/30 text-brand-800 dark:text-wine-200 border-b-2 border-brand-200 dark:border-wine-800">
                         <tr>
                             <th class="px-4 py-3 text-left font-semibold">Name</th>
-                            <th class="px-4 py-3 text-left font-semibold">E-Mail</th>
                             <th class="px-4 py-3 text-center font-semibold">Aktiviert</th>
                             <th class="px-4 py-3 text-center font-semibold">Admin</th>
                             <th class="px-4 py-3 text-left font-semibold">Berechtigungen</th>
@@ -96,11 +95,11 @@
                                 <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">
                                     <div class="flex items-center gap-3">
                                         <x-avatar :user="$user" size="sm" />
-                                        {{ $user->name }}
+                                        <div>
+                                            <div>{{ $user->name }}</div>
+                                            <div class="font-normal text-stone-600 dark:text-stone-400">{{ $user->email }}</div>
+                                        </div>
                                     </div>
-                                </td>
-                                <td class="px-4 py-4 text-stone-600 dark:text-stone-400">
-                                    {{ $user->email }}
                                 </td>
                                 <td class="px-4 py-4 text-center">
                                     @if($user->email_verified_at)
@@ -118,9 +117,13 @@
                                 </td>
                                 <td class="px-4 py-4 text-center">
                                     @if($user->is_admin)
-                                        <span class="inline-block px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 text-xs font-semibold rounded-full">Ja</span>
+                                        <svg class="w-6 h-6 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
                                     @else
-                                        <span class="inline-block px-2 py-1 bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-300 text-xs font-semibold rounded-full">Nein</span>
+                                        <svg class="w-6 h-6 text-red-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
                                     @endif
                                 </td>
                                 <td class="px-4 py-4">
@@ -181,13 +184,32 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="px-4 py-8 text-center text-stone-500 dark:text-stone-400">
+                                <td colspan="6" class="px-4 py-8 text-center text-stone-500 dark:text-stone-400">
                                     Keine Benutzer gefunden.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            <div class="px-4 py-3 border-t border-stone-100 dark:border-night-700 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-500 dark:text-stone-400">
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Benutzer aktivieren
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                    Benutzer deaktivieren
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Admin-Rechte gewähren / entziehen
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    Benutzer löschen
+                </span>
             </div>
         </div>
 

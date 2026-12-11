@@ -35,6 +35,27 @@ class UserControllerTest extends TestCase
         $response->assertSee('Benutzerverwaltung');
     }
 
+    public function test_user_table_merges_email_under_name_and_unifies_status_icons()
+    {
+        $admin = $this->createAdmin();
+        $target = User::factory()->create(['name' => 'Jane Example', 'email' => 'jane@example.com', 'is_admin' => true]);
+
+        $response = $this->actingAs($admin)->get(route('admin.users.index'));
+
+        $response->assertOk();
+        // email no longer has its own column header, and sits right after the name
+        $response->assertDontSee('>E-Mail<', false);
+        $response->assertSeeInOrder(['Jane Example', 'jane@example.com']);
+        // "Admin" status is now an icon like "Aktiviert", not a Ja/Nein badge
+        $response->assertDontSee('>Ja<', false);
+        $response->assertDontSee('>Nein<', false);
+        // the action-icon legend is present
+        $response->assertSee('Benutzer aktivieren');
+        $response->assertSee('Benutzer deaktivieren');
+        $response->assertSee('Admin-Rechte gewähren / entziehen');
+        $response->assertSee('Benutzer löschen');
+    }
+
     public function test_non_admin_cannot_access_user_management()
     {
         $user = User::factory()->create(['is_admin' => false]);
