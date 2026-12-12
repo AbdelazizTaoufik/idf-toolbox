@@ -243,6 +243,42 @@ function revealEnd(root, prepared) {
     });
 }
 
+// Generic two-ends morph: flies whatever carries `data-transition-id` inside
+// `triggerRoot` to its same-id counterpart inside `panelRoot` (open), or the
+// reverse (close). Both ends normally carry a single `data-transition-shape`
+// element (the button pill / modal panel box itself); a caller that also
+// wants specific inner content (e.g. an avatar image) to fly along just
+// gives that element a second, independent `data-transition-id` of its own -
+// `captureStart`/`revealEnd` handle any number of matched pairs in one pass.
+export function animateModalMorphOpen(triggerRoot, panelRoot) {
+    if (prefersReducedMotion()) return;
+    if (!triggerRoot || !panelRoot) return;
+
+    const prepared = captureStart(triggerRoot);
+    // Hide both ends: the panel is about to appear there, and the trigger
+    // should stay hidden for as long as the modal is open (it's revealed
+    // again - symmetrically - by animateModalMorphClose's own revealEnd
+    // once the modal has shrunk back into it).
+    hideTargets(panelRoot, prepared);
+    hideTargets(triggerRoot, prepared);
+    // Double rAF: give Alpine's reactive `show = true` a chance to actually
+    // remove `display: none` and paint before we measure the now-visible
+    // panel's real (settled) position.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => revealEnd(panelRoot, prepared));
+    });
+}
+
+export function animateModalMorphClose(panelRoot, triggerRoot) {
+    if (prefersReducedMotion()) return;
+    if (!panelRoot || !triggerRoot) return;
+    if (!isVisible(panelRoot)) return;
+
+    const prepared = captureStart(panelRoot);
+    hideTargets(triggerRoot, prepared);
+    revealEnd(triggerRoot, prepared);
+}
+
 export function initProfileModalMorph() {
     const panel = document.querySelector('[data-transition-id="profile-card"]:not([data-modal-trigger])');
     if (!panel) return;
@@ -254,51 +290,23 @@ export function initProfileModalMorph() {
         return document.querySelector('[data-modal-trigger="profile-edit"]');
     }
 
-    function open(trigger) {
-        lastTrigger = trigger;
-        if (prefersReducedMotion()) return;
-
-        const prepared = captureStart(trigger);
-        // Hide both ends: the panel is about to appear there, and the
-        // trigger button should stay hidden for as long as the modal is
-        // open (it's revealed again - symmetrically - by close()'s own
-        // revealEnd once the modal has shrunk back into it).
-        hideTargets(panel, prepared);
-        hideTargets(trigger, prepared);
-        // Double rAF: give Alpine's reactive `show = true` a chance to
-        // actually remove `display: none` and paint before we measure the
-        // now-visible panel's real (settled) position.
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => revealEnd(panel, prepared));
-        });
-    }
-
-    function close() {
-        if (prefersReducedMotion()) return;
-        if (!isVisible(panel)) return;
-
-        const trigger = pickTrigger();
-        if (!trigger) return;
-
-        const prepared = captureStart(panel);
-        hideTargets(trigger, prepared);
-        revealEnd(trigger, prepared);
-    }
-
     document.addEventListener('click', (event) => {
         const trigger = event.target.closest('[data-modal-trigger="profile-edit"]');
         if (trigger) {
-            open(trigger);
+            lastTrigger = trigger;
+            animateModalMorphOpen(trigger, panel);
             return;
         }
         if (event.target.closest('[data-modal-close], [data-modal-backdrop]') && isVisible(panel)) {
-            close();
+            const trigger = pickTrigger();
+            if (trigger) animateModalMorphClose(panel, trigger);
         }
     }, { capture: true });
 
     window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && isVisible(panel)) {
-            close();
+            const trigger = pickTrigger();
+            if (trigger) animateModalMorphClose(panel, trigger);
         }
     }, { capture: true });
 }

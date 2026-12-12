@@ -29,12 +29,19 @@
                     suggestions: [],
                     showSuggestions: false,
                     submitting: false,
-                    open() { this.show = true; this.step = 1; this.submitting = false; this.$nextTick(() => this.$refs.titleInput.focus()); },
+                    open() {
+                        this.show = true;
+                        this.step = 1;
+                        this.submitting = false;
+                        this.$nextTick(() => this.$refs.titleInput.focus());
+                        window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
+                    },
                     cancel() {
                         if (this.title.trim() !== '' || this.$refs.note.value.trim() !== '') {
                             if (!confirm('Eingaben verwerfen?')) return;
                         }
                         this.show = false;
+                        window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
                     },
                     goToStep2() {
                         if (this.title.trim() === '') { this.$refs.titleInput.focus(); return; }
@@ -62,6 +69,9 @@
                     </p>
                     <button
                         type="button"
+                        x-ref="trigger"
+                        data-transition-id="book-loan-create-panel"
+                        data-transition-shape
                         @click="open()"
                         class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white font-semibold rounded-full transition duration-200 shadow-warm hover:shadow-warm-lg"
                     >
@@ -73,7 +83,7 @@
                 <!-- Modal -->
                 <div
                     x-show="show"
-                    x-on:keydown.escape.window="show = false"
+                    x-on:keydown.escape.window="cancel()"
                     class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50"
                     style="display: {{ $errors->any() ? 'block' : 'none' }};"
                 >
@@ -89,15 +99,20 @@
                         x-transition:leave-end="opacity-0"
                     ></div>
 
+                    {{--
+                        data-transition-id/data-transition-shape hand this panel's entrance/exit
+                        entirely to the shared-element morph (resources/js/profile-modal-morph.js,
+                        wired from open()/cancel() above) - a clone covers it while hidden via
+                        opacity, so Alpine's usual translate/scale transition is deliberately
+                        skipped here to avoid animating the real panel at the same time as the
+                        clone (see modal.blade.php for the same pattern).
+                    --}}
                     <div
                         x-show="show"
+                        x-ref="panel"
+                        data-transition-id="book-loan-create-panel"
+                        data-transition-shape
                         class="relative mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
-                        x-transition:enter="ease-out duration-300"
-                        x-transition:enter-start="opacity-0 translate-y-4 sm:scale-95"
-                        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-                        x-transition:leave="ease-in duration-200"
-                        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-                        x-transition:leave-end="opacity-0 translate-y-4 sm:scale-95"
                     >
                         <button
                             type="button"

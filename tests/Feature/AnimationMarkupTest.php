@@ -106,12 +106,15 @@ class AnimationMarkupTest extends TestCase
         $response = $this->actingAs($user)->get('/buecher');
 
         $response->assertOk();
-        // 5 from this page's own 3 overlays (backdrop+panel for create-loan and
-        // return-loan modals = 4, + 1 for the single-element photo-zoom overlay),
-        // plus 2 more from the navbar's shared <x-modal> profile-edit component
-        // (backdrop+panel), plus 1 from the navbar's mobile menu (Task 7) -
-        // all of which render on every authenticated page via x-layout
-        $this->assertSame(8, substr_count($response->getContent(), 'x-transition:enter='));
+        // 4 from this page's own 3 overlays (backdrop-only for the create-loan modal,
+        // since its panel now hands its entrance/exit to the shared-element morph
+        // instead - see book-loans-index.blade.php's data-transition-id/
+        // data-transition-shape, same pattern as the profile-edit modal already uses;
+        // backdrop+panel for the return-loan modal = 2, + 1 for the single-element
+        // photo-zoom overlay), plus 2 more from the navbar's shared <x-modal>
+        // profile-edit component (backdrop+panel), plus 1 from the navbar's mobile
+        // menu (Task 7) - all of which render on every authenticated page via x-layout
+        $this->assertSame(7, substr_count($response->getContent(), 'x-transition:enter='));
     }
 
     public function test_flowbite_modals_have_fade_treatment(): void

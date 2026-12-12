@@ -4,9 +4,14 @@ import Alpine from 'alpinejs';
 
 import 'flowbite';
 
-import { initProfileModalMorph } from './profile-modal-morph';
+import { initProfileModalMorph, animateModalMorphOpen, animateModalMorphClose } from './profile-modal-morph';
 
 window.Alpine = Alpine;
+// Exposed for inline Alpine expressions (x-data methods) that want the same
+// shared-element morph as the profile-edit modal on a page-local modal -
+// see book-loans-index.blade.php's "Buch ausleihen" button for an example.
+window.animateModalMorphOpen = animateModalMorphOpen;
+window.animateModalMorphClose = animateModalMorphClose;
 
 Alpine.start();
 initProfileModalMorph();
