@@ -55,23 +55,24 @@ class SubmissionCollaborationSeeder extends Seeder
     private function seedAdmins(): array
     {
         $names = [
-            'Fatima Celik' => 'fatima@test.com',
-            'Malik Hassan' => 'malik@test.com',
-            'Noor Ibrahim' => 'noor@test.com',
-            'Bilal Sarac' => 'bilal@test.com',
+            'Fatima Celik' => ['email' => 'fatima@test.com', 'avatar_preset' => 2], // Kopftuch
+            'Malik Hassan' => ['email' => 'malik@test.com', 'avatar_preset' => 7], // Sonnenbrille
+            'Noor Ibrahim' => ['email' => 'noor@test.com', 'avatar_preset' => 6], // Brille
+            'Bilal Sarac' => ['email' => 'bilal@test.com', 'avatar_preset' => 3], // Vollbart
         ];
 
         $submissionsModule = AdminModule::where('key', AdminModule::SUBMISSIONS)->firstOrFail();
 
         $admins = [];
-        foreach ($names as $name => $email) {
+        foreach ($names as $name => $details) {
             $admin = User::firstOrCreate(
-                ['email' => $email],
+                ['email' => $details['email']],
                 [
                     'name' => $name,
                     'password' => bcrypt('test'),
                     'is_admin' => true,
                     'email_verified_at' => now(),
+                    'avatar_preset' => $details['avatar_preset'],
                 ]
             );
 

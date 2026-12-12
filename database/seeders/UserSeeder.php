@@ -21,28 +21,32 @@ class UserSeeder extends Seeder
                 'email' => 'admin@test.com',
                 'password' => bcrypt('test'),
                 'is_admin' => true,
-                'email_verified_at' => now()
+                'email_verified_at' => now(),
+                'avatar_preset' => 1, // Standard
             ],
             [
                 'name' => 'Test User',
                 'email' => 'user@test.com',
                 'password' => bcrypt('test'),
                 'is_admin' => false,
-                'email_verified_at' => now()
+                'email_verified_at' => now(),
+                'avatar_preset' => 8, // Neutral
             ],
             [
                 'name' => 'Inactive User',
                 'email' => 'inactive@test.com',
                 'password' => bcrypt('test'),
                 'is_admin' => false,
-                'email_verified_at' => now()
+                'email_verified_at' => now(),
+                'avatar_preset' => 6, // Brille
             ],
             [
                 'name' => 'Unverified User',
                 'email' => 'unverified@test.com',
                 'password' => bcrypt('test'),
                 'is_admin' => false,
-                'email_verified_at' => null
+                'email_verified_at' => null,
+                'avatar_preset' => 5, // Mütze
             ]
         ];
 

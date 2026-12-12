@@ -18,21 +18,22 @@ class BookLoanSeeder extends Seeder
     public function run()
     {
         $users = [
-            'Amina Khalil' => 'amina@test.com',
-            'Yusuf Demir' => 'yusuf@test.com',
-            'Sara Ahmadi' => 'sara@test.com',
-            'Omar Farouk' => 'omar@test.com',
+            'Amina Khalil' => ['email' => 'amina@test.com', 'avatar_preset' => 2], // Kopftuch
+            'Yusuf Demir' => ['email' => 'yusuf@test.com', 'avatar_preset' => 3], // Vollbart
+            'Sara Ahmadi' => ['email' => 'sara@test.com', 'avatar_preset' => 2], // Kopftuch
+            'Omar Farouk' => ['email' => 'omar@test.com', 'avatar_preset' => 4], // Schnurrbart
         ];
 
         $createdUsers = [];
-        foreach ($users as $name => $email) {
+        foreach ($users as $name => $details) {
             $createdUsers[$name] = User::firstOrCreate(
-                ['email' => $email],
+                ['email' => $details['email']],
                 [
                     'name' => $name,
                     'password' => bcrypt('test'),
                     'is_admin' => false,
                     'email_verified_at' => now(),
+                    'avatar_preset' => $details['avatar_preset'],
                 ]
             );
         }
