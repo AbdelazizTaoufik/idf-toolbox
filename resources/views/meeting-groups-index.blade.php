@@ -109,10 +109,10 @@
                                 <!-- Schritt 1: Name & Beschreibung -->
                                 <div
                                     x-show="step === 1"
-                                    x-transition:enter="transition ease-out duration-300"
+                                    x-transition:enter="transition ease-out duration-500"
                                     x-transition:enter-start="opacity-0 translate-x-6"
                                     x-transition:enter-end="opacity-100 translate-x-0"
-                                    x-transition:leave="transition ease-in duration-200"
+                                    x-transition:leave="transition ease-in duration-300"
                                     x-transition:leave-start="opacity-100 translate-x-0"
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
@@ -155,10 +155,10 @@
                                 <!-- Schritt 2: Termin & Sichtbarkeit -->
                                 <div
                                     x-show="step === 2"
-                                    x-transition:enter="transition ease-out duration-300"
+                                    x-transition:enter="transition ease-out duration-500"
                                     x-transition:enter-start="opacity-0 translate-x-6"
                                     x-transition:enter-end="opacity-100 translate-x-0"
-                                    x-transition:leave="transition ease-in duration-200"
+                                    x-transition:leave="transition ease-in duration-300"
                                     x-transition:leave-start="opacity-100 translate-x-0"
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
