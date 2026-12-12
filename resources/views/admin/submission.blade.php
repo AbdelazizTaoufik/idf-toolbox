@@ -74,19 +74,19 @@
             @php
                 $markedPill = request('marked');
             @endphp
-            <a href="{{ request()->fullUrlWithQuery(['marked' => null]) }}"
+            <a href="{{ request()->fullUrlWithQuery(['marked' => null, 'page' => null]) }}"
                class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill ? 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' : 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' }}">
                 Alle
             </a>
-            <a href="{{ request()->fullUrlWithQuery(['marked' => 'any']) }}"
+            <a href="{{ request()->fullUrlWithQuery(['marked' => 'any', 'page' => null]) }}"
                class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'any' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Markiert
             </a>
-            <a href="{{ request()->fullUrlWithQuery(['marked' => 'mine']) }}"
+            <a href="{{ request()->fullUrlWithQuery(['marked' => 'mine', 'page' => null]) }}"
                class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'mine' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Meine Markierungen
             </a>
-            <a href="{{ request()->fullUrlWithQuery(['marked' => 'none']) }}"
+            <a href="{{ request()->fullUrlWithQuery(['marked' => 'none', 'page' => null]) }}"
                class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'none' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Ohne Markierung
             </a>
