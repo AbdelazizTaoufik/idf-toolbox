@@ -33,7 +33,7 @@ const PRESETS = [
     { id: 2, label: 'Kopftuch', backgroundColor: ['c0aede'], top: ['hijab'], hatColor: ['724133'] },
     { id: 3, label: 'Vollbart', backgroundColor: ['ffd5dc'], facialHair: ['beardMedium'], facialHairProbability: 100 },
     { id: 4, label: 'Schnurrbart', backgroundColor: ['c9f2c9'], facialHair: ['moustacheMagnum'], facialHairProbability: 100 },
-    { id: 5, label: 'Mütze', backgroundColor: ['ffdfbf'], top: ['hat'], hatColor: ['5199e4'] },
+    { id: 5, label: 'Dreitagebart', backgroundColor: ['ffdfbf'], facialHair: ['beardLight'], facialHairProbability: 100, clothesColor: ['ffffff'], skinColor: ['d08b5b'], accessories: ['round'], accessoriesColor: ['262e33'], accessoriesProbability: 100 },
     { id: 6, label: 'Brille', backgroundColor: ['d0f0f7'], accessories: ['prescription02'], accessoriesColor: ['262e33'], accessoriesProbability: 100 },
     { id: 7, label: 'Sonnenbrille', backgroundColor: ['fff4ba'], accessories: ['sunglasses'], accessoriesColor: ['262e33'], accessoriesProbability: 100 },
     { id: 8, label: 'Neutral', backgroundColor: ['e0e0e0'], eyes: ['squint'], mouth: ['serious'] },

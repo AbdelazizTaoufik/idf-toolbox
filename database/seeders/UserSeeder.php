@@ -46,7 +46,7 @@ class UserSeeder extends Seeder
                 'password' => bcrypt('test'),
                 'is_admin' => false,
                 'email_verified_at' => null,
-                'avatar_preset' => 5, // Mütze
+                'avatar_preset' => 5, // Dreitagebart
             ]
         ];
 

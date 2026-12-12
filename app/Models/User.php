@@ -25,7 +25,7 @@ class User extends Authenticatable implements MustVerifyEmail
         2 => 'Kopftuch',
         3 => 'Vollbart',
         4 => 'Schnurrbart',
-        5 => 'Mütze',
+        5 => 'Dreitagebart',
         6 => 'Brille',
         7 => 'Sonnenbrille',
         8 => 'Neutral',
