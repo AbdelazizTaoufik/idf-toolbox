@@ -32,20 +32,6 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     /**
-     * Selectable color themes, mapped to their display label. The key is
-     * stored on the user and used as the `data-theme` attribute on <html>.
-     *
-     * @var array<string, string>
-     */
-    public const THEMES = [
-        'red' => 'Rot',
-        'green' => 'Grün',
-        'purple' => 'Lila',
-        'blue' => 'Blau',
-        'yellow' => 'Gelb',
-    ];
-
-    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -57,7 +43,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'is_admin',
         'avatar',
         'avatar_preset',
-        'theme',
     ];
 
     /**
