@@ -37,9 +37,6 @@
                         window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
                     },
                     cancel() {
-                        if (this.title.trim() !== '' || this.$refs.note.value.trim() !== '') {
-                            if (!confirm('Eingaben verwerfen?')) return;
-                        }
                         this.show = false;
                         window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
                     },
@@ -131,8 +128,18 @@
                                 <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Buch ausleihen</h3>
                                 <p class="text-xs text-stone-500 dark:text-stone-400 mb-5">Schritt <span x-text="step"></span> von 2</p>
 
+                                <div class="grid">
                                 <!-- Schritt 1: Angaben -->
-                                <div x-show="step === 1">
+                                <div
+                                    x-show="step === 1"
+                                    x-transition:enter="transition ease-out duration-300"
+                                    x-transition:enter-start="opacity-0 translate-x-6"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    x-transition:leave="transition ease-in duration-200"
+                                    x-transition:leave-start="opacity-100 translate-x-0"
+                                    x-transition:leave-end="opacity-0 -translate-x-6"
+                                    class="col-start-1 row-start-1"
+                                >
                                     <div class="relative mb-4">
                                         <label for="title" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
                                             Titel <span class="text-brand-600 dark:text-wine-400">*</span>
@@ -188,7 +195,16 @@
                                 </div>
 
                                 <!-- Schritt 2: Foto -->
-                                <div x-show="step === 2">
+                                <div
+                                    x-show="step === 2"
+                                    x-transition:enter="transition ease-out duration-300"
+                                    x-transition:enter-start="opacity-0 translate-x-6"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    x-transition:leave="transition ease-in duration-200"
+                                    x-transition:leave-start="opacity-100 translate-x-0"
+                                    x-transition:leave-end="opacity-0 -translate-x-6"
+                                    class="col-start-1 row-start-1"
+                                >
                                     <div class="bg-brand-50 dark:bg-night-800 border border-brand-100 dark:border-night-600 rounded-2xl p-3 mb-4 flex gap-3 items-start">
                                         <svg class="w-5 h-5 text-brand-700 dark:text-wine-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
                                         <p class="text-sm text-brand-800 dark:text-wine-200">
@@ -224,6 +240,7 @@
                                     @error('photo')
                                         <p class="mt-1 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
                                     @enderror
+                                </div>
                                 </div>
 
                                 <!-- Fortschritt -->
