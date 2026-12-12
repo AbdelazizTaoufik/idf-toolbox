@@ -8,6 +8,27 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* components/layout.blade.php's <main> is `flex flex-col` so a page's root
+     element can stretch to fill the viewport (e.g. auth-flip-card.blade.php,
+     for the login page's void background). But a flex/grid item with
+     `margin-inline: auto` and no explicit width does NOT stretch to the
+     container - the cross-axis-stretch spec step is skipped whenever both
+     margins are auto, and the item instead shrink-wraps to its own content's
+     width (capped by max-width). Every page's standard
+     `max-w-screen-lg mx-auto` (or max-w-5xl, max-w-xl, ...) wrapper relies on
+     filling to max-width like a normal block box, which is what happens
+     everywhere else in the app *except* as a direct child of this flex
+     <main> - there, pages whose content is narrower than their max-width
+     (e.g. admin/submission.blade.php's pill/card list) silently render at
+     their content's width rather than the intended max-width, while pages
+     with wide content (tables, 12-col forms) happen to hit max-width anyway
+     and hid the bug. Forcing width:100% on every direct child of <main>
+     restores normal block-sizing (100% of main, then capped by the child's
+     own max-w-*), regardless of main being a flex container. */
+  main > * {
+    width: 100%;
+  }
+
   /* "Hyper-Saturated Fluid" design system (docs/design-system.md): a single
      fixed vivid-red palette everywhere, replacing the old per-user color
      theme (red/green/purple/blue/yellow via data-theme on <html>). brand/wine
