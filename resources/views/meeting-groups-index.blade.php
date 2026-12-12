@@ -544,16 +544,9 @@
                 <button
                     type="submit"
                     form="editForm"
-                    class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
+                    class="px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
                 >
                     Speichern
-                </button>
-                <button
-                    type="button"
-                    x-on:click="$dispatch('close')"
-                    class="flex-1 px-4 py-2 bg-stone-200 dark:bg-night-600 hover:bg-stone-300 dark:hover:bg-stone-500 text-stone-900 dark:text-white font-semibold rounded-full transition duration-200"
-                >
-                    Abbrechen
                 </button>
             </div>
         </div>
