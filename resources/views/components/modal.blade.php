@@ -73,7 +73,7 @@ $maxWidth = [
     --}}
     <div
         x-show="show"
-        class="mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
+        class="mb-6 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
         @if($transitionId)
             data-transition-id="{{ $transitionId }}"
             data-transition-shape

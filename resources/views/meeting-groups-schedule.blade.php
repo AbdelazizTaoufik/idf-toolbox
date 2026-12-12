@@ -19,7 +19,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
             @foreach($weekdays as $key => $label)
-                <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden flex flex-col">
+                <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden flex flex-col">
                     <div class="bg-brand-600 dark:bg-wine-600 text-white text-center font-semibold py-3">
                         {{ $label }}
                     </div>
@@ -47,7 +47,7 @@
                 <h2 class="text-xl font-bold text-stone-900 dark:text-white mb-4">Ohne festen Wochentag</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach($meetingGroups->get('', collect()) as $group)
-                        <div class="rounded-2xl bg-white dark:bg-night-900 shadow-warm border border-stone-100 dark:border-night-700 p-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                        <div class="rounded-2xl bg-white/80 dark:bg-night-900/60 backdrop-blur-xl shadow-warm border border-stone-100 dark:border-night-700 p-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                             @if($group->time)
                                 <p class="text-sm font-bold text-brand-700 dark:text-wine-300">{{ $group->time->format('H:i') }} Uhr</p>
                             @endif

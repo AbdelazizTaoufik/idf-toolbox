@@ -16,7 +16,7 @@
 
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Bücherverleih</h1>
 
-        <form method="GET" action="{{ route('admin.book-loans.index') }}" class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-6">
+        <form method="GET" action="{{ route('admin.book-loans.index') }}" class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-6">
             <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
                 <div class="flex-1">
                     <label for="search" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Nutzer suchen</label>
@@ -38,7 +38,7 @@
 
         <div class="space-y-3">
             @forelse($userGroups as $group)
-                <details class="group bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                <details class="group bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                     <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between">
                         <span class="flex items-center gap-3 font-medium text-stone-900 dark:text-white">
                             <x-avatar :user="$group['user']" size="sm" />

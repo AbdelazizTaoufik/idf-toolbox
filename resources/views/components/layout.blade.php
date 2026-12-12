@@ -29,7 +29,19 @@
 
         @vite(['resources/css/app.css','resources/js/app.js'])
     </head>
-    <body class="min-h-screen flex flex-col bg-stone-50 dark:bg-night-950 text-stone-800 dark:text-stone-200 font-sans antialiased">
+    <body class="relative min-h-screen flex flex-col bg-stone-50 dark:bg-night-950 text-stone-800 dark:text-stone-200 font-sans antialiased">
+        {{-- Ambient color for the design system (docs/design-system.md): fixed,
+             low-opacity red blobs behind every page, mainly so glass/blurred
+             panels (bg-white/NN backdrop-blur-xl) have something to actually
+             blur - without this they're indistinguishable from a flat
+             translucent box. Fixed (not absolute) so it stays put while the
+             page scrolls; -z-10 keeps it behind all real content. --}}
+        <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+            <div class="absolute -top-32 -left-24 w-[28rem] h-[28rem] bg-red-200/40 dark:bg-red-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/3 -right-32 w-[26rem] h-[26rem] bg-red-300/30 dark:bg-red-700/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-red-200/30 dark:bg-red-900/10 rounded-full blur-3xl"></div>
+        </div>
+
         <x-navbar/>
 
         <main class="flex-1 flex flex-col">

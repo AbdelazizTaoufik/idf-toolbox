@@ -7,7 +7,7 @@
                 Zurück zur Startseite
             </a>
         </div>
-        <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm-lg border border-stone-100 dark:border-night-700 max-w-md w-full">
+        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm-lg border border-stone-100 dark:border-night-700 max-w-md w-full">
             <form id="submissionForm" action="{{ route('store.submission') }}" method="POST" class="p-6 md:p-8">
                 @csrf
                 <h1 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">

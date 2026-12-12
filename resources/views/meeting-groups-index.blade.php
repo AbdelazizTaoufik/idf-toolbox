@@ -34,7 +34,7 @@
                     },
                 }"
             >
-                <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-6 sticky top-8 text-center">
+                <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-6 sticky top-8 text-center">
                     <h2 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
                         Neue Sitzungsgruppe
                     </h2>
@@ -86,7 +86,7 @@
                         x-ref="panel"
                         data-transition-id="meeting-group-create-panel"
                         data-transition-shape
-                        class="relative mb-6 bg-white dark:bg-night-900 rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
+                        class="relative mb-6 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
                     >
                         <button
                             type="button"
@@ -285,7 +285,7 @@
                     </div>
                 @endif
 
-                <div class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
+                <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
                             @php
@@ -402,7 +402,7 @@
     <!-- Edit Modal -->
     <x-modal name="meeting-group-edit" max-width="md">
         <div>
-            <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-night-700 sticky top-0 bg-white dark:bg-night-900 rounded-t-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-night-700 sticky top-0 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-t-2xl">
                 <h3 class="text-lg font-bold text-stone-900 dark:text-white">
                     Sitzungsgruppe bearbeiten
                 </h3>

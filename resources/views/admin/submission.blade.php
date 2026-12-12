@@ -8,7 +8,7 @@
             </a>
         </div>
 
-        <form method="GET" action="{{ route('admin.submission.view') }}" class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-8">
+        <form method="GET" action="{{ route('admin.submission.view') }}" class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-8">
             <input type="hidden" name="marked" value="{{ request('marked') }}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                 <!-- Search -->
@@ -75,19 +75,19 @@
                 $markedPill = request('marked');
             @endphp
             <a href="{{ request()->fullUrlWithQuery(['marked' => null, 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill ? 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' : 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill ? 'bg-white/80 dark:bg-night-900/60 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' : 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' }}">
                 Alle
             </a>
             <a href="{{ request()->fullUrlWithQuery(['marked' => 'any', 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'any' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'any' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white/80 dark:bg-night-900/60 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Markiert
             </a>
             <a href="{{ request()->fullUrlWithQuery(['marked' => 'mine', 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'mine' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'mine' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white/80 dark:bg-night-900/60 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Meine Markierungen
             </a>
             <a href="{{ request()->fullUrlWithQuery(['marked' => 'none', 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'none' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white dark:bg-night-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'none' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white/80 dark:bg-night-900/60 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Ohne Markierung
             </a>
         </div>
@@ -98,7 +98,7 @@
                     <x-submission-card :submission="$submission" :last-viewed="$lastViewedMap[$submission->id] ?? null" />
                 </div>
             @empty
-                <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 text-center text-stone-500 dark:text-stone-400">
+                <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 text-center text-stone-500 dark:text-stone-400">
                     Keine Beiträge gefunden.
                 </div>
             @endforelse

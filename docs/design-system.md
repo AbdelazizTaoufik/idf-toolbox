@@ -28,6 +28,25 @@ few surfaces (see below) — it deliberately does **not** mean every page grew
 a liquid-hero blob header; that only makes sense for a handful of
 low-density entry surfaces, not table/form-heavy admin pages.
 
+A second pass made the color and the glass effect actually *visible* on
+every inner page, not just present in theory:
+
+- `components/layout.blade.php`'s `<body>` now has a fixed, `-z-10`,
+  `pointer-events-none` layer of a few large low-opacity red blurred blobs
+  (`blur-3xl`), present behind every page in the app. This is what gives
+  glass panels something colorful to blur - without it, translucent panels
+  over the plain `bg-stone-50`/`bg-night-950` page background read as flat,
+  not glassy (see "Glassmorphism needs something to blur" below).
+- The recurring `bg-white dark:bg-night-900` card/panel/dropdown/modal
+  background (45 call sites across ~25 files - admin tables, book-loan and
+  meeting-group cards, the shared `<x-modal>`, dropdowns, buttons, …) became
+  `bg-white/80 dark:bg-night-900/60 backdrop-blur-xl`, picking up the ambient
+  blobs as a genuine frosted-glass look in both modes. This was a single
+  literal-string `sed` pass (`grep -rl` + `sed -i`) across all matches at
+  once, not a file-by-file rewrite - safe here specifically because the
+  string had exactly one variant everywhere (verified with
+  `grep -rhoE ... | sort | uniq -c` first).
+
 ## Where the full liquid-hero/glass showcase is applied
 
 - `resources/views/welcome.blade.php` — full liquid hero + void with glass
@@ -173,6 +192,14 @@ CSS comments.
   superseded. The `users.theme` database column still exists (migration not
   reverted, low-risk to leave) but is no longer read, written, or validated
   anywhere.
+- Pre-existing, unrelated to this design system: opening the profile-edit
+  modal (navbar avatar button -> `components/modals/profile-edit.blade.php`)
+  leaves a stray, never-removed clone of the avatar-upload row stuck near
+  the top of the viewport, overlapping the navbar. Reproduced both before
+  and after every change in this doc, so it's a pre-existing bug in
+  `resources/js/profile-modal-morph.js`'s handling of that modal's second
+  (`profile-avatar`) shared element, not something this rollout caused or
+  fixed.
 - Admin pages, Kummerkasten, Bücher-Ausleihe, Sitzungsgruppen, profile,
   legal pages etc. keep their existing structure (tables stay tables, forms
   stay forms) — only their color token resolved to the new red. Don't add

@@ -1,7 +1,7 @@
 <x-layout title="Passwort vergessen">
     <div class="flex-1 flex items-center justify-center py-16 px-4">
         <div class="w-full max-w-md">
-            <section class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 space-y-6">
+            <section class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 space-y-6">
                 <div class="text-center">
                     <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Passwort vergessen

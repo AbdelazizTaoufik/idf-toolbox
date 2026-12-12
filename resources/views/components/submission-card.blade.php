@@ -9,7 +9,7 @@
     );
 @endphp
 
-<div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-5">
+<div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-5">
     <h3 class="font-semibold text-stone-900 dark:text-white break-words">
         {{ $submission->title }}
     </h3>
