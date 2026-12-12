@@ -63,22 +63,51 @@
              underneath it — and carries the page background (bg-stone-50 / dark:bg-night-950)
              so scrolled comments don't shine through. -mx-4 px-4 lets that background bleed
              to the container's padding edges. --}}
-        <div class="sticky bottom-0 z-30 -mx-4 px-4 pt-4 pb-6 bg-stone-50 dark:bg-night-950">
+        <div
+            x-data="{ body: @js(old('body', '')), sending: false }"
+            class="sticky bottom-0 z-30 -mx-4 px-4 pt-3 pb-4 bg-stone-50 dark:bg-night-950"
+        >
             <form method="POST" action="{{ route('admin.submission.comments.store', $submission) }}"
-                  class="bg-white dark:bg-night-900 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6">
+                  x-ref="form" x-on:submit="sending = true" class="flex items-end gap-2">
                 @csrf
-                <label for="body" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-2">Neuer Kommentar</label>
-                <textarea id="body" name="body" rows="3" maxlength="2000" required
-                          class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">{{ old('body') }}</textarea>
-                @error('body')
-                    <p class="text-sm text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
-                @enderror
-                <div class="mt-4 flex justify-end">
-                    <button type="submit" class="px-6 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white rounded-full transition duration-300 font-medium">
-                        Senden
-                    </button>
-                </div>
+                {{-- Messenger-style: Enter sends, Shift+Enter inserts a newline. The textarea
+                     grows with its content (x-on:input) instead of offering fixed rows. --}}
+                <textarea
+                    id="body" name="body" rows="1" maxlength="2000" required
+                    x-model="body"
+                    x-on:keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); if (body.trim() !== '') { $refs.form.requestSubmit(); } }"
+                    x-on:input="
+                        $el.style.height = 'auto';
+                        const maxHeight = 160;
+                        if ($el.scrollHeight > maxHeight) {
+                            $el.style.height = maxHeight + 'px';
+                            $el.style.overflowY = 'auto';
+                        } else {
+                            $el.style.height = $el.scrollHeight + 'px';
+                            $el.style.overflowY = 'hidden';
+                        }
+                    "
+                    placeholder="Nachricht schreiben…"
+                    class="flex-1 resize-none overflow-y-hidden max-h-40 px-4 py-2.5 rounded-3xl border border-stone-200 dark:border-night-600 bg-white dark:bg-night-900 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 leading-snug"
+                ></textarea>
+                <button
+                    type="submit"
+                    :disabled="body.trim() === '' || sending"
+                    title="Senden"
+                    class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                    <svg x-show="!sending" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0121.485 12 59.768 59.768 0 013.27 20.875L5.999 12Zm0 0h7.5" />
+                    </svg>
+                    <svg x-show="sending" style="display: none;" class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                </button>
             </form>
+            @error('body')
+                <p class="text-sm text-red-600 dark:text-red-400 mt-1 ml-1">{{ $message }}</p>
+            @enderror
         </div>
     </div>
 </x-layout>
