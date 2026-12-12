@@ -1,7 +1,8 @@
 <!-- Modal toggle -->
-<button data-modal-target="{{ $id }}" data-modal-toggle="{{ $id }}" class="text-white inline-flex items-center dark:bg-green-800 bg-green-600 dark:hover:bg-green-700 hover:bg-green-500 focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-700 font-medium rounded-full text-sm px-5 py-2.5 text-center transition duration-300 ease-in-out hover:scale-110 active:scale-90" type="button">
-    <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-        <path fill-rule="evenodd" d="M11 4.717c-2.286-.58-4.16-.756-7.045-.71A1.99 1.99 0 0 0 2 6v11c0 1.133.934 2.022 2.044 2.007 2.759-.038 4.5.16 6.956.791V4.717Zm2 15.081c2.456-.631 4.198-.829 6.956-.791A2.013 2.013 0 0 0 22 16.999V6a1.99 1.99 0 0 0-1.955-1.993c-2.885-.046-4.76.13-7.045.71v15.081Z" clip-rule="evenodd"/>
+<button data-modal-target="{{ $id }}" data-modal-toggle="{{ $id }}" title="Lesen" class="inline-flex items-center justify-center p-2.5 rounded-full text-stone-400 dark:text-stone-500 hover:text-brand-600 dark:hover:text-wine-400 hover:bg-stone-100 dark:hover:bg-night-800 transition duration-200 ease-in-out hover:scale-110 active:scale-90" type="button">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
     </svg>
 </button>
 

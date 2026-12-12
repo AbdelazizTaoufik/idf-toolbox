@@ -25,7 +25,7 @@
     </div>
 
     <div class="mt-1.5 text-xs text-stone-400 dark:text-stone-500">
-        Eingereicht am: {{ $submission->created_at->format('d.m.Y H:i:s') }} Uhr
+        Eingereicht am: {{ $submission->created_at->format('d.m.Y H:i') }} Uhr
     </div>
 
     @if($submission->activeMarks->isNotEmpty())

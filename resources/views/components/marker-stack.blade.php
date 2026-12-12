@@ -49,11 +49,11 @@
             </div>
         </div>
     @else
-        <div x-data="{ expanded: false }" class="inline-block">
+        <div x-data="{ expanded: false }" class="block max-w-full">
             <button
                 type="button"
                 x-on:click="expanded = !expanded"
-                class="flex items-center rounded-full px-1.5 py-1 -mx-1.5 -my-1 transition-colors duration-150 hover:bg-stone-100 dark:hover:bg-night-800"
+                class="flex flex-wrap items-center gap-y-1.5 max-w-full rounded-2xl px-1.5 py-1 -mx-1.5 -my-1 transition-colors duration-150 hover:bg-stone-100 dark:hover:bg-night-800"
                 :aria-expanded="expanded"
                 aria-label="Markierungen anzeigen"
             >
@@ -62,15 +62,16 @@
                          the first (and only) child of its own inner markup, so putting the
                          overlap-cancelling class there would always match and never overlap.
                          These wrappers are true siblings, so first:ml-0 correctly targets
-                         only the very first person. --}}
+                         only the very first person. Wraps to its own line instead of
+                         overflowing the card when 2-3 full names don't fit on one row. --}}
                     <div
-                        class="flex items-center first:ml-0 transition-[margin] duration-300 ease-out"
+                        class="flex items-center first:ml-0 max-w-full transition-[margin] duration-300 ease-out"
                         :class="expanded ? 'ml-2' : '-ml-2'"
                     >
                         <x-avatar :user="$mark->user ?? $fallbackUser" size="sm" class="ring-2 ring-white dark:ring-night-900 shrink-0" />
                         <span
                             class="overflow-hidden whitespace-nowrap transition-all duration-300 ease-out text-sm font-medium text-stone-700 dark:text-stone-200"
-                            :class="expanded ? 'max-w-[10rem] opacity-100 ml-1.5' : 'max-w-0 opacity-0 ml-0'"
+                            :class="expanded ? 'max-w-[8rem] opacity-100 ml-1.5' : 'max-w-0 opacity-0 ml-0'"
                         >{{ $mark->user->name ?? 'Ehemaliger Nutzer' }}</span>
                     </div>
                 @endforeach
