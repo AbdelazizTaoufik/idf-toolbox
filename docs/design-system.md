@@ -50,9 +50,27 @@ The app has a per-user color theme (`data-theme="red|green|purple|blue|yellow"`
 on `<html>`, driven by CSS vars in `resources/css/app.css`, picked in profile
 settings). This design system **deliberately ignores that** — it's an
 art-directed exception that always looks the same regardless of the viewer's
-chosen theme or the light/dark toggle. This was an explicit decision (not an
-oversight) because the navbar/footer are shared chrome and a half-themed,
-half-fixed look would be more inconsistent than a fully fixed one.
+chosen theme. This was an explicit decision (not an oversight) because the
+navbar/footer are shared chrome and a half-themed, half-fixed look would be
+more inconsistent than a fully fixed one.
+
+This is a *separate* axis from the light/dark toggle, which this system
+**does** still respect (see below) — only the brand-accent-color theming is
+ignored, not light/dark.
+
+### Light/dark mode
+
+Every void/glass surface carries a `dark:` pair, same convention as the rest
+of the app: the void background is `bg-stone-50 dark:bg-night-950`, glass
+cards are `bg-white dark:bg-white/10` (i.e. an ordinary light card with a
+soft `shadow-warm` border in light mode, a real frosted glass panel in dark
+mode), and all `text-white/NN` on dark surfaces has a `text-stone-NNN`
+light-mode counterpart. Only the red hero itself stays the same vivid red in
+both modes (it's the one deliberately "loud" element, and black text on
+red-500 has enough contrast either way). An earlier version of this doc
+claimed light/dark had no effect here — that was wrong and has been
+corrected; toggling light/dark should visibly brighten/darken the whole
+page, same as everywhere else in the app.
 
 ## Glassmorphism needs something to blur
 
@@ -126,9 +144,6 @@ actually just mid-fade.
   login/register glass card uses their default red-600/green-600 colors,
   which is slightly lower-contrast on the dark glass than ideal, but
   changing the shared component would affect every other form in the app.
-- The light/dark toggle still works sitewide, but has **no visible effect**
-  on the welcome/login/navbar/footer — this is intentional (fixed palette),
-  not a bug.
 - Don't extend this palette to inner app pages (admin tables, modals,
   book-loan/meeting-group flows, etc.) without a fresh explicit ask — they
   intentionally keep the original warm/stone + themeable `brand-*` look.
