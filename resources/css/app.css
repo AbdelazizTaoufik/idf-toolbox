@@ -163,6 +163,28 @@
     animation-delay: calc(var(--stagger-delay, 0) * 60ms);
   }
 
+  /* Hyper-Saturated Fluid design system: slow vertical drift for glass
+     cards ("Glass Drift"), and an elastic slide-up entrance for hero/card
+     content ("Fluid Entrance") using the same cubic-bezier already used by
+     the shared-element modal morph (resources/js/profile-modal-morph.js). */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+    animation-delay: calc(var(--float-delay, 0) * 1s);
+  }
+
+  @keyframes liquid-in {
+    from { opacity: 0; transform: translateY(28px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .animate-liquid-in {
+    animation: liquid-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--stagger-delay, 0) * 80ms);
+  }
+
   /* Fades Flowbite-driven modals (Task 5) without fighting their own
      hidden-class toggle: display stays constant, only opacity/visibility
      transition, and the combined selector out-specifies the bare .hidden
@@ -188,6 +210,8 @@
      persistent class this guard could otherwise target). */
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-slide-in,
+    .animate-float,
+    .animate-liquid-in,
     .modal-fade,
     .icon-morph-line,
     .menu-fade {

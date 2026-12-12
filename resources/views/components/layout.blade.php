@@ -32,7 +32,7 @@
     <body class="min-h-screen flex flex-col bg-stone-50 dark:bg-night-950 text-stone-800 dark:text-stone-200 font-sans antialiased">
         <x-navbar/>
 
-        <main class="flex-1">
+        <main class="flex-1 flex flex-col">
             {{ $slot }}
         </main>
 
