@@ -1,26 +1,50 @@
 # Design system: "Hyper-Saturated Fluid" (red variant)
 
-This describes a design system applied to the app's **public entry
-surfaces** — the welcome page, login/register, and the shared navbar/footer
-that wrap every page. It is a deliberate, fixed-palette exception, not the
-app's general design language. Most of the app (admin pages, Kummerkasten,
-Bücher-Ausleihe, Sitzungsgruppen, …) keeps its original warm/stone +
-per-user brand-theme look untouched.
+This is now the app's **general design language**, not a one-off exception.
+It started as a showcase limited to the welcome/login pages, then the
+navbar/footer, and was then rolled out project-wide, replacing the old
+per-user color theme (red/green/purple/blue/yellow, picked in profile
+settings) entirely. There is now only one color scheme, app-wide.
 
-## Where it's applied
+## How the rollout actually works
 
-- `resources/views/welcome.blade.php` — full liquid hero + dark void with
-  glass cards.
+The single biggest lever is `resources/css/app.css`: `brand-*` and `wine-*`
+(the two color scales almost every existing button/badge/accent in the app
+already uses, via `tailwind.config.js`'s CSS-variable-backed `brand`/`wine`
+config) are **no longer theme-switchable** — `:root` now holds exactly one
+palette, a vivid red matching Tailwind's own `red` scale. This means the
+~330 pre-existing `bg-brand-*`/`border-wine-*`/etc. call sites across the
+whole app automatically render in the new vivid red *without being touched
+file-by-file* — the muted old brand-red (`rgb(181 57 48)`-ish) was swapped
+for a true saturated red (`rgb(239 68 68)`-ish) at the token level.
+
+Most of the app's *shapes* (pill buttons via `rounded-full`, generously
+rounded cards via `rounded-2xl`/`rounded-3xl`, soft `shadow-warm`) already
+matched this design system's vocabulary before any of this work started —
+the app was already built in a soft, heavily-rounded style. So "apply the
+design everywhere" mostly *was* the color-token swap above, plus the
+liquid-hero/glassmorphism showcase treatment that remains specific to a
+few surfaces (see below) — it deliberately does **not** mean every page grew
+a liquid-hero blob header; that only makes sense for a handful of
+low-density entry surfaces, not table/form-heavy admin pages.
+
+## Where the full liquid-hero/glass showcase is applied
+
+- `resources/views/welcome.blade.php` — full liquid hero + void with glass
+  cards.
 - `resources/views/components/auth-flip-card.blade.php` — login/register
   card, same void/glass treatment, flip mechanics unchanged.
 - `resources/views/components/navbar.blade.php` and
-  `resources/views/components/footer.blade.php` — restyled to match, since
-  they render on *every* page. These are the only pieces of this system
-  that show up outside the welcome/login pages.
-- Everywhere else: unchanged. Don't bleed this palette into admin tables,
-  modals, forms, etc. unless explicitly asked.
+  `resources/views/components/footer.blade.php` — void/glass styled navbar
+  and footer, since they render on *every* page.
+- Everywhere else (admin pages, Kummerkasten, Bücher-Ausleihe,
+  Sitzungsgruppen, profile, legal pages, …): keeps its existing
+  table/form/card structure, just now rendering in the app-wide vivid red
+  instead of the old muted brand-red. Don't add liquid-hero blobs or
+  glassmorphic panels to data-dense pages without a fresh explicit ask —
+  the vocabulary there is "same shapes, new color," not "same showcase."
 
-## Core idea
+## Core idea (showcase surfaces)
 
 A vivid, saturated "shout" color anchors the hero, which liquid-bleeds
 (organic asymmetric rounding, not a straight edge) into a near-black "void"
@@ -29,36 +53,27 @@ next to deep black, massive type next to tiny functional text.
 
 ## Color tokens
 
-- **Shout color — vivid red**: Tailwind's stock `red-500`/`red-600`/`red-400`
-  (e.g. `bg-red-500`, `text-red-400`, `bg-red-500/20` for tinted icon
-  chips). This is the *design-system-prescribed* yellow, swapped to red per
-  the user's instruction. **Not** the same thing as the app's existing
-  `brand-*`/`wine-*` tokens.
+- **Shout color / app-wide accent — vivid red**: driven by the `brand-*`
+  (mirrors Tailwind's `red` scale) and `wine-*` (same scale, used for
+  toned-down dark-mode accents) CSS variables in `resources/css/app.css`.
+  Existing call sites use `bg-brand-600`, `dark:text-wine-300`, etc. New
+  showcase-only code can use Tailwind's stock `red-500`/`red-600`/`red-400`
+  directly (e.g. `bg-red-500/20` for tinted icon chips) - functionally the
+  same color, but doesn't depend on the CSS-variable indirection.
 - **Void — near-black**: the existing `night-950` / `night-900` / `night-800`
   custom tokens (`tailwind.config.js`) already match Deep Onyx/Charcoal
-  almost exactly — reuse them, don't invent new hex values.
+  almost exactly.
 - **Glass**: `bg-white/10` (or `/5` for muted/disabled states) +
-  `backdrop-blur-xl`/`backdrop-blur-2xl` + `border border-white/20`.
+  `backdrop-blur-xl`/`backdrop-blur-2xl` + `border border-white/20` in dark
+  mode; `bg-white` + `shadow-warm` + `border-stone-100` in light mode (see
+  below) — showcase surfaces only, not the general card style.
 - **Text on void/glass**: `text-white`, `text-white/70`, `text-white/50`,
-  `text-white/30` for decreasing emphasis. Primary headline text on the red
-  hero is `text-black` (contrast against red-500 is good enough for large
-  bold type; wouldn't be for small text).
+  `text-white/30` for decreasing emphasis in dark mode (light-mode
+  counterparts: `text-stone-900`, `text-stone-500`, `text-stone-400`, …).
+  Headline text on the red hero is `text-white` (changed from an earlier
+  `text-black` - black-on-red-500 tested as lower-contrast than expected).
 
-### Why fixed colors, not the `brand-*` theme system
-
-The app has a per-user color theme (`data-theme="red|green|purple|blue|yellow"`
-on `<html>`, driven by CSS vars in `resources/css/app.css`, picked in profile
-settings). This design system **deliberately ignores that** — it's an
-art-directed exception that always looks the same regardless of the viewer's
-chosen theme. This was an explicit decision (not an oversight) because the
-navbar/footer are shared chrome and a half-themed, half-fixed look would be
-more inconsistent than a fully fixed one.
-
-This is a *separate* axis from the light/dark toggle, which this system
-**does** still respect (see below) — only the brand-accent-color theming is
-ignored, not light/dark.
-
-### Light/dark mode
+## Light/dark mode
 
 Every void/glass surface carries a `dark:` pair, same convention as the rest
 of the app: the void background is `bg-stone-50 dark:bg-night-950`, glass
@@ -66,41 +81,42 @@ cards are `bg-white dark:bg-white/10` (i.e. an ordinary light card with a
 soft `shadow-warm` border in light mode, a real frosted glass panel in dark
 mode), and all `text-white/NN` on dark surfaces has a `text-stone-NNN`
 light-mode counterpart. Only the red hero itself stays the same vivid red in
-both modes (it's the one deliberately "loud" element, and black text on
-red-500 has enough contrast either way). An earlier version of this doc
-claimed light/dark had no effect here — that was wrong and has been
-corrected; toggling light/dark should visibly brighten/darken the whole
-page, same as everywhere else in the app.
+both modes (it's the one deliberately "loud" element).
 
 ## Glassmorphism needs something to blur
 
 `backdrop-blur` over a flat solid color is indistinguishable from a plain
 semi-transparent box — there has to be color/texture *behind* the glass
 element for the blur to read as glass. Always pair glass cards with a
-blurred color blob (`absolute`, `blur-3xl`, low-opacity `bg-red-500/20`-ish)
-positioned behind/under them, or place them over the hero's own
-bleed-through. See `welcome.blade.php`'s void section and
-`auth-flip-card.blade.php`'s center blob for the pattern.
+blurred color blob (`absolute`, `blur-3xl`, low-opacity `bg-red-500/20`-ish,
+with a lighter-opacity light-mode pair) positioned behind/under them, or
+place them over the hero's own bleed-through. See `welcome.blade.php`'s void
+section and `auth-flip-card.blade.php`'s center blob for the pattern.
 
 ## Shapes & radii
 
 - **Liquid hero cut**: asymmetric, organic bottom edge, e.g.
-  `rounded-b-[72px] sm:rounded-br-[180px] sm:rounded-bl-[56px]`. Never a
-  plain straight section divider in this system.
-- **Glass cards**: `rounded-[32px]`.
-- **Pills**: `rounded-full` for every button/badge.
+  `rounded-b-[72px] sm:rounded-br-[180px] sm:rounded-bl-[56px]`. Showcase
+  surfaces only.
+- **Glass cards**: `rounded-[32px]`. Showcase surfaces only - the rest of the
+  app's cards stay at their existing `rounded-2xl`/`rounded-3xl`.
+- **Pills**: `rounded-full` for every button/badge - this was already the
+  app-wide convention (see `components/primary-button.blade.php`,
+  `secondary-button.blade.php`, `danger-button.blade.php`) before this
+  design system existed, nothing to change there.
 - **Mobile menu panel**: `rounded-[28px]` (slightly tighter than cards).
 
 ## Typography
 
 Font stays **Nunito** (the app's existing sitewide font) — not Inter, to
-stay visually continuous with the rest of the app's chrome. Scale:
+stay visually continuous with the rest of the app's chrome. Scale (showcase
+surfaces):
 
 - Hero headline: `text-5xl sm:text-7xl md:text-8xl font-extrabold
   tracking-tight leading-[0.95]`.
 - Card/section titles: `text-lg font-bold`.
 - Body/sub-header: `text-sm`/`text-lg`, `text-white/50`–`/70` on dark,
-  `text-black/70` on the red hero.
+  `text-white/80` on the red hero.
 - Labels/badges: `text-[11px] uppercase tracking-widest font-bold`.
 
 ## Components
@@ -110,9 +126,10 @@ stay visually continuous with the rest of the app's chrome. Scale:
   text-white` (quiet glass pill). Add `hover:scale-105 active:scale-95` for
   the squish micro-interaction (skip on card-sized elements where
   `hover:-translate-y-1` already carries the hover feedback).
-- **Glass data card**: `bg-white/10 backdrop-blur-2xl border
-  border-white/20 rounded-[32px] shadow-2xl`, with a small
-  `bg-red-500/20 text-red-400 rounded-2xl` icon chip and a `bg-red-500
+- **Glass data card**: `bg-white dark:bg-white/10 backdrop-blur-2xl border
+  border-stone-100 dark:border-white/20 rounded-[32px] shadow-warm
+  dark:shadow-2xl`, with a small `bg-red-50 dark:bg-red-500/20
+  text-red-500 dark:text-red-400 rounded-2xl` icon chip and a `bg-red-500
   text-black` pill badge for its call-to-action.
 
 ## Animation
@@ -137,6 +154,13 @@ is invisible until its delay elapses. Keep `--stagger-delay` steps small
 feel sluggish and can make a quick screenshot/test look "broken" when it's
 actually just mid-fade.
 
+Gotcha hit twice: a literal `*/` inside prose inside a `/* ... */` CSS
+comment (e.g. writing `bg-brand-*/border-wine-*` with no space) closes the
+comment early. Everything after becomes real CSS/text, which silently broke
+the *entire* site's compiled stylesheet (every page rendered unstyled) until
+caught. Always put a space or backtick between a trailing `*` and a `/` in
+CSS comments.
+
 ## Known limitations / deliberately not done
 
 - `x-input-error` and `x-auth-session-status` (shared components used by
@@ -144,6 +168,12 @@ actually just mid-fade.
   login/register glass card uses their default red-600/green-600 colors,
   which is slightly lower-contrast on the dark glass than ideal, but
   changing the shared component would affect every other form in the app.
-- Don't extend this palette to inner app pages (admin tables, modals,
-  book-loan/meeting-group flows, etc.) without a fresh explicit ask — they
-  intentionally keep the original warm/stone + themeable `brand-*` look.
+- The per-user color theme picker (profile settings, `User::THEMES`,
+  `data-theme` attribute) has been **removed entirely** - not just visually
+  superseded. The `users.theme` database column still exists (migration not
+  reverted, low-risk to leave) but is no longer read, written, or validated
+  anywhere.
+- Admin pages, Kummerkasten, Bücher-Ausleihe, Sitzungsgruppen, profile,
+  legal pages etc. keep their existing structure (tables stay tables, forms
+  stay forms) — only their color token resolved to the new red. Don't add
+  liquid-hero blobs or glass panels there without a fresh explicit ask.

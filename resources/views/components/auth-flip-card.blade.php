@@ -29,8 +29,8 @@
     class="relative flex-1 flex items-center justify-center py-16 px-4 bg-stone-50 dark:bg-night-950 overflow-hidden isolate"
 >
     {{-- Same "Hyper-Saturated Fluid" void/blob backdrop as the start page
-         (resources/views/welcome.blade.php) - fixed to red (ignores the
-         per-user brand theme) but still respects the light/dark toggle. --}}
+         (resources/views/welcome.blade.php) - still respects the light/dark
+         toggle. --}}
     <div class="pointer-events-none absolute inset-x-0 top-0 h-64 sm:h-72 bg-red-500 rounded-b-[72px] sm:rounded-br-[170px] sm:rounded-bl-[56px] -z-10"></div>
     <div class="pointer-events-none absolute -right-24 top-10 w-72 h-72 bg-white/20 dark:bg-white/10 rounded-full blur-3xl -z-10"></div>
     <div class="pointer-events-none absolute -left-16 bottom-0 w-64 h-64 bg-red-300/30 dark:bg-red-500/10 rounded-full blur-3xl -z-10"></div>

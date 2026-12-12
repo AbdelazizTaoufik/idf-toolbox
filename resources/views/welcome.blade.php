@@ -1,7 +1,6 @@
 <x-layout title="Startseite">
     {{-- "Hyper-Saturated Fluid" showcase: a vivid red liquid hero bleeding
-         into a void section with glassmorphic cards. Deliberately fixed to
-         red (ignores the per-user brand theme) but still respects the
+         into a void section with glassmorphic cards. Still respects the
          light/dark toggle like the rest of the app - the void turns from a
          bright page-background in light mode into a near-black night-950
          in dark mode, same as every other card/surface in the app. --}}

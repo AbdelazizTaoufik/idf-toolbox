@@ -15,10 +15,11 @@ module.exports = {
         sans: ['Nunito', ...defaultTheme.fontFamily.sans],
       },
       colors: {
-        // brand/wine are driven by CSS custom properties (see resources/css/app.css)
-        // so the active color theme (data-theme="red"|"green"|"purple"|"blue"|"yellow"
-        // on <html>, picked per-user in profile settings) can swap every shade without
-        // touching any of the ~330 `bg-brand-*`/`border-wine-*` etc. call sites.
+        // brand/wine are driven by CSS custom properties (see resources/css/app.css),
+        // which hold a single fixed vivid-red palette (the "Hyper-Saturated Fluid"
+        // design system, docs/design-system.md) - kept as CSS vars rather than
+        // hardcoded here mainly so the ~330 existing `bg-brand-*`/`border-wine-*`
+        // call sites across the app didn't need renaming to pick it up.
         brand: {
           50: 'rgb(var(--color-brand-50) / <alpha-value>)',
           100: 'rgb(var(--color-brand-100) / <alpha-value>)',
@@ -55,8 +56,8 @@ module.exports = {
         },
       },
       boxShadow: {
-        warm: '0 10px 30px -12px rgba(38, 14, 13, 0.25)',
-        'warm-lg': '0 25px 50px -12px rgba(38, 14, 13, 0.3)',
+        warm: '0 10px 30px -12px rgba(69, 10, 10, 0.25)',
+        'warm-lg': '0 25px 50px -12px rgba(69, 10, 10, 0.3)',
       },
     },
   },
