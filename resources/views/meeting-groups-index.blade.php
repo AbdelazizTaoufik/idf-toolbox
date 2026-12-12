@@ -285,7 +285,38 @@
                     </div>
                 @endif
 
-                <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
+                {{--
+                    Mobile: a tappable name/weekday list instead of the table -
+                    there's no room for 4 columns + actions on a phone screen.
+                    Tapping a row reuses the exact same editGroup()/open-modal
+                    call as the desktop "Bearbeiten" button, so the edit modal
+                    (all fields, including the delete action) doubles as the
+                    "alle Optionen" view for mobile.
+                --}}
+                <div class="lg:hidden space-y-3">
+                    @forelse($meetingGroups as $group)
+                        <button
+                            type="button"
+                            onclick="editGroup('{{ $group->id }}', '{{ $group->name }}', '{{ addslashes($group->description) }}', '{{ $group->weekday }}', '{{ $group->time?->format('H:i') }}', {{ $group->is_public ? 'true' : 'false' }}); window.dispatchEvent(new CustomEvent('open-modal', { detail: 'meeting-group-edit' }))"
+                            class="w-full flex items-center justify-between gap-3 text-left bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 px-4 py-3 hover:bg-stone-50 dark:hover:bg-night-800/50 transition animate-fade-slide-in"
+                            style="--stagger-delay: {{ min($loop->index, 10) }}"
+                        >
+                            <div class="min-w-0">
+                                <p class="font-medium text-stone-900 dark:text-white truncate">{{ $group->name }}</p>
+                                <p class="text-sm text-stone-500 dark:text-stone-400">
+                                    {{ $group->weekday ? $weekdays[$group->weekday] . ($group->time ? ', ' . $group->time->format('H:i') . ' Uhr' : '') : 'Kein Wochentag festgelegt' }}
+                                </p>
+                            </div>
+                            <svg class="w-5 h-5 text-stone-400 dark:text-stone-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                        </button>
+                    @empty
+                        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 px-4 py-8 text-center text-stone-500 dark:text-stone-400">
+                            Noch keine Sitzungsgruppen vorhanden.
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="hidden lg:block bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
                             @php
@@ -484,28 +515,53 @@
                     </label>
                 </div>
 
-                <div class="flex gap-2 pt-4">
-                    <button
-                        type="submit"
-                        class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
-                    >
-                        Speichern
-                    </button>
-                    <button
-                        type="button"
-                        x-on:click="$dispatch('close')"
-                        class="flex-1 px-4 py-2 bg-stone-200 dark:bg-night-600 hover:bg-stone-300 dark:hover:bg-stone-500 text-stone-900 dark:text-white font-semibold rounded-full transition duration-200"
-                    >
-                        Abbrechen
-                    </button>
-                </div>
             </form>
+
+            {{--
+                A separate form rather than nested inside #editForm (forms can't
+                nest) - its submit button below links back via the HTML5
+                form="editDeleteForm" attribute. Exists mainly so the mobile
+                list (no separate per-row delete button) still has a way to
+                delete a group, via the same modal that already shows every
+                other option.
+            --}}
+            <form id="editDeleteForm" method="POST" onsubmit="return confirm('Möchten Sie diese Sitzungsgruppe wirklich löschen?');">
+                @csrf
+                @method('DELETE')
+            </form>
+
+            <div class="flex items-center gap-2 px-6 pb-6">
+                <button
+                    type="submit"
+                    form="editDeleteForm"
+                    title="Löschen"
+                    aria-label="Löschen"
+                    class="inline-flex items-center justify-center p-2.5 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900 rounded-full transition duration-200"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </button>
+                <button
+                    type="submit"
+                    form="editForm"
+                    class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-full transition duration-200"
+                >
+                    Speichern
+                </button>
+                <button
+                    type="button"
+                    x-on:click="$dispatch('close')"
+                    class="flex-1 px-4 py-2 bg-stone-200 dark:bg-night-600 hover:bg-stone-300 dark:hover:bg-stone-500 text-stone-900 dark:text-white font-semibold rounded-full transition duration-200"
+                >
+                    Abbrechen
+                </button>
+            </div>
         </div>
     </x-modal>
 
     <script>
         function editGroup(id, name, description, weekday, time, isPublic) {
             document.getElementById('editForm').action = `/admin/meeting-groups/${id}`;
+            document.getElementById('editDeleteForm').action = `/admin/meeting-groups/${id}`;
             document.getElementById('editName').value = name;
             document.getElementById('editDescription').value = description;
             document.getElementById('editWeekday').value = weekday;
