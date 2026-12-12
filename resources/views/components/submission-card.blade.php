@@ -10,27 +10,30 @@
 @endphp
 
 <div class="bg-white dark:bg-night-900 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-5">
-    <div class="flex items-start justify-between gap-4 flex-wrap">
-        <div class="min-w-0">
-            <h3 class="font-semibold text-stone-900 dark:text-white break-words">
-                {{ $submission->title }}
-            </h3>
-            <div class="mt-2 flex items-center flex-wrap gap-2">
-                @if($submission->meetingGroup)
-                    <span class="bg-brand-100 dark:bg-wine-900/50 text-brand-800 dark:text-wine-200 px-3 py-1 rounded-full text-xs font-medium">
-                        {{ $submission->meetingGroup->name }}
-                    </span>
-                @else
-                    <span class="text-stone-500 dark:text-stone-400 italic text-xs">Keine Gruppe</span>
-                @endif
-                <span class="text-xs text-stone-400 dark:text-stone-500">
-                    {{ $submission->created_at->format('d.m.Y H:i:s') }} Uhr
-                </span>
-            </div>
-        </div>
+    <h3 class="font-semibold text-stone-900 dark:text-white break-words">
+        {{ $submission->title }}
+    </h3>
 
-        <x-marker-stack :marks="$submission->activeMarks" />
+    <div class="mt-2">
+        @if($submission->meetingGroup)
+            <span class="bg-brand-100 dark:bg-wine-900/50 text-brand-800 dark:text-wine-200 px-3 py-1 rounded-full text-xs font-medium">
+                {{ $submission->meetingGroup->name }}
+            </span>
+        @else
+            <span class="text-stone-500 dark:text-stone-400 italic text-xs">Keine Gruppe</span>
+        @endif
     </div>
+
+    <div class="mt-1.5 text-xs text-stone-400 dark:text-stone-500">
+        Eingereicht am: {{ $submission->created_at->format('d.m.Y H:i:s') }} Uhr
+    </div>
+
+    @if($submission->activeMarks->isNotEmpty())
+        <div class="mt-3">
+            <p class="text-xs text-stone-400 dark:text-stone-500 mb-1">Markiert von:</p>
+            <x-marker-stack :marks="$submission->activeMarks" />
+        </div>
+    @endif
 
     <div class="mt-4 flex items-center gap-2 border-t border-stone-100 dark:border-night-700 pt-4">
         <!-- Lesen -->

@@ -68,7 +68,7 @@
     </div>
 
 
-    <div class="max-w-screen-lg mx-auto">
+    <div class="max-w-screen-lg mx-auto px-4">
         <!-- Filter-Pillen -->
         <div class="flex flex-wrap gap-2 mb-6">
             @php

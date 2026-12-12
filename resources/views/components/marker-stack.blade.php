@@ -53,14 +53,24 @@
             <button
                 type="button"
                 x-on:click="expanded = !expanded"
-                class="flex items-center"
+                class="flex items-center rounded-full px-1.5 py-1 -mx-1.5 -my-1 transition-colors duration-150 hover:bg-stone-100 dark:hover:bg-night-800"
+                :aria-expanded="expanded"
+                aria-label="Markierungen anzeigen"
             >
                 @foreach ($visible as $mark)
-                    <div class="flex items-center">
-                        <x-avatar :user="$mark->user ?? $fallbackUser" size="sm" class="ring-2 ring-white dark:ring-night-900 -ml-2 first:ml-0" />
+                    {{-- first:ml-0 must sit on this wrapper, not the avatar: each avatar is
+                         the first (and only) child of its own inner markup, so putting the
+                         overlap-cancelling class there would always match and never overlap.
+                         These wrappers are true siblings, so first:ml-0 correctly targets
+                         only the very first person. --}}
+                    <div
+                        class="flex items-center first:ml-0 transition-[margin] duration-300 ease-out"
+                        :class="expanded ? 'ml-2' : '-ml-2'"
+                    >
+                        <x-avatar :user="$mark->user ?? $fallbackUser" size="sm" class="ring-2 ring-white dark:ring-night-900 shrink-0" />
                         <span
-                            class="overflow-hidden whitespace-nowrap transition-all duration-200 ease-in-out text-sm font-medium text-stone-700 dark:text-stone-200"
-                            :class="expanded ? 'max-w-[10rem] opacity-100 ml-2' : 'max-w-0 opacity-0 ml-0'"
+                            class="overflow-hidden whitespace-nowrap transition-all duration-300 ease-out text-sm font-medium text-stone-700 dark:text-stone-200"
+                            :class="expanded ? 'max-w-[10rem] opacity-100 ml-1.5' : 'max-w-0 opacity-0 ml-0'"
                         >{{ $mark->user->name ?? 'Ehemaliger Nutzer' }}</span>
                     </div>
                 @endforeach
