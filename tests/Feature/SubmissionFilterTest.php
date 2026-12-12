@@ -48,6 +48,23 @@ class SubmissionFilterTest extends TestCase
         $response->assertOk()->assertSee('Meine')->assertDontSee('Fremde');
     }
 
+    public function test_marked_none_filter_shows_only_submissions_without_active_mark(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        $other = User::factory()->create();
+        // titles deliberately avoid the substring "Markiert" - it's always present
+        // on the page via the filter pill labels themselves ("Markiert", "Meine
+        // Markierungen", "Ohne Markierung"), which would make assertDontSee('Markiert')
+        // pass/fail for the wrong reason regardless of the filter's actual behavior.
+        $hasMark = Submission::create(['title' => 'Hat eine Flagge', 'text' => 'x']);
+        $noMark = Submission::create(['title' => 'Ganz ohne Flagge', 'text' => 'x']);
+        SubmissionMark::toggleFor($hasMark, $other);
+
+        $response = $this->actingAs($admin)->get('/admin/submissions?marked=none');
+
+        $response->assertOk()->assertSee('Ganz ohne Flagge')->assertDontSee('Hat eine Flagge');
+    }
+
     public function test_search_meeting_group_and_marked_filters_combine_with_and(): void
     {
         $admin = $this->adminWithSubmissionsAccess();

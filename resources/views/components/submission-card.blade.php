@@ -16,7 +16,7 @@
 
     <div class="mt-2">
         @if($submission->meetingGroup)
-            <span class="bg-brand-100 dark:bg-wine-900/50 text-brand-800 dark:text-wine-200 px-3 py-1 rounded-full text-xs font-medium">
+            <span class="bg-brand-100 dark:bg-wine-900/50 text-brand-800 dark:text-wine-200 px-2 py-1 rounded-full text-xs font-medium">
                 {{ $submission->meetingGroup->name }}
             </span>
         @else

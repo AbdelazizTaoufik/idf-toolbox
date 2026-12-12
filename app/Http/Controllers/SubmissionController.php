@@ -63,6 +63,8 @@ class SubmissionController extends Controller
             $query->whereHas('activeMarks');
         } elseif ($request->input('marked') === 'mine') {
             $query->whereHas('activeMarks', fn ($q) => $q->where('user_id', auth()->id()));
+        } elseif ($request->input('marked') === 'none') {
+            $query->whereDoesntHave('activeMarks');
         }
     }
 
