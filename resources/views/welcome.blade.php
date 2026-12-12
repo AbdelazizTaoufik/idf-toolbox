@@ -24,8 +24,10 @@
         {{-- Purely decorative: gives the glass cards' backdrop-blur something
              to actually blur, instead of a flat void that would make the
              blur invisible. --}}
-        <div class="pointer-events-none absolute left-1/4 top-10 w-80 h-80 bg-red-200/50 dark:bg-red-500/30 rounded-full blur-3xl"></div>
-        <div class="pointer-events-none absolute right-1/4 top-64 w-72 h-72 bg-red-300/30 dark:bg-red-700/20 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute left-1/4 top-10 w-96 h-96 bg-red-300/60 dark:bg-red-500/30 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute right-1/4 top-64 w-80 h-80 bg-red-400/40 dark:bg-red-700/25 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute left-10 bottom-10 w-72 h-72 bg-red-200/50 dark:bg-red-900/25 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute right-10 bottom-0 w-64 h-64 bg-red-300/40 dark:bg-red-800/20 rounded-full blur-3xl"></div>
 
         <div class="relative max-w-5xl mx-auto px-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
