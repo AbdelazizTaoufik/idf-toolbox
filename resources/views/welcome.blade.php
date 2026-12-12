@@ -10,17 +10,12 @@
         <div class="pointer-events-none absolute -left-16 bottom-0 w-64 h-64 bg-black/10 rounded-full blur-3xl"></div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10">
-            <span class="animate-liquid-in inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/90 text-white text-[11px] font-bold uppercase tracking-widest">
-                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                Im Aufbau &ndash; neue Funktionen folgen laufend
-            </span>
-
-            <h1 class="animate-liquid-in mt-8 text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-black leading-[0.95]" style="--stagger-delay: 1">
+            <h1 class="animate-liquid-in text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[0.95]">
                 Islamische<br>
                 Denkfabrik<br>
                 Toolbox
             </h1>
-            <p class="animate-liquid-in mt-6 max-w-xl text-lg font-medium text-black/70" style="--stagger-delay: 2">
+            <p class="animate-liquid-in mt-6 max-w-xl text-lg font-medium text-white/80" style="--stagger-delay: 1">
                 Deine zentrale Anlaufstelle für Verwaltungs- und Organisationswerkzeuge der Islamischen Denkfabrik e.V.
             </p>
         </div>
@@ -111,11 +106,6 @@
                 @endif
                 @endauth
             </div>
-
-            <p class="mt-16 text-center text-xs uppercase tracking-widest text-stone-400 dark:text-white/30">
-                <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500 align-middle mr-1.5 animate-pulse"></span>
-                Status: In Arbeit
-            </p>
         </div>
     </section>
 </x-layout>
