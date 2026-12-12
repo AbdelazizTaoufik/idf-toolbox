@@ -61,7 +61,7 @@ $maxWidth = [
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
     >
-        <div class="absolute inset-0 bg-gray-500 dark:bg-gray-900 opacity-75"></div>
+        <div class="absolute inset-0 bg-gray-500/75 dark:bg-gray-900/75 backdrop-blur-sm"></div>
     </div>
 
     {{--
@@ -70,10 +70,17 @@ $maxWidth = [
         exit entirely - its own clone covers the panel while it's hidden via
         opacity, so Alpine's usual translate/scale transition is skipped here
         to avoid animating the real panel at the same time as the clone.
+
+        The frosted-glass look comes from the backdrop blur above, not from
+        blurring the panel itself: any slotted modal content here can freely
+        use its own position:fixed overlay (e.g. the profile-edit avatar
+        zoom-in), and backdrop-filter on an ancestor creates a containing
+        block for those - trapping them inside this panel instead of
+        covering the viewport. Learned the hard way (see docs/design-system.md).
     --}}
     <div
         x-show="show"
-        class="mb-6 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
+        class="mb-6 bg-white/80 dark:bg-night-900/60 rounded-2xl overflow-hidden shadow-warm-lg transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
         @if($transitionId)
             data-transition-id="{{ $transitionId }}"
             data-transition-shape

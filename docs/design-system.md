@@ -112,6 +112,48 @@ with a lighter-opacity light-mode pair) positioned behind/under them, or
 place them over the hero's own bleed-through. See `welcome.blade.php`'s void
 section and `auth-flip-card.blade.php`'s center blob for the pattern.
 
+## `backdrop-blur-xl` can break modals - check for nested `position: fixed`
+
+`backdrop-filter` (same as `transform`/`filter`/`perspective`/
+`will-change: transform`) establishes a new **containing block** for any
+descendant with `position: fixed` or `position: absolute`. A `fixed`
+element's containing block is normally the viewport, which is how it covers
+the whole screen regardless of where it sits in the DOM - but if *any*
+ancestor has `backdrop-blur-xl`, that ancestor becomes the containing block
+instead, and the "fixed, covers the viewport" modal/overlay gets trapped
+inside that ancestor's own bounds (visually: a modal that only opens inside
+a card's edges, or a navbar-sized box instead of a full-screen dialog).
+
+This bit us for real during the project-wide glass-ification: the recurring
+`bg-white dark:bg-night-900` → `bg-white/80 dark:bg-night-900/60
+backdrop-blur-xl` sed pass (see above) added `backdrop-blur-xl` to several
+containers that happen to have a modal/overlay as a DOM descendant -
+`<nav>` (wrapping the profile-edit modal), the per-loan card in
+`book-loans-index.blade.php` (wrapping the Zurückgeben modal and the
+photo-zoom overlay), `submission-card.blade.php` (wrapping the
+information/delete-item modals), and three admin table/`<details>`
+wrappers (wrapping `<x-modals.photo>`). All of these broke silently - no
+console error, just a modal that visually "opens in the wrong place."
+
+**Before adding `backdrop-blur-xl` to any container, check whether it (or
+any of its descendants at any depth) contains a `position: fixed` element**
+(`grep` for `fixed inset-0`, `x-modal`, `x-modals.*`, `data-modal-toggle`).
+If it does, either:
+- Don't blur that specific container - keep the translucent background
+  (`bg-white/80 dark:bg-night-900/60`) without `backdrop-blur-xl`. Still
+  reads as "glass-ish," just not frosted. Used for the admin table wrappers
+  and `submission-card.blade.php`.
+- Or split it: a plain, unblurred outer wrapper that holds both the blurred
+  visual card *and* the modal as siblings (not the modal nested inside the
+  blurred card). Used for `book-loans-index.blade.php`'s per-loan card.
+- Or move the modal to render outside the blurred ancestor entirely in the
+  DOM. Used for `<x-modals.profile-edit>`, moved from inside `<nav>` to
+  right after it.
+- Or blur the modal's *backdrop overlay* instead of its panel - the overlay
+  and the panel are siblings, so blurring the overlay doesn't trap anything,
+  and the panel still looks frosted because it's painted on top of an
+  already-blurred backdrop. Used for the shared `components/modal.blade.php`.
+
 ## Shapes & radii
 
 - **Liquid hero cut**: asymmetric, organic bottom edge, e.g.
@@ -192,14 +234,12 @@ CSS comments.
   superseded. The `users.theme` database column still exists (migration not
   reverted, low-risk to leave) but is no longer read, written, or validated
   anywhere.
-- Pre-existing, unrelated to this design system: opening the profile-edit
-  modal (navbar avatar button -> `components/modals/profile-edit.blade.php`)
-  leaves a stray, never-removed clone of the avatar-upload row stuck near
-  the top of the viewport, overlapping the navbar. Reproduced both before
-  and after every change in this doc, so it's a pre-existing bug in
-  `resources/js/profile-modal-morph.js`'s handling of that modal's second
-  (`profile-avatar`) shared element, not something this rollout caused or
-  fixed.
+- **Correction to an earlier version of this doc**: it previously claimed a
+  "stuck in the top-left corner, overlapping the navbar" profile-edit modal
+  glitch was pre-existing/unrelated. It wasn't - see the backdrop-filter
+  containing-block section above. It was introduced by the navbar redesign
+  (giving `<nav>` `backdrop-blur-xl` while `<x-modals.profile-edit>` still
+  rendered *inside* `<nav>`) and is now fixed.
 - Admin pages, Kummerkasten, Bücher-Ausleihe, Sitzungsgruppen, profile,
   legal pages etc. keep their existing structure (tables stay tables, forms
   stay forms) — only their color token resolved to the new red. Don't add

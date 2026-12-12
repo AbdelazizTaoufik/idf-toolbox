@@ -38,7 +38,11 @@
 
         <div class="space-y-3">
             @forelse($userGroups as $group)
-                <details class="group bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                {{-- No backdrop-blur-xl here: this row contains an <x-modals.photo>, whose
+                     fixed inset-0 overlay would otherwise be trapped inside this <details>
+                     element's bounds instead of covering the viewport (backdrop-filter is a
+                     containing block for position:fixed descendants - see docs/design-system.md). --}}
+                <details class="group bg-white/80 dark:bg-night-900/60 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                     <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between">
                         <span class="flex items-center gap-3 font-medium text-stone-900 dark:text-white">
                             <x-avatar :user="$group['user']" size="sm" />

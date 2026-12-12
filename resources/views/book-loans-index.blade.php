@@ -336,34 +336,44 @@
                                     window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
                                 },
                             }"
-                            class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-4 flex gap-4 animate-fade-slide-in"
+                            class="animate-fade-slide-in"
                             style="--stagger-delay: {{ min($loop->index, 10) }}"
                         >
-                            <img
-                                src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
-                                alt="Foto von {{ $loan->title }}"
-                                class="w-20 h-20 object-cover rounded-2xl flex-shrink-0"
-                            >
-
-                            <div class="flex-1">
-                                <p class="font-semibold text-stone-900 dark:text-white">{{ $loan->title }}</p>
-                                @if($loan->note)
-                                    <p class="text-sm text-stone-600 dark:text-stone-400">{{ $loan->note }}</p>
-                                @endif
-                                <p class="text-xs text-stone-400 dark:text-stone-500 mt-1">
-                                    Ausgeliehen am {{ $loan->loaned_at->format('d.m.Y H:i') }} Uhr
-                                </p>
-
-                                <button
-                                    type="button"
-                                    x-ref="trigger"
-                                    data-transition-id="book-loan-return-panel-{{ $loan->id }}"
-                                    data-transition-shape
-                                    @click="open()"
-                                    class="mt-3 px-3 py-1.5 text-sm bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white font-semibold rounded-full transition duration-200"
+                            {{--
+                                The visual card is a separate inner element from the x-data
+                                wrapper above specifically so backdrop-blur-xl (a containing
+                                block for position:fixed descendants, like transform/filter/
+                                perspective/will-change) doesn't trap the Rückgabe-Modal/
+                                photo-zoom overlays below inside this card's bounds instead of
+                                covering the viewport (see docs/design-system.md).
+                            --}}
+                            <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-4 flex gap-4">
+                                <img
+                                    src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
+                                    alt="Foto von {{ $loan->title }}"
+                                    class="w-20 h-20 object-cover rounded-2xl flex-shrink-0"
                                 >
-                                    Zurückgeben
-                                </button>
+
+                                <div class="flex-1">
+                                    <p class="font-semibold text-stone-900 dark:text-white">{{ $loan->title }}</p>
+                                    @if($loan->note)
+                                        <p class="text-sm text-stone-600 dark:text-stone-400">{{ $loan->note }}</p>
+                                    @endif
+                                    <p class="text-xs text-stone-400 dark:text-stone-500 mt-1">
+                                        Ausgeliehen am {{ $loan->loaned_at->format('d.m.Y H:i') }} Uhr
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        x-ref="trigger"
+                                        data-transition-id="book-loan-return-panel-{{ $loan->id }}"
+                                        data-transition-shape
+                                        @click="open()"
+                                        class="mt-3 px-3 py-1.5 text-sm bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white font-semibold rounded-full transition duration-200"
+                                    >
+                                        Zurückgeben
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Rückgabe-Modal -->

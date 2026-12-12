@@ -76,7 +76,10 @@
             </div>
         @endif
 
-        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden mb-8">
+        {{-- No backdrop-blur-xl here: rows below contain <x-modals.photo>, whose fixed
+             inset-0 overlay would otherwise be trapped inside this table's bounds instead
+             of covering the viewport (see docs/design-system.md). --}}
+        <div class="bg-white/80 dark:bg-night-900/60 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden mb-8">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead class="bg-brand-50 dark:bg-wine-900/30 text-brand-800 dark:text-wine-200 border-b-2 border-brand-200 dark:border-wine-800">

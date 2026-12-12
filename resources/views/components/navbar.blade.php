@@ -125,11 +125,18 @@
             @endauth
         </div>
     </div>
-
-    @auth
-        <x-modals.profile-edit :user="Auth::user()" />
-    @endauth
 </nav>
+
+{{--
+    Rendered outside <nav> on purpose: <nav> has backdrop-blur-xl (a
+    containing block for position:fixed descendants in modern browsers,
+    same as transform/filter/perspective/will-change), which would trap
+    this modal's fixed inset-0 overlay inside the navbar's own bounds
+    instead of covering the viewport.
+--}}
+@auth
+    <x-modals.profile-edit :user="Auth::user()" />
+@endauth
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

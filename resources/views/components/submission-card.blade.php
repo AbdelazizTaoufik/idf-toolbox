@@ -9,7 +9,11 @@
     );
 @endphp
 
-<div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-5">
+{{-- No backdrop-blur-xl here: this card contains <x-modals.information>/
+     <x-modals.delete-item>, whose fixed inset-0 overlays would otherwise be
+     trapped inside this card's bounds instead of covering the viewport
+     (see docs/design-system.md). --}}
+<div class="bg-white/80 dark:bg-night-900/60 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-5">
     <h3 class="font-semibold text-stone-900 dark:text-white break-words">
         {{ $submission->title }}
     </h3>
