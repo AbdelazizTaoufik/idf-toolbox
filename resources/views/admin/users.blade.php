@@ -94,7 +94,13 @@
                             <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                                 <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">
                                     <div class="flex items-center gap-3">
-                                        <x-avatar :user="$user" size="sm" />
+                                        @if($user->avatar_url)
+                                            <x-modals.photo :id="'user-avatar-'.$user->id" :title="'Profilbild – '.$user->name" :src="$user->avatar_url">
+                                                <x-avatar :user="$user" size="sm" class="hover:opacity-80 transition" />
+                                            </x-modals.photo>
+                                        @else
+                                            <x-avatar :user="$user" size="sm" />
+                                        @endif
                                         <div>
                                             <div>{{ $user->name }}</div>
                                             <div class="font-normal text-stone-600 dark:text-stone-400">{{ $user->email }}</div>
