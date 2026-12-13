@@ -4,21 +4,33 @@
          light/dark toggle like the rest of the app - the void turns from a
          bright page-background in light mode into a near-black night-950
          in dark mode, same as every other card/surface in the app. --}}
-    <section class="relative overflow-hidden bg-red-500 pb-28 pt-16 sm:pb-36 sm:pt-24 rounded-b-[72px] sm:rounded-br-[180px] sm:rounded-bl-[56px]">
-        <div class="pointer-events-none absolute -right-24 -top-20 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-white/10 rounded-full blur-3xl"></div>
-        <div class="pointer-events-none absolute -left-16 bottom-0 w-64 h-64 bg-black/10 rounded-full blur-3xl"></div>
-
-        <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10">
-            <h1 class="animate-liquid-in text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[0.95]">
-                Islamische<br>
-                Denkfabrik<br>
-                Toolbox
-            </h1>
-            <p class="animate-liquid-in mt-6 max-w-xl text-lg font-medium text-white/80" style="--stagger-delay: 1">
-                Deine zentrale Anlaufstelle für Verwaltungs- und Organisationswerkzeuge der Islamischen Denkfabrik e.V.
-            </p>
+    <div class="relative">
+        {{-- Backdrop matching the void section below: the hero's rounded
+             bottom corners cut the red away, and without this the cutout
+             revealed the page's flat body background instead of the same
+             warm ambient glow as the section beneath it - a visible hard
+             edge right on the curve. --}}
+        <div class="absolute inset-0 bg-stone-50 dark:bg-night-950 overflow-hidden">
+            <div class="pointer-events-none absolute left-1/4 bottom-0 w-96 h-96 bg-red-300/60 dark:bg-red-500/30 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute right-10 bottom-0 w-64 h-64 bg-red-300/40 dark:bg-red-800/20 rounded-full blur-3xl"></div>
         </div>
-    </section>
+
+        <section class="relative overflow-hidden bg-red-500 pb-28 pt-16 sm:pb-36 sm:pt-24 rounded-b-[72px] sm:rounded-br-[180px] sm:rounded-bl-[56px]">
+            <div class="pointer-events-none absolute -right-24 -top-20 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-white/10 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute -left-16 bottom-0 w-64 h-64 bg-black/10 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10">
+                <h1 class="animate-liquid-in text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[0.95]">
+                    Islamische<br>
+                    Denkfabrik<br>
+                    Toolbox
+                </h1>
+                <p class="animate-liquid-in mt-6 max-w-xl text-lg font-medium text-white/80" style="--stagger-delay: 1">
+                    Deine zentrale Anlaufstelle für Verwaltungs- und Organisationswerkzeuge der Islamischen Denkfabrik e.V.
+                </p>
+            </div>
+        </section>
+    </div>
 
     <section class="relative bg-stone-50 dark:bg-night-950 pt-16 pb-20 -mt-1 overflow-hidden">
         {{-- Purely decorative: gives the glass cards' backdrop-blur something
