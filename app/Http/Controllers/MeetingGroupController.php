@@ -58,9 +58,16 @@ class MeetingGroupController extends Controller
             'is_public' => 'boolean'
         ]);
 
-        MeetingGroup::create(array_merge($validated, [
+        $meetingGroup = MeetingGroup::create(array_merge($validated, [
             'is_public' => $request->boolean('is_public'),
         ]));
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'meetingGroup' => $meetingGroup,
+                'message' => 'Sitzungsgruppe erfolgreich erstellt.',
+            ]);
+        }
 
         return redirect()->route('meeting-groups.index')
             ->with('success', 'Sitzungsgruppe erfolgreich erstellt.');
@@ -80,13 +87,26 @@ class MeetingGroupController extends Controller
             'is_public' => $request->boolean('is_public'),
         ]));
 
+        if ($request->wantsJson()) {
+            return response()->json([
+                'meetingGroup' => $meetingGroup,
+                'message' => 'Sitzungsgruppe erfolgreich aktualisiert.',
+            ]);
+        }
+
         return redirect()->route('meeting-groups.index')
             ->with('success', 'Sitzungsgruppe erfolgreich aktualisiert.');
     }
 
-    public function destroy(MeetingGroup $meetingGroup)
+    public function destroy(Request $request, MeetingGroup $meetingGroup)
     {
         $meetingGroup->delete();
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Sitzungsgruppe erfolgreich gelöscht.',
+            ]);
+        }
 
         return redirect()->route('meeting-groups.index')
             ->with('success', 'Sitzungsgruppe erfolgreich gelöscht.');
