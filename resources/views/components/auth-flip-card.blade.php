@@ -65,7 +65,7 @@
                         <label for="email" class="block text-sm font-semibold text-stone-700 dark:text-white/80">
                             E-Mail-Adresse
                         </label>
-                        <x-text-input x-ref="loginFirstInput" id="email" class="block mt-2 w-full bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400" type="email" name="email" :value="old('email')" required autocomplete="username" />
+                        <x-text-input x-ref="loginFirstInput" id="email" class="block mt-2 w-full bg-stone-50 dark:bg-night-700 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400" type="email" name="email" :value="old('email')" required autocomplete="username" />
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
 
@@ -73,7 +73,7 @@
                         <label for="password" class="block text-sm font-semibold text-stone-700 dark:text-white/80">
                             Passwort
                         </label>
-                        <x-text-input id="password" class="block mt-2 w-full bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400"
+                        <x-text-input id="password" class="block mt-2 w-full bg-stone-50 dark:bg-night-700 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400"
                                         type="password"
                                         name="password"
                                         required autocomplete="current-password" />
@@ -128,7 +128,7 @@
                         <label for="name" class="block text-sm font-semibold text-stone-700 dark:text-white/80">
                             Name
                         </label>
-                        <x-text-input x-ref="registerFirstInput" id="name" class="block mt-2 w-full bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400" type="text" name="name" :value="old('name')" required autocomplete="name" />
+                        <x-text-input x-ref="registerFirstInput" id="name" class="block mt-2 w-full bg-stone-50 dark:bg-night-700 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400" type="text" name="name" :value="old('name')" required autocomplete="name" />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
@@ -136,7 +136,7 @@
                         <label for="register_email" class="block text-sm font-semibold text-stone-700 dark:text-white/80">
                             E-Mail-Adresse
                         </label>
-                        <x-text-input id="register_email" class="block mt-2 w-full bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400" type="email" name="email" :value="old('email')" required autocomplete="username" />
+                        <x-text-input id="register_email" class="block mt-2 w-full bg-stone-50 dark:bg-night-700 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400" type="email" name="email" :value="old('email')" required autocomplete="username" />
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
 
@@ -144,7 +144,7 @@
                         <label for="register_password" class="block text-sm font-semibold text-stone-700 dark:text-white/80">
                             Passwort
                         </label>
-                        <x-text-input id="register_password" class="block mt-2 w-full bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400"
+                        <x-text-input id="register_password" class="block mt-2 w-full bg-stone-50 dark:bg-night-700 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400"
                                         type="password"
                                         name="password"
                                         required autocomplete="new-password" />
@@ -158,7 +158,7 @@
                         <label for="password_confirmation" class="block text-sm font-semibold text-stone-700 dark:text-white/80">
                             Passwort bestätigen
                         </label>
-                        <x-text-input id="password_confirmation" class="block mt-2 w-full bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400"
+                        <x-text-input id="password_confirmation" class="block mt-2 w-full bg-stone-50 dark:bg-night-700 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:ring-2 focus:ring-red-400"
                                         type="password"
                                         name="password_confirmation" required autocomplete="new-password" />
                         <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
