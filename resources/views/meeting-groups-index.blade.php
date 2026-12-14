@@ -214,9 +214,13 @@
                                             Uhrzeit <span class="text-stone-400 dark:text-stone-500">(optional)</span>
                                         </label>
                                         <input
-                                            type="time"
+                                            type="text"
                                             name="time"
                                             id="time"
+                                            oninput="window.maskTimeInput(event)"
+                                            inputmode="numeric"
+                                            maxlength="5"
+                                            placeholder="HH:MM"
                                             class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
                                         >
                                         <p x-show="errors.time" x-text="errors.time && errors.time[0]" class="mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
@@ -560,9 +564,13 @@
                         Uhrzeit
                     </label>
                     <input
-                        type="time"
+                        type="text"
                         name="time"
                         id="editTime"
+                        oninput="window.maskTimeInput(event)"
+                        inputmode="numeric"
+                        maxlength="5"
+                        placeholder="HH:MM"
                         class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
                     >
                     <p id="editTimeError" class="hidden mt-1 text-sm text-brand-600 dark:text-wine-400"></p>

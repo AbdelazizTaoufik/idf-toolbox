@@ -21,21 +21,35 @@
                         @endforeach
                     </datalist>
                 </div>
+                @php
+                    $germanDate = function (?string $iso) {
+                        if (!$iso) return '';
+                        try {
+                            return \Illuminate\Support\Carbon::parse($iso)->format('d.m.Y');
+                        } catch (\Exception $e) {
+                            return '';
+                        }
+                    };
+                @endphp
                 <div>
                     <label for="loaned_from" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Leihdatum von</label>
-                    <input type="date" name="loaned_from" id="loaned_from" value="{{ request('loaned_from') }}" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="text" id="loaned_from" oninput="window.maskDateInput(event)" value="{{ $germanDate(request('loaned_from')) }}" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="hidden" name="loaned_from" data-date-mask-target value="{{ request('loaned_from') }}">
                 </div>
                 <div>
                     <label for="loaned_to" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Leihdatum bis</label>
-                    <input type="date" name="loaned_to" id="loaned_to" value="{{ request('loaned_to') }}" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="text" id="loaned_to" oninput="window.maskDateInput(event)" value="{{ $germanDate(request('loaned_to')) }}" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="hidden" name="loaned_to" data-date-mask-target value="{{ request('loaned_to') }}">
                 </div>
                 <div>
                     <label for="returned_from" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Rückgabe von</label>
-                    <input type="date" name="returned_from" id="returned_from" value="{{ request('returned_from') }}" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="text" id="returned_from" oninput="window.maskDateInput(event)" value="{{ $germanDate(request('returned_from')) }}" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="hidden" name="returned_from" data-date-mask-target value="{{ request('returned_from') }}">
                 </div>
                 <div>
                     <label for="returned_to" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Rückgabe bis</label>
-                    <input type="date" name="returned_to" id="returned_to" value="{{ request('returned_to') }}" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="text" id="returned_to" oninput="window.maskDateInput(event)" value="{{ $germanDate(request('returned_to')) }}" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off" class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <input type="hidden" name="returned_to" data-date-mask-target value="{{ request('returned_to') }}">
                 </div>
             </div>
 
