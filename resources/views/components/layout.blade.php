@@ -37,11 +37,11 @@
              translucent box. Fixed (not absolute) so it stays put while the
              page scrolls; -z-10 keeps it behind all real content. --}}
         <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-            <div class="absolute -top-32 -left-24 w-[32rem] h-[32rem] bg-red-300/50 dark:bg-red-500/20 rounded-full blur-3xl"></div>
-            <div class="absolute top-1/4 -right-32 w-[30rem] h-[30rem] bg-red-400/40 dark:bg-red-700/20 rounded-full blur-3xl"></div>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-red-200/50 dark:bg-red-600/15 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 left-1/5 w-[28rem] h-[28rem] bg-red-300/40 dark:bg-red-900/20 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-red-400/30 dark:bg-red-800/15 rounded-full blur-3xl"></div>
+            <div class="absolute -top-32 -left-24 w-[32rem] h-[32rem] bg-red-300/25 dark:bg-red-500/10 sm:bg-red-300/50 sm:dark:bg-red-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/4 -right-32 w-[30rem] h-[30rem] bg-red-400/20 dark:bg-red-700/10 sm:bg-red-400/40 sm:dark:bg-red-700/20 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-red-200/25 dark:bg-red-600/8 sm:bg-red-200/50 sm:dark:bg-red-600/15 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/5 w-[28rem] h-[28rem] bg-red-300/20 dark:bg-red-900/10 sm:bg-red-300/40 sm:dark:bg-red-900/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-red-400/15 dark:bg-red-800/8 sm:bg-red-400/30 sm:dark:bg-red-800/15 rounded-full blur-3xl"></div>
         </div>
 
         <x-navbar/>
