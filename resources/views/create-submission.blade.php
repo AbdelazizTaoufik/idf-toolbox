@@ -8,7 +8,18 @@
             </a>
         </div>
         <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm-lg border border-stone-100 dark:border-night-700 max-w-md w-full">
-            <form id="submissionForm" action="{{ route('store.submission') }}" method="POST" class="p-6 md:p-8">
+            <form
+                id="submissionForm"
+                action="{{ route('store.submission') }}"
+                method="POST"
+                class="p-6 md:p-8"
+                x-data="{ titleError: false, textError: false }"
+                x-on:submit="
+                    titleError = $refs.titleInput.value.trim() === '';
+                    textError = $refs.textInput.value.trim() === '';
+                    if (titleError || textError) { $event.preventDefault(); (titleError ? $refs.titleInput : $refs.textInput).focus(); }
+                "
+            >
                 @csrf
                 <h1 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">
                     Kummerkasten
@@ -25,11 +36,13 @@
                     </div>
                     <div class="col-span-2">
                         <label for="title" class="text-left block mb-2 text-sm font-medium text-stone-700 dark:text-stone-200">Betreff</label>
-                        <input type="text" name="title" id="title" class="bg-stone-50 dark:bg-night-800 border border-stone-200 dark:border-night-600 text-stone-900 dark:text-white text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 focus:ring-2 block w-full p-2.5 transition dark:placeholder-stone-400" required>
+                        <input type="text" name="title" id="title" x-ref="titleInput" x-on:input="titleError = false" class="bg-stone-50 dark:bg-night-800 border border-stone-200 dark:border-night-600 text-stone-900 dark:text-white text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 focus:ring-2 block w-full p-2.5 transition dark:placeholder-stone-400">
+                        <p x-show="titleError" style="display: none;" class="mt-1 text-sm text-brand-600 dark:text-wine-400">Bitte gib einen Betreff ein.</p>
                     </div>
                     <div class="col-span-2">
                         <label for="text" class="text-left block mb-2 text-sm font-medium text-stone-700 dark:text-stone-200">Inhalt</label>
-                        <textarea name="text" id="text" rows="4" class="block p-2.5 w-full text-sm text-stone-900 dark:text-white bg-stone-50 dark:bg-night-800 rounded-xl border border-stone-200 dark:border-night-600 focus:ring-brand-500 focus:border-brand-500 focus:ring-2 transition dark:placeholder-stone-400" required></textarea>
+                        <textarea name="text" id="text" x-ref="textInput" x-on:input="textError = false" rows="4" class="block p-2.5 w-full text-sm text-stone-900 dark:text-white bg-stone-50 dark:bg-night-800 rounded-xl border border-stone-200 dark:border-night-600 focus:ring-brand-500 focus:border-brand-500 focus:ring-2 transition dark:placeholder-stone-400"></textarea>
+                        <p x-show="textError" style="display: none;" class="mt-1 text-sm text-brand-600 dark:text-wine-400">Bitte gib einen Inhalt ein.</p>
                     </div>
                 </div>
                 <button type="submit" class="w-full text-white inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-semibold rounded-full text-sm px-5 py-2.5 text-center transition shadow-warm hover:shadow-warm-lg">

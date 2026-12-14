@@ -29,10 +29,12 @@
                     suggestions: [],
                     showSuggestions: false,
                     submitting: false,
+                    photoMissing: false,
                     open() {
                         this.show = true;
                         this.step = 1;
                         this.submitting = false;
+                        this.photoMissing = false;
                         this.$nextTick(() => this.$refs.titleInput.focus());
                         window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
                     },
@@ -44,6 +46,16 @@
                         if (this.title.trim() === '') { this.$refs.titleInput.focus(); return; }
                         this.showSuggestions = false;
                         this.step = 2;
+                    },
+                    submit(event) {
+                        const photoInput = event.target.querySelector('#photo');
+                        if (photoInput && photoInput.files.length === 0) {
+                            event.preventDefault();
+                            this.step = 2;
+                            this.photoMissing = true;
+                            return;
+                        }
+                        this.submitting = true;
                     },
                     async fetchSuggestions() {
                         if (this.title.trim().length < 2) { this.suggestions = []; this.showSuggestions = false; return; }
@@ -121,7 +133,7 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
 
-                        <form action="{{ route('book-loans.store') }}" method="POST" enctype="multipart/form-data" x-on:submit="submitting = true">
+                        <form action="{{ route('book-loans.store') }}" method="POST" enctype="multipart/form-data" x-on:submit="submit($event)">
                             @csrf
 
                             <div class="p-6 pb-4">
@@ -229,14 +241,14 @@
                                             name="photo"
                                             id="photo"
                                             x-ref="photoInput"
-                                            x-on:change="photoName = $event.target.files[0] ? $event.target.files[0].name : ''"
+                                            x-on:change="photoName = $event.target.files[0] ? $event.target.files[0].name : ''; $parent.photoMissing = false"
                                             accept="image/jpeg,image/png,image/webp"
                                             capture="environment"
                                             class="sr-only"
-                                            required
                                         >
                                     </div>
                                     <p class="mt-1 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
+                                    <p x-show="photoMissing" style="display: none;" class="mt-1 text-sm text-brand-600 dark:text-wine-400">Bitte wähle ein Foto des Buches aus.</p>
                                     @error('photo')
                                         <p class="mt-1 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
                                     @enderror
