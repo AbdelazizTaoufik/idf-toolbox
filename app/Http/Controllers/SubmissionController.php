@@ -19,7 +19,7 @@ class SubmissionController extends Controller
             'meeting_group_id' => $request->meeting_group_id
         ]);
 
-        return redirect('submission-response');
+        return response()->json(['message' => 'Dein Beitrag wurde übermittelt.'], 201);
     }
 
     public function destroy(Submission $submission)
