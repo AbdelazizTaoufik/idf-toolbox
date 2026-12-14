@@ -7,7 +7,7 @@
                 Zurück zur Startseite
             </a>
         </div>
-        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm-lg border border-stone-100 dark:border-night-700 max-w-md w-full">
+        <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm-lg border border-stone-100 dark:border-white/20 max-w-md w-full">
             <form
                 id="submissionForm"
                 action="{{ route('store.submission') }}"

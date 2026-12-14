@@ -69,7 +69,7 @@
                     },
                 }"
             >
-                <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-6 sticky top-8 text-center">
+                <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-6 sticky top-8 text-center">
                     <h2 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
                         Buch ausleihen
                     </h2>
@@ -121,7 +121,7 @@
                         x-ref="panel"
                         data-transition-id="book-loan-create-panel"
                         data-transition-shape
-                        class="relative mb-6 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
+                        class="relative mb-6 bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
                     >
                         <button
                             type="button"
@@ -278,7 +278,7 @@
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-night-800/50 border-t border-stone-100 dark:border-night-700">
+                            <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-night-800/50 border-t border-stone-100 dark:border-white/20">
                                 <button
                                     type="button"
                                     x-show="step === 2"
@@ -359,7 +359,7 @@
                                 photo-zoom overlays below inside this card's bounds instead of
                                 covering the viewport (see docs/design-system.md).
                             --}}
-                            <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-4 flex gap-4">
+                            <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-4 flex gap-4">
                                 <img
                                     src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
                                     alt="Foto von {{ $loan->title }}"
@@ -420,7 +420,7 @@
                                     x-ref="panel"
                                     data-transition-id="book-loan-return-panel-{{ $loan->id }}"
                                     data-transition-shape
-                                    class="relative mb-6 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
+                                    class="relative mb-6 bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl overflow-hidden shadow-warm-lg sm:max-w-md sm:mx-auto text-left"
                                 >
                                     <button
                                         type="button"
@@ -449,7 +449,7 @@
                                                     <img
                                                         src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
                                                         alt="Cover von {{ $loan->title }} - antippen zum Vergrößern"
-                                                        class="w-24 h-24 object-cover rounded-2xl border border-stone-100 dark:border-night-700"
+                                                        class="w-24 h-24 object-cover rounded-2xl border border-stone-100 dark:border-white/20"
                                                     >
                                                 </button>
 
@@ -515,7 +515,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-night-800/50 border-t border-stone-100 dark:border-night-700">
+                                        <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-night-800/50 border-t border-stone-100 dark:border-white/20">
                                             <button
                                                 type="button"
                                                 x-show="step === 2"
@@ -574,7 +574,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-8 text-center text-stone-500 dark:text-stone-400">
+                        <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-8 text-center text-stone-500 dark:text-stone-400">
                             Du hast aktuell keine Bücher ausgeliehen.
                         </div>
                     @endforelse

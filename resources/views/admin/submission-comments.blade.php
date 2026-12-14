@@ -19,7 +19,7 @@
         <p class="text-stone-500 dark:text-stone-400 mb-6">Kommentare</p>
 
         {{-- mb-24 keeps the last comment clear of the sticky input bar underneath it. --}}
-        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 divide-y divide-stone-100 dark:divide-night-700 mb-24">
+        <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 divide-y divide-stone-100 dark:divide-night-700 mb-24">
             @forelse($comments as $comment)
                 {{-- Uses >= (not strict >) because both created_at and viewed_at have second precision only: a comment created in the same second as a prior visit's viewed_at must be shown as new, since strict > would hide it. The alternative risk (old comment re-flagged as new due to second-precision collision) cannot occur because previousViewedAt is always from a prior visit. --}}
                 @if($previousViewedAt !== null && !$comment->created_at->lessThan($previousViewedAt) && (!isset($dividerShown)))
@@ -88,7 +88,7 @@
                         }
                     "
                     placeholder="Nachricht schreiben…"
-                    class="flex-1 resize-none overflow-y-hidden max-h-40 px-4 py-2.5 rounded-3xl border border-stone-200 dark:border-night-600 bg-white/80 dark:bg-night-900/60 backdrop-blur-xl text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 leading-snug"
+                    class="flex-1 resize-none overflow-y-hidden max-h-40 px-4 py-2.5 rounded-3xl border border-stone-200 dark:border-night-600 bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 leading-snug"
                 ></textarea>
                 <button
                     type="submit"

@@ -13,7 +13,7 @@
      <x-modals.delete-item>, whose fixed inset-0 overlays would otherwise be
      trapped inside this card's bounds instead of covering the viewport
      (see docs/design-system.md). --}}
-<div class="bg-white/80 dark:bg-night-900/60 rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-5">
+<div class="bg-white/80 dark:bg-white/10 rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-5">
     <h3 class="font-semibold text-stone-900 dark:text-white break-words">
         {{ $submission->title }}
     </h3>
@@ -39,7 +39,7 @@
         </div>
     @endif
 
-    <div class="mt-4 flex items-center gap-2 border-t border-stone-100 dark:border-night-700 pt-4">
+    <div class="mt-4 flex items-center gap-2 border-t border-stone-100 dark:border-white/20 pt-4">
         <!-- Lesen -->
         <x-modals.information
             :id="$submission->id"

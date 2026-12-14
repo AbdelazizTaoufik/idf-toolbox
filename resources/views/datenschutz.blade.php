@@ -1,6 +1,6 @@
 <x-layout title="Datenschutzerklärung">
     <div class="max-w-3xl mx-auto px-4 py-16">
-        <div class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-night-700 p-6 md:p-12">
+        <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-6 md:p-12">
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-8">
                 Datenschutzerklärung
             </h1>

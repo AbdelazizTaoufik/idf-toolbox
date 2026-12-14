@@ -10,7 +10,7 @@
 
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Bücherverleih-Historie</h1>
 
-        <form method="GET" action="{{ route('admin.book-loans.history') }}" class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-8">
+        <form method="GET" action="{{ route('admin.book-loans.history') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-6 mb-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div>
                     <label for="user" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Nutzer</label>
@@ -62,7 +62,7 @@
         {{-- No backdrop-blur-xl here: rows below contain <x-modals.photo>, whose fixed
              inset-0 overlay would otherwise be trapped inside this table's bounds instead
              of covering the viewport (see docs/design-system.md). --}}
-        <div class="bg-white/80 dark:bg-night-900/60 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden mb-8">
+        <div class="bg-white/80 dark:bg-white/10 rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 overflow-hidden mb-8">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead class="bg-brand-50 dark:bg-wine-900/30 text-brand-800 dark:text-wine-200 border-b-2 border-brand-200 dark:border-wine-800">

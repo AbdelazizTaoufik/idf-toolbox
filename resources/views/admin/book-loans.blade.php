@@ -16,7 +16,7 @@
 
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Bücherverleih</h1>
 
-        <form method="GET" action="{{ route('admin.book-loans.index') }}" class="bg-white/80 dark:bg-night-900/60 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 p-6 mb-6">
+        <form method="GET" action="{{ route('admin.book-loans.index') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-6 mb-6">
             <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
                 <div class="flex-1">
                     <label for="search" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Nutzer suchen</label>
@@ -42,7 +42,7 @@
                      fixed inset-0 overlay would otherwise be trapped inside this <details>
                      element's bounds instead of covering the viewport (backdrop-filter is a
                      containing block for position:fixed descendants - see docs/design-system.md). --}}
-                <details class="group bg-white/80 dark:bg-night-900/60 rounded-2xl shadow-warm border border-stone-100 dark:border-night-700 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                <details class="group bg-white/80 dark:bg-white/10 rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 overflow-hidden animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                     <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between">
                         <span class="flex items-center gap-3 font-medium text-stone-900 dark:text-white">
                             <x-avatar :user="$group['user']" size="sm" />
@@ -55,7 +55,7 @@
                             <svg class="w-5 h-5 text-stone-400 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </span>
                     </summary>
-                    <div class="border-t border-stone-100 dark:border-night-700 divide-y divide-stone-100 dark:divide-night-700">
+                    <div class="border-t border-stone-100 dark:border-white/20 divide-y divide-stone-100 dark:divide-night-700">
                         @foreach($group['loans'] as $loan)
                             <div class="px-6 py-4 flex items-center gap-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                                 <x-modals.photo
@@ -65,7 +65,7 @@
                                 >
                                     <img src="{{ route('admin.book-loans.photo', [$loan, 'loan']) }}"
                                          alt="Leihfoto {{ $loan->title }}"
-                                         class="w-16 h-16 object-cover rounded-xl border border-stone-100 dark:border-night-700 flex-shrink-0 hover:opacity-80 transition">
+                                         class="w-16 h-16 object-cover rounded-xl border border-stone-100 dark:border-white/20 flex-shrink-0 hover:opacity-80 transition">
                                 </x-modals.photo>
                                 <div>
                                     <p class="font-medium text-stone-900 dark:text-white">{{ $loan->title }}</p>

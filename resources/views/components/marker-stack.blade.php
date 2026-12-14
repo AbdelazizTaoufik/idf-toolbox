@@ -35,7 +35,7 @@
                 x-transition:leave-start="opacity-100 translate-y-0"
                 x-transition:leave-end="opacity-0 -translate-y-1"
                 style="display: none;"
-                class="absolute z-10 mt-2 min-w-[12rem] bg-white/80 dark:bg-night-900/60 backdrop-blur-xl border border-stone-100 dark:border-night-700 rounded-xl shadow-warm-lg p-2 space-y-1"
+                class="absolute z-10 mt-2 min-w-[12rem] bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-stone-100 dark:border-white/20 rounded-xl shadow-warm-lg p-2 space-y-1"
             >
                 @foreach ($marks as $mark)
                     <div class="flex items-center gap-2 px-1 py-1">
