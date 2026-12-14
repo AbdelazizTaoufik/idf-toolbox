@@ -151,13 +151,13 @@
                                     class="col-start-1 row-start-1"
                                 >
                                     <div class="mb-4">
-                                        <label for="name" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
+                                        <label for="meeting-group-name" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
                                             Name <span class="text-brand-600 dark:text-wine-400">*</span>
                                         </label>
                                         <input
                                             type="text"
                                             name="name"
-                                            id="name"
+                                            id="meeting-group-name"
                                             x-ref="nameInput"
                                             x-model="name"
                                             class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
