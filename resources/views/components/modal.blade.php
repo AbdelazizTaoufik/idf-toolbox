@@ -3,6 +3,7 @@
     'show' => false,
     'maxWidth' => '2xl',
     'transitionId' => null,
+    'panelClass' => 'bg-white/80 dark:bg-white/10',
 ])
 
 @php
@@ -80,7 +81,7 @@ $maxWidth = [
     --}}
     <div
         x-show="show"
-        class="mb-6 bg-white/80 dark:bg-white/10 rounded-2xl overflow-hidden shadow-warm-lg transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
+        class="mb-6 {{ $panelClass }} rounded-2xl overflow-hidden shadow-warm-lg transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
         @if($transitionId)
             data-transition-id="{{ $transitionId }}"
             data-transition-shape
