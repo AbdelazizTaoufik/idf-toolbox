@@ -20,7 +20,7 @@ class StoreRegistrationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:100', "regex:/^[\p{L}\p{M}\s.'-]+$/u"],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => [
                 'required',
@@ -41,6 +41,7 @@ class StoreRegistrationRequest extends FormRequest
             'password.regex' => 'Das Passwort muss mindestens einen Großbuchstaben und eine Zahl enthalten.',
             'password.min' => 'Das Passwort muss mindestens 8 Zeichen lang sein.',
             'name.required' => 'Der Name ist erforderlich.',
+            'name.regex' => 'Der Name darf nur Buchstaben, Leerzeichen, Punkte, Apostrophe und Bindestriche enthalten.',
             'email.required' => 'Die Email-Adresse ist erforderlich.',
             'email.unique' => 'Diese Email-Adresse ist bereits registriert.',
         ];

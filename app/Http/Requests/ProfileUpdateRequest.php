@@ -22,10 +22,20 @@ class ProfileUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:100', "regex:/^[\p{L}\p{M}\s.'-]+$/u"],
             'avatar' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
             'avatar_preset' => ['nullable', 'integer', Rule::in(array_keys(User::AVATAR_PRESETS))],
             'remove_avatar' => ['nullable', 'boolean'],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     */
+    public function messages(): array
+    {
+        return [
+            'name.regex' => 'Der Name darf nur Buchstaben, Leerzeichen, Punkte, Apostrophe und Bindestriche enthalten.',
         ];
     }
 }
