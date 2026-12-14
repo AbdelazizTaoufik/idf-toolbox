@@ -80,11 +80,17 @@
                         <x-input-error :messages="$errors->get('password')" class="mt-2" />
                     </div>
 
-                    <div class="flex items-center">
-                        <input id="remember_me" type="checkbox" class="h-4 w-4 rounded text-red-500 bg-stone-100 dark:bg-white/10 border-stone-300 dark:border-white/30 focus:ring-red-400 focus:ring-offset-0" name="remember">
-                        <label for="remember_me" class="ml-2 block text-sm text-stone-600 dark:text-white/70">
-                            Anmeldedaten merken
-                        </label>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember_me" type="checkbox" class="h-4 w-4 rounded text-red-500 bg-stone-100 dark:bg-white/10 border-stone-300 dark:border-white/30 focus:ring-red-400 focus:ring-offset-0" name="remember">
+                            <label for="remember_me" class="ml-2 block text-sm text-stone-600 dark:text-white/70">
+                                Anmeldedaten merken
+                            </label>
+                        </div>
+
+                        <a href="{{ route('password.request') }}" class="text-sm text-red-600 hover:text-red-700 dark:text-red-300 dark:hover:text-white font-medium transition duration-150">
+                            Passwort vergessen?
+                        </a>
                     </div>
 
                     <div class="pt-2">
