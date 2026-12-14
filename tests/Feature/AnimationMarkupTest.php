@@ -183,4 +183,20 @@ class AnimationMarkupTest extends TestCase
         $response->assertSee('x-transition:enter', false);
         $response->assertSee(':aria-expanded', false);
     }
+
+    public function test_card_toss_and_confirm_drop_keyframes_exist_and_are_reduced_motion_guarded(): void
+    {
+        $css = $this->appCss();
+
+        $this->assertStringContainsString('@keyframes card-toss', $css);
+        $this->assertStringContainsString('.animate-card-toss', $css);
+        $this->assertStringContainsString('@keyframes confirm-drop', $css);
+        $this->assertStringContainsString('.animate-confirm-drop', $css);
+
+        $guardStart = strpos($css, 'prefers-reduced-motion: reduce');
+        $this->assertNotFalse($guardStart);
+        $guardBlock = substr($css, $guardStart);
+        $this->assertStringContainsString('.animate-card-toss', $guardBlock);
+        $this->assertStringContainsString('.animate-confirm-drop', $guardBlock);
+    }
 }
