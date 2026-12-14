@@ -46,8 +46,7 @@
             </a>
         </div>
         <div
-            x-show="!cardGone"
-            :class="{ 'animate-card-toss': leaving }"
+            :class="{ 'animate-card-toss': leaving, 'invisible': cardGone }"
             x-on:animationend="if (leaving) cardGone = true"
             class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm-lg border border-stone-100 dark:border-white/20 max-w-md w-full"
         >
@@ -94,7 +93,7 @@
                     </svg>
                     Absenden
                 </button>
-                <p x-show="genericError" x-text="genericError" style="display: none;" class="mt-2 text-sm text-center text-brand-600 dark:text-wine-400"></p>
+                <p x-show="genericError" x-text="genericError" role="alert" style="display: none;" class="mt-2 text-sm text-center text-brand-600 dark:text-wine-400"></p>
             </form>
         </div>
         <div

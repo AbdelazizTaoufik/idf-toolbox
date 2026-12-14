@@ -60,4 +60,18 @@ class SubmissionStoreTest extends TestCase
         $response->assertCreated();
         $this->assertDatabaseHas('submissions', ['title' => 'Mein Anliegen', 'meeting_group_id' => $group->id]);
     }
+
+    public function test_non_json_submission_still_redirects_to_the_thank_you_page(): void
+    {
+        // A plain (non-AJAX) POST - e.g. the browser submitted natively because
+        // JS hadn't booted yet, or is disabled - must keep working the way it
+        // did before this endpoint learned to return JSON (review finding).
+        $response = $this->post(route('store.submission'), [
+            'title' => 'Mein Anliegen',
+            'text' => 'Beschreibung des Anliegens.',
+        ]);
+
+        $response->assertRedirect('submission-response');
+        $this->assertDatabaseHas('submissions', ['title' => 'Mein Anliegen']);
+    }
 }

@@ -27,4 +27,26 @@ class CreateSubmissionAnimationMarkupTest extends TestCase
 
         $this->assertStringContainsString("window.location.href = '" . route('welcome') . "'", $html);
     }
+
+    public function test_departing_card_stays_in_layout_instead_of_being_removed(): void
+    {
+        // x-show toggles display:none, which collapses the card's box and
+        // yanks the absolutely-centered confirmation out of place mid-drop
+        // (review finding). The card must only become visually/a11y hidden
+        // (`invisible`), never removed from layout, once its toss finishes.
+        $html = $this->get('/create-submission')->assertOk()->getContent();
+
+        $this->assertStringContainsString("'invisible': cardGone", $html);
+        $this->assertStringNotContainsString('x-show="!cardGone"', $html);
+    }
+
+    public function test_generic_error_message_is_announced_as_an_alert(): void
+    {
+        $html = $this->get('/create-submission')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression(
+            '/<p[^>]*x-text="genericError"[^>]*role="alert"[^>]*><\/p>/',
+            $html
+        );
+    }
 }
