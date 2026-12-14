@@ -26,8 +26,10 @@ class SubmissionController extends Controller
     {
         $submission->delete();
 
+        session()->flash('success', 'Der Beitrag wurde erfolgreich gelöscht.');
+
         return response(null, 204);
-    } 
+    }
 
     public function getCreateSubmissionView()
     {
