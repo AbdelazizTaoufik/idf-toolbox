@@ -139,10 +139,15 @@
                                     @if($user->is_admin)
                                         <div class="flex flex-col gap-1">
                                             @foreach($adminModules as $module)
-                                                <form action="{{ route('admin.users.toggle-module', $user) }}" method="POST">
+                                                @php
+                                                    $hasModule = $user->adminModules->contains('key', $module->key);
+                                                    $moduleAction = $hasModule ? 'entziehen' : 'zuweisen';
+                                                    $moduleConfirmMessage = "Möchten Sie das Modul \"{$module->label}\" für {$user->name} wirklich {$moduleAction}?";
+                                                @endphp
+                                                <form action="{{ route('admin.users.toggle-module', $user) }}" method="POST" onsubmit="return window.confirmSubmit(event, @js($moduleConfirmMessage));">
                                                     @csrf
                                                     <input type="hidden" name="module" value="{{ $module->key }}">
-                                                    <button type="submit" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full transition {{ $user->adminModules->contains('key', $module->key) ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 hover:bg-green-200 dark:hover:bg-green-800' : 'bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-night-600' }}" title="{{ $module->label }} {{ $user->adminModules->contains('key', $module->key) ? 'entziehen' : 'zuweisen' }}">
+                                                    <button type="submit" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full transition {{ $hasModule ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 hover:bg-green-200 dark:hover:bg-green-800' : 'bg-stone-100 dark:bg-night-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-night-600' }}" title="{{ $module->label }} {{ $moduleAction }}">
                                                         {{ $module->label }}
                                                     </button>
                                                 </form>
