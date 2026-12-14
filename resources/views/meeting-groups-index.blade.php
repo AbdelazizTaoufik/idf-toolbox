@@ -738,7 +738,7 @@
         }
 
         async function deleteGroup(id, triggerEl, { closeModal = false } = {}) {
-            if (!confirm('Möchten Sie diese Sitzungsgruppe wirklich löschen?')) return;
+            if (!(await window.confirmDialog('Möchten Sie diese Sitzungsgruppe wirklich löschen?'))) return;
             if (triggerEl) triggerEl.disabled = true;
             try {
                 const response = await fetch(`/admin/meeting-groups/${id}`, {

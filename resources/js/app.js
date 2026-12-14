@@ -25,6 +25,37 @@ function isSubmitButton(el) {
     return el instanceof HTMLInputElement && el.type === 'submit';
 }
 
+// Styled replacement for window.confirm(), backed by the single
+// <x-confirm-dialog/> mounted in layout.blade.php. Resolves true/false once
+// the user picks an option.
+let confirmDialogRequestId = 0;
+window.confirmDialog = function (message, opts = {}) {
+    return new Promise((resolve) => {
+        const requestId = ++confirmDialogRequestId;
+        const onResolve = (event) => {
+            if (event.detail.requestId !== requestId) return;
+            window.removeEventListener('confirm-dialog:resolve', onResolve);
+            resolve(event.detail.confirmed);
+        };
+        window.addEventListener('confirm-dialog:resolve', onResolve);
+        window.dispatchEvent(new CustomEvent('confirm-dialog:open', {
+            detail: { requestId, message, ...opts },
+        }));
+    });
+};
+
+// For plain (non-AJAX) forms: use as onsubmit="return window.confirmSubmit(event, '...')".
+// Blocks the native submit, shows the styled confirm dialog, and resubmits
+// via form.submit() (bypassing listeners, so this can't re-trigger itself) if confirmed.
+window.confirmSubmit = function (event, message, opts = {}) {
+    event.preventDefault();
+    const form = event.target;
+    window.confirmDialog(message, opts).then((confirmed) => {
+        if (confirmed) form.submit();
+    });
+    return false;
+};
+
 // Disables every submit button in a form once it is submitted, and shows a
 // spinner, so slow requests (login, profile updates, deletions, ...) can't be
 // triggered twice by an impatient double-click. Forms that already manage

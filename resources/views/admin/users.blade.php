@@ -158,7 +158,7 @@
                                 <td class="px-4 py-4 text-center">
                                     <div class="flex items-center justify-center gap-2">
                                         @if($user->id !== auth()->id())
-                                            <form action="{{ route('admin.users.toggle-verification', $user) }}" method="POST" onsubmit="return confirm('Möchten Sie den Aktivierungsstatus für diesen Benutzer wirklich ändern?');">
+                                            <form action="{{ route('admin.users.toggle-verification', $user) }}" method="POST" onsubmit="return window.confirmSubmit(event, 'Möchten Sie den Aktivierungsstatus für diesen Benutzer wirklich ändern?');">
                                                 @csrf
                                                 <button type="submit" class="inline-flex items-center justify-center p-2 {{ $user->email_verified_at ? 'text-orange-600 hover:text-orange-700 hover:bg-orange-50 dark:text-orange-400 dark:hover:text-orange-300 dark:hover:bg-orange-900' : 'text-green-600 hover:text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:text-green-300 dark:hover:bg-green-900' }} rounded-full transition duration-200" title="{{ $user->email_verified_at ? 'Deaktivieren' : 'Aktivieren' }}">
                                                     @if($user->email_verified_at)
@@ -170,7 +170,7 @@
                                             </form>
 
                                             @if($user->email_verified_at)
-                                                <form action="{{ route('admin.users.toggle-admin', $user) }}" method="POST" onsubmit="return confirm('Möchten Sie den Admin-Status für diesen Benutzer wirklich ändern?');">
+                                                <form action="{{ route('admin.users.toggle-admin', $user) }}" method="POST" onsubmit="return window.confirmSubmit(event, 'Möchten Sie den Admin-Status für diesen Benutzer wirklich ändern?');">
                                                     @csrf
                                                     <button type="submit" class="inline-flex items-center justify-center p-2 text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900 rounded-full transition duration-200" title="{{ $user->is_admin ? 'Admin-Rechte entziehen' : 'Admin-Rechte gewähren' }}">
                                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
@@ -178,7 +178,7 @@
                                                 </form>
                                             @endif
 
-                                            <form action="{{ route('admin.users.destroy', $user) }}" method="POST" onsubmit="return confirm('Möchten Sie diesen Benutzer wirklich unwiderruflich löschen?');">
+                                            <form action="{{ route('admin.users.destroy', $user) }}" method="POST" onsubmit="return window.confirmSubmit(event, 'Möchten Sie diesen Benutzer wirklich unwiderruflich löschen?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="inline-flex items-center justify-center p-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900 rounded-full transition duration-200" title="Benutzer löschen">

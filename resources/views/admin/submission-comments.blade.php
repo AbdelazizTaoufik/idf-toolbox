@@ -43,7 +43,7 @@
 
                         @if($comment->user_id !== null && (int) $comment->user_id === (int) auth()->id())
                             <form method="POST" action="{{ route('admin.submission.comments.destroy', [$submission, $comment]) }}"
-                                  onsubmit="return confirm('Diesen Kommentar wirklich löschen?');" class="mt-2">
+                                  onsubmit="return window.confirmSubmit(event, 'Diesen Kommentar wirklich löschen?');" class="mt-2">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-medium text-red-600 dark:text-red-400 hover:underline">

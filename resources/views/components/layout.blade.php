@@ -51,5 +51,7 @@
         </main>
 
         <x-footer/>
+
+        <x-confirm-dialog/>
     </body>
 </html>
