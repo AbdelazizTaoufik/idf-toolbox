@@ -184,6 +184,33 @@ class AnimationMarkupTest extends TestCase
         $response->assertSee(':aria-expanded', false);
     }
 
+    public function test_logout_form_is_not_nested_inside_profile_update_form(): void
+    {
+        // Regression test for a bug where the Logout <form> was nested inside
+        // the profile-update <form> (both render inside the navbar's shared
+        // profile-edit modal on every authenticated page). Nested <form>
+        // elements are invalid HTML - per the WHATWG "in body" insertion mode,
+        // browsers ignore a <form> start tag while one is already open - so
+        // the inner Logout form never existed in the real DOM and its button
+        // silently submitted the outer profile-update form (PATCH /profile)
+        // instead of POST /logout.
+        $user = \App\Models\User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/');
+        $response->assertOk();
+
+        $html = $response->getContent();
+        $formStart = strpos($html, '<form id="profile-information-form"');
+        $this->assertNotFalse($formStart);
+
+        $formEnd = strpos($html, '</form>', $formStart);
+        $this->assertNotFalse($formEnd);
+
+        $formBody = substr($html, $formStart, $formEnd - $formStart);
+
+        $this->assertStringNotContainsString(route('logout'), $formBody);
+    }
+
     public function test_card_toss_and_confirm_drop_keyframes_exist_and_are_reduced_motion_guarded(): void
     {
         $css = $this->appCss();
