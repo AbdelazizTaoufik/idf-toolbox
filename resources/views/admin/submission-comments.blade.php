@@ -32,7 +32,11 @@
                     <x-avatar :user="$comment->user ?? $fallbackUser" size="sm" />
                     <div class="flex-1">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="font-medium text-stone-900 dark:text-white">
+                            <span @class([
+                                'font-medium' => true,
+                                'text-stone-900 dark:text-white' => $comment->user !== null,
+                                'italic text-stone-500 dark:text-stone-400' => $comment->user === null,
+                            ])>
                                 {{ $comment->user->name ?? 'Ehemaliger Nutzer' }}
                             </span>
                             <span class="text-xs text-stone-500 dark:text-stone-400">
