@@ -84,7 +84,7 @@
                 <table class="w-full text-sm">
                     <thead class="bg-brand-50 dark:bg-wine-900/30 text-brand-800 dark:text-wine-200 border-b-2 border-brand-200 dark:border-wine-800">
                         <tr>
-                            <th class="px-4 py-3 text-left font-semibold sticky left-0 z-10 bg-brand-50 dark:bg-wine-900/30 shadow-[2px_0_4px_rgba(0,0,0,0.08)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]">Name</th>
+                            <th class="px-4 py-3 text-left font-semibold">Name</th>
                             <th class="px-4 py-3 text-center font-semibold">Aktiviert</th>
                             <th class="px-4 py-3 text-center font-semibold">Admin</th>
                             <th class="px-4 py-3 text-left font-semibold">Berechtigungen</th>
@@ -94,8 +94,8 @@
                     </thead>
                     <tbody class="divide-y divide-stone-100 dark:divide-night-700">
                         @forelse($users as $user)
-                            <tr class="group hover:bg-stone-50 dark:hover:bg-night-800/50 transition animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
-                                <td class="px-4 py-4 font-medium text-stone-900 dark:text-white sticky left-0 z-10 bg-white dark:bg-night-900 group-hover:bg-stone-50 dark:group-hover:bg-night-800 transition shadow-[2px_0_4px_rgba(0,0,0,0.08)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]">
+                            <tr class="hover:bg-stone-50 dark:hover:bg-night-800/50 transition animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                                <td class="px-4 py-4 font-medium text-stone-900 dark:text-white">
                                     <div class="flex items-center gap-3">
                                         @if($user->avatar_url)
                                             <x-modals.photo :id="'user-avatar-'.$user->id" :title="'Profilbild – '.$user->name" :src="$user->avatar_url">
