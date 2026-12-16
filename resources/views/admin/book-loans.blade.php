@@ -16,7 +16,7 @@
 
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Bücherverleih</h1>
 
-        <form method="GET" action="{{ route('admin.book-loans.index') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-6 mb-6">
+        <form method="GET" action="{{ route('admin.book-loans.index') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-4 sm:p-6 mb-4 sm:mb-6">
             <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
                 <div class="flex-1">
                     <label for="search" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Nutzer suchen</label>

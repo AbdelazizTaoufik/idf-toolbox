@@ -1,9 +1,9 @@
 <x-layout title="Passwort bestätigen">
-    <div class="flex-1 flex items-center justify-center py-16 px-4">
+    <div class="flex-1 flex items-center justify-center py-8 sm:py-16 px-4">
         <div class="w-full max-w-md">
-            <section class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-8 space-y-6">
+            <section class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-5 sm:p-8 space-y-4 sm:space-y-6">
                 <div class="text-center">
-                    <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Passwort bestätigen
                     </h2>
                 </div>

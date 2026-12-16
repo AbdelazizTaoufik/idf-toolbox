@@ -1,6 +1,6 @@
 <x-layout title="Kommentare" hide-footer>
-    <div class="max-w-screen-lg mx-auto mt-8 px-4">
-        <div class="mb-6">
+    <div class="max-w-screen-lg mx-auto mt-6 sm:mt-8 px-4">
+        <div class="mb-4 sm:mb-6">
             <a href="{{ route('admin.submission.view') }}"
                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -15,8 +15,8 @@
             $fallbackUser = (object) ['avatar_url' => null, 'name' => 'Ehemaliger Nutzer'];
         @endphp
 
-        <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-1">{{ $submission->title }}</h1>
-        <p class="text-stone-500 dark:text-stone-400 mb-6">Kommentare</p>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-1">{{ $submission->title }}</h1>
+        <p class="text-stone-500 dark:text-stone-400 mb-4 sm:mb-6">Kommentare</p>
 
         {{-- mb-24 keeps the last comment clear of the sticky input bar underneath it. --}}
         <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 divide-y divide-stone-100 dark:divide-night-700 mb-24">
@@ -28,7 +28,7 @@
                         Neue Kommentare
                     </div>
                 @endif
-                <div class="px-6 py-4 flex items-start gap-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                <div class="px-4 sm:px-6 py-3 sm:py-4 flex items-start gap-3 sm:gap-4 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                     <x-avatar :user="$comment->user ?? $fallbackUser" size="sm" />
                     <div class="flex-1">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -95,13 +95,13 @@
                             }
                         "
                         placeholder="Nachricht schreiben…"
-                        class="flex-1 resize-none overflow-y-hidden max-h-40 px-4 py-2.5 rounded-3xl border border-stone-200 dark:border-night-600 bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 leading-snug"
+                        class="flex-1 resize-none overflow-y-hidden max-h-40 px-3 sm:px-4 py-2 sm:py-2.5 rounded-3xl border border-stone-200 dark:border-night-600 bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 leading-snug"
                     ></textarea>
                     <button
                         type="submit"
                         :disabled="body.trim() === '' || sending"
                         title="Senden"
-                        class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
+                        class="shrink-0 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         <svg x-show="!sending" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0121.485 12 59.768 59.768 0 013.27 20.875L5.999 12Zm0 0h7.5" />

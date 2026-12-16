@@ -1,7 +1,7 @@
 <x-layout title="Sitzungsgruppen">
-    <div class="max-w-screen-xl mx-auto mt-8 px-4 pb-12">
+    <div class="max-w-screen-xl mx-auto mt-6 sm:mt-8 px-4 pb-8 sm:pb-12">
         <!-- Zurück zum Admin -->
-        <div class="mb-6">
+        <div class="mb-4 sm:mb-6">
             <a href="{{ route('admin.view') }}"
                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -9,7 +9,7 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
             <!-- Neue Sitzungsgruppe: Einstieg + 2-Schritt-Modal -->
             <div class="lg:col-span-1"
                 x-data="{
@@ -73,7 +73,7 @@
                     },
                 }"
             >
-                <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-6 sticky top-8 text-center">
+                <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-5 sm:p-6 sticky top-8 text-center">
                     <h2 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
                         Neue Sitzungsgruppe
                     </h2>
@@ -140,7 +140,7 @@
                         <form action="{{ route('meeting-groups.store') }}" method="POST" x-ref="createForm" x-on:submit.prevent="submit()">
                             @csrf
 
-                            <div class="p-6 pb-6 text-center">
+                            <div class="p-5 sm:p-6 pb-5 sm:pb-6 text-center">
                                 <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-5">Neue Sitzungsgruppe</p>
 
                                 <!-- Fortschritt: 3 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
@@ -504,7 +504,7 @@
     <!-- Edit Modal -->
     <x-modal name="meeting-group-edit" max-width="md">
         <div>
-            <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-night-700 sticky top-0 bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-t-2xl">
+            <div class="flex items-center justify-between px-5 sm:px-6 py-3 sm:py-4 border-b border-stone-200 dark:border-night-700 sticky top-0 bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-t-2xl">
                 <h3 class="text-lg font-bold text-stone-900 dark:text-white">
                     Sitzungsgruppe bearbeiten
                 </h3>
@@ -516,7 +516,7 @@
                 </button>
             </div>
 
-            <form id="editForm" method="POST" class="p-6 space-y-4">
+            <form id="editForm" method="POST" class="p-5 sm:p-6 space-y-4">
                 @csrf
                 @method('PATCH')
 

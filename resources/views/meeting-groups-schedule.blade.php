@@ -1,5 +1,5 @@
 <x-layout title="Wochenplan">
-    <div class="max-w-screen-xl mx-auto px-4 py-16">
+    <div class="max-w-screen-xl mx-auto px-4 py-8 sm:py-16">
         <div class="mb-6">
             <a href="{{ route('welcome') }}"
                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
@@ -8,11 +8,11 @@
             </a>
         </div>
 
-        <div class="text-center mb-10">
-            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+        <div class="text-center mb-6 sm:mb-10">
+            <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                 Wochenplan
             </h1>
-            <p class="mt-4 text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto">
+            <p class="mt-2 sm:mt-4 text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto">
                 Übersicht aller öffentlichen Sitzungsgruppen der Islamischen Denkfabrik e.V.
             </p>
         </div>
@@ -20,12 +20,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
             @foreach($weekdays as $key => $label)
                 <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 overflow-hidden flex flex-col">
-                    <div class="bg-brand-500 dark:bg-wine-500 text-white text-center font-semibold py-3">
+                    <div class="bg-brand-500 dark:bg-wine-500 text-white text-center font-semibold py-2 sm:py-3">
                         {{ $label }}
                     </div>
-                    <div class="p-3 flex-1 flex flex-col gap-3">
+                    <div class="p-2 sm:p-3 flex-1 flex flex-col gap-2 sm:gap-3">
                         @forelse($meetingGroups->get($key, collect()) as $group)
-                            <div class="rounded-2xl bg-brand-50 dark:bg-wine-900/30 border border-brand-100 dark:border-wine-900 p-3 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
+                            <div class="rounded-2xl bg-brand-50 dark:bg-wine-900/30 border border-brand-100 dark:border-wine-900 p-2.5 sm:p-3 animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
                                 @if($group->time)
                                     <p class="text-sm font-bold text-brand-700 dark:text-wine-300">{{ $group->time->format('H:i') }} Uhr</p>
                                 @endif

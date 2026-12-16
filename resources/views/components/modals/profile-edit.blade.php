@@ -1,7 +1,7 @@
 @props(['user'])
 
 <x-modal name="profile-edit" max-width="lg" transition-id="profile-card" :show="$errors->profileUpdate->isNotEmpty()" panel-class="bg-white dark:bg-night-900" focusable>
-    <div class="p-6 sm:p-8">
+    <div class="p-5 sm:p-8">
         @include('profile.partials.update-profile-information-form', ['closable' => true])
 
         <div class="mt-6 flex items-center gap-4">

@@ -1,7 +1,7 @@
 <x-layout title="Admin">
-    <div class="flex flex-col items-center justify-center py-16 px-4">
+    <div class="flex flex-col items-center justify-center py-8 sm:py-16 px-4">
         @php $user = auth()->user(); @endphp
-        <div class="w-full max-w-4xl mb-6">
+        <div class="w-full max-w-4xl mb-4 sm:mb-6">
             <a href="{{ route('welcome') }}"
                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-700 bg-white rounded-full border border-stone-200 shadow-warm hover:bg-stone-100 hover:text-brand-700 transition dark:bg-night-900 dark:text-stone-300 dark:border-night-600 dark:hover:bg-night-800 dark:hover:text-white">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -9,16 +9,16 @@
             </a>
         </div>
 
-        <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 dark:bg-wine-900/40 text-brand-700 dark:text-wine-200 text-sm font-semibold">
                 Admin-Bereich
             </span>
-            <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+            <h1 class="mt-3 sm:mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                 Willkommen zurück
             </h1>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full max-w-4xl">
             @if($user->hasModuleAccess(\App\Models\AdminModule::USERS))
                 <x-admin-card
                     url="{{ route('admin.users.index') }}"

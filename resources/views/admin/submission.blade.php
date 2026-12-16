@@ -8,7 +8,7 @@
             </a>
         </div>
 
-        <form method="GET" action="{{ route('admin.submission.view') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-6 mb-8">
+        <form method="GET" action="{{ route('admin.submission.view') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-4 sm:p-6 mb-6 sm:mb-8">
             <input type="hidden" name="marked" value="{{ request('marked') }}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                 <!-- Search -->
@@ -49,7 +49,7 @@
                 <div class="flex gap-2 md:col-span-4">
                     <button type="submit" class="flex items-center justify-center gap-2 px-4 py-2 bg-brand-500 dark:bg-wine-500 text-white rounded-full hover:bg-brand-600 dark:hover:bg-wine-600 transition duration-300 font-medium flex-shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                         <span class="hidden sm:inline">Filtern</span>
                     </button>
@@ -105,7 +105,7 @@
                     <x-submission-card :submission="$submission" :last-viewed="$lastViewedMap[$submission->id] ?? null" />
                 </div>
             @empty
-                <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-8 text-center text-stone-500 dark:text-stone-400">
+                <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-6 sm:p-8 text-center text-stone-500 dark:text-stone-400">
                     Keine Beiträge gefunden.
                 </div>
             @endforelse

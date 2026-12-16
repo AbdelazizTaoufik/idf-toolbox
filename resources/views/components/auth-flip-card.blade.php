@@ -3,7 +3,7 @@
 <div
     x-data="{
         flipped: {{ $initial === 'register' ? 'true' : 'false' }},
-        height: {{ $initial === 'register' ? 600 : 440 }},
+        height: {{ $initial === 'register' ? 550 : 400 }},
         updateHeight() {
             this.height = this.flipped ? this.$refs.registerFace.offsetHeight : this.$refs.loginFace.offsetHeight;
         },
@@ -26,7 +26,7 @@
         });
     "
     data-initial-face="{{ $initial }}"
-    class="relative flex-1 flex items-center justify-center py-16 px-4 bg-stone-50 dark:bg-night-950 overflow-hidden isolate"
+    class="relative flex-1 flex items-center justify-center py-8 sm:py-16 px-4 bg-stone-50 dark:bg-night-950 overflow-hidden isolate"
 >
     {{-- Same "Hyper-Saturated Fluid" void/blob backdrop as the start page
          (resources/views/welcome.blade.php) - still respects the light/dark
@@ -46,9 +46,9 @@
             :style="'height: ' + height + 'px; transition: transform 500ms ease-in-out, height 500ms ease-in-out;'"
         >
             {{-- Vorderseite: Anmelden --}}
-            <section x-ref="loginFace" class="absolute inset-x-0 top-0 backface-hidden bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 p-8 space-y-6">
+            <section x-ref="loginFace" class="absolute inset-x-0 top-0 backface-hidden bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 p-5 sm:p-8 space-y-4 sm:space-y-6">
                 <div class="text-center">
-                    <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Anmelden
                     </h2>
                     <p class="mt-2 text-sm text-stone-500 dark:text-white/60">
@@ -111,9 +111,9 @@
             </section>
 
             {{-- Rückseite: Registrieren --}}
-            <section x-ref="registerFace" class="absolute inset-x-0 top-0 rotate-y-180 backface-hidden bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 p-8 space-y-6">
+            <section x-ref="registerFace" class="absolute inset-x-0 top-0 rotate-y-180 backface-hidden bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 p-5 sm:p-8 space-y-4 sm:space-y-6">
                 <div class="text-center">
-                    <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                         Registrieren
                     </h2>
                     <p class="mt-2 text-sm text-stone-500 dark:text-white/60">

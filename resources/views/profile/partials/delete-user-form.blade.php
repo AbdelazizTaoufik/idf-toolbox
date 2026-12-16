@@ -15,7 +15,7 @@
     >Konto löschen</x-danger-button>
 
     <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+        <form method="post" action="{{ route('profile.destroy') }}" class="p-5 sm:p-6">
             @csrf
             @method('delete')
 

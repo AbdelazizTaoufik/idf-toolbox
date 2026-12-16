@@ -12,7 +12,7 @@
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Benutzerverwaltung</h1>
 
         <!-- Filter & Suche -->
-        <form method="GET" action="{{ route('admin.users.index') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-6 mb-8">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-4 sm:p-6 mb-6 sm:mb-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                 <!-- Suche -->
                 <div class="lg:col-span-2">
