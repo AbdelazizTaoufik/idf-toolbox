@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'hideFooter' => false])
 <!DOCTYPE html>
 <html lang="de">
     <head>
@@ -50,7 +50,9 @@
             {{ $slot }}
         </main>
 
-        <x-footer/>
+        @unless($hideFooter)
+            <x-footer/>
+        @endunless
 
         <x-confirm-dialog/>
     </body>

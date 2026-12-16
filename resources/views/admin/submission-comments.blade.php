@@ -1,4 +1,4 @@
-<x-layout title="Kommentare">
+<x-layout title="Kommentare" hide-footer>
     <div class="max-w-screen-lg mx-auto mt-8 px-4">
         <div class="mb-6">
             <a href="{{ route('admin.submission.view') }}"
