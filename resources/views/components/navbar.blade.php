@@ -50,7 +50,7 @@
                             data-modal-trigger="profile-edit"
                             data-transition-id="profile-card"
                             data-transition-shape
-                            class="flex items-center gap-2 px-4 py-2 bg-stone-900/5 hover:bg-stone-900/10 dark:bg-white/10 dark:hover:bg-white/20 text-stone-700 hover:text-stone-900 dark:text-white/80 dark:hover:text-white font-medium rounded-full transition focus:outline-none focus:ring-2 focus:ring-red-400/50">
+                            class="flex items-center gap-2 px-2 py-2 bg-stone-900/5 hover:bg-stone-900/10 dark:bg-white/10 dark:hover:bg-white/20 text-stone-700 hover:text-stone-900 dark:text-white/80 dark:hover:text-white font-medium rounded-full transition focus:outline-none focus:ring-2 focus:ring-red-400/50">
                         <x-avatar :user="Auth::user()" size="sm" data-transition-id="profile-avatar" />
                         {{ Auth::user()->name }}
                         <svg class="w-4 h-4 text-stone-400 dark:text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
