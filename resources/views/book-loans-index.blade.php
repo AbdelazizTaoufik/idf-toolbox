@@ -24,17 +24,19 @@
             <div class="lg:col-span-1"
                 x-data="{
                     show: {{ $errors->any() ? 'true' : 'false' }},
-                    step: {{ $errors->has('photo') && !$errors->has('title') ? 2 : 1 }},
+                    step: {{ $errors->has('photo') && !$errors->has('title') ? 3 : 1 }},
                     title: @js(old('title', '')),
                     suggestions: [],
                     showSuggestions: false,
                     submitting: false,
                     photoMissing: false,
+                    photoName: '',
                     open() {
                         this.show = true;
                         this.step = 1;
                         this.submitting = false;
                         this.photoMissing = false;
+                        this.photoName = '';
                         this.$nextTick(() => this.$refs.titleInput.focus());
                         window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
                     },
@@ -47,11 +49,14 @@
                         this.showSuggestions = false;
                         this.step = 2;
                     },
+                    goToStep3() {
+                        this.step = 3;
+                    },
                     submit(event) {
                         const photoInput = event.target.querySelector('#photo');
                         if (photoInput && photoInput.files.length === 0) {
                             event.preventDefault();
-                            this.step = 2;
+                            this.step = 3;
                             this.photoMissing = true;
                             return;
                         }
@@ -136,12 +141,18 @@
                         <form action="{{ route('book-loans.store') }}" method="POST" enctype="multipart/form-data" x-on:submit="submit($event)">
                             @csrf
 
-                            <div class="p-6 pb-4">
-                                <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Buch ausleihen</h3>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mb-5">Schritt <span x-text="step"></span> von 2</p>
+                            <div class="p-6 pb-6 text-center">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-5">Buch ausleihen</p>
+
+                                <!-- Fortschritt: 3 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
+                                <div class="flex items-center justify-center gap-2 mb-8">
+                                    <div class="h-1.5 rounded-full transition-all duration-300" :class="step === 1 ? 'w-6 bg-brand-500 dark:bg-wine-500' : 'w-1.5 bg-stone-200 dark:bg-night-600'"></div>
+                                    <div class="h-1.5 rounded-full transition-all duration-300" :class="step === 2 ? 'w-6 bg-brand-500 dark:bg-wine-500' : 'w-1.5 bg-stone-200 dark:bg-night-600'"></div>
+                                    <div class="h-1.5 rounded-full transition-all duration-300" :class="step === 3 ? 'w-6 bg-brand-500 dark:bg-wine-500' : 'w-1.5 bg-stone-200 dark:bg-night-600'"></div>
+                                </div>
 
                                 <div class="grid">
-                                <!-- Schritt 1: Angaben -->
+                                <!-- Schritt 1: Titel -->
                                 <div
                                     x-show="step === 1"
                                     x-transition:enter="transition ease-out duration-500"
@@ -152,10 +163,8 @@
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
                                 >
-                                    <div class="relative mb-4">
-                                        <label for="title" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Titel <span class="text-brand-600 dark:text-wine-400">*</span>
-                                        </label>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-6 leading-snug">Wie heißt das Buch?</p>
+                                    <div class="relative">
                                         <input
                                             type="text"
                                             name="title"
@@ -165,14 +174,15 @@
                                             x-on:input.debounce.300ms="fetchSuggestions()"
                                             x-on:focus="fetchSuggestions()"
                                             x-on:click.outside="showSuggestions = false"
+                                            x-on:keydown.enter.prevent="goToStep2()"
                                             autocomplete="off"
-                                            class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                            placeholder="Titel des Buches"
+                                            placeholder="Titel des Buches…"
+                                            class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition text-center"
                                         >
                                         <div
                                             x-show="showSuggestions"
                                             style="display: none;"
-                                            class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-xl shadow-warm overflow-hidden z-10"
+                                            class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-xl shadow-warm overflow-hidden z-10 text-left"
                                         >
                                             <template x-for="suggestion in suggestions" :key="suggestion">
                                                 <button
@@ -183,32 +193,20 @@
                                                 ></button>
                                             </template>
                                         </div>
-                                        @error('title')
-                                            <p class="mt-1 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
-                                        @enderror
                                     </div>
-
-                                    <div class="mb-1">
-                                        <label for="note" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Notiz <span class="text-stone-400 dark:text-stone-500">(optional)</span>
-                                        </label>
-                                        <textarea
-                                            name="note"
-                                            id="note"
-                                            x-ref="note"
-                                            rows="2"
-                                            class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                            placeholder="z.B. Zustand, Autor, ..."
-                                        >{{ old('note') }}</textarea>
-                                        @error('note')
-                                            <p class="mt-1 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
-                                        @enderror
-                                    </div>
+                                    @error('title')
+                                        <p class="mt-2 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
+                                    @enderror
+                                    <button type="button" x-on:click="goToStep2()" class="mt-8 inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
+                                        Weiter
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                    </button>
                                 </div>
 
-                                <!-- Schritt 2: Foto -->
+                                <!-- Schritt 2: Notiz -->
                                 <div
                                     x-show="step === 2"
+                                    style="display: none;"
                                     x-transition:enter="transition ease-out duration-500"
                                     x-transition:enter-start="opacity-0 translate-x-6"
                                     x-transition:enter-end="opacity-100 translate-x-0"
@@ -217,22 +215,52 @@
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
                                 >
-                                    <div class="bg-brand-50 dark:bg-night-800 border border-brand-100 dark:border-night-600 rounded-2xl p-3 mb-4 flex gap-3 items-start">
-                                        <svg class="w-5 h-5 text-brand-700 dark:text-wine-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
-                                        <p class="text-sm text-brand-800 dark:text-wine-200">
-                                            Bitte fotografiere die <strong>Vorderseite (Cover)</strong> des Buches, damit der Titel gut erkennbar ist.
-                                        </p>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Noch eine Notiz?</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Optional, z.B. Zustand oder Autor.</p>
+                                    <textarea
+                                        name="note"
+                                        id="note"
+                                        x-ref="note"
+                                        rows="2"
+                                        placeholder="z.B. Zustand, Autor …"
+                                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition resize-none text-center"
+                                    >{{ old('note') }}</textarea>
+                                    @error('note')
+                                        <p class="mt-2 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
+                                    @enderror
+                                    <div class="flex items-center justify-center gap-2 mt-8">
+                                        <button type="button" x-on:click="step = 1" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                            Zurück
+                                        </button>
+                                        <button type="button" x-on:click="goToStep3()" class="inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
+                                            Weiter
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                        </button>
                                     </div>
+                                </div>
 
-                                    <div x-data="{ photoName: '' }">
-                                        <label for="photo" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Foto des Buches <span class="text-brand-600 dark:text-wine-400">*</span>
-                                        </label>
-                                        <p class="text-sm text-stone-500 dark:text-stone-400 mb-2" x-text="photoName || 'Keine Datei ausgewählt'"></p>
+                                <!-- Schritt 3: Foto -->
+                                <div
+                                    x-show="step === 3"
+                                    style="display: none;"
+                                    x-transition:enter="transition ease-out duration-500"
+                                    x-transition:enter-start="opacity-0 translate-x-6"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    x-transition:leave="transition ease-in duration-300"
+                                    x-transition:leave-start="opacity-100 translate-x-0"
+                                    x-transition:leave-end="opacity-0 -translate-x-6"
+                                    class="col-start-1 row-start-1"
+                                >
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Fotografiere das Cover</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Damit der Titel gut erkennbar ist.</p>
+
+                                    <div>
+                                        <p class="text-sm text-stone-500 dark:text-stone-400 mb-3" x-text="photoName || 'Keine Datei ausgewählt'"></p>
                                         <button
                                             type="button"
                                             x-on:click="$refs.photoInput.click()"
-                                            class="w-full px-4 py-2 bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white font-semibold rounded-full transition duration-200"
+                                            class="px-6 py-2.5 bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white font-semibold rounded-full transition duration-200"
                                         >
                                             Datei auswählen
                                         </button>
@@ -241,76 +269,37 @@
                                             name="photo"
                                             id="photo"
                                             x-ref="photoInput"
-                                            x-on:change="photoName = $event.target.files[0] ? $event.target.files[0].name : ''; $parent.photoMissing = false"
+                                            x-on:change="photoName = $event.target.files[0] ? $event.target.files[0].name : ''; photoMissing = false"
                                             accept="image/jpeg,image/png,image/webp"
                                             capture="environment"
                                             class="sr-only"
                                         >
                                     </div>
-                                    <p class="mt-1 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
-                                    <p x-show="photoMissing" style="display: none;" class="mt-1 text-sm text-brand-600 dark:text-wine-400">Bitte wähle ein Foto des Buches aus.</p>
+                                    <p class="mt-3 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
+                                    <p x-show="photoMissing" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400">Bitte wähle ein Foto des Buches aus.</p>
                                     @error('photo')
-                                        <p class="mt-1 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
+                                        <p class="mt-2 text-sm text-brand-600 dark:text-wine-400">{{ $message }}</p>
                                     @enderror
-                                </div>
-                                </div>
-
-                                <!-- Fortschritt -->
-                                <div class="flex items-start justify-center gap-2 mt-6">
-                                    <div class="flex flex-col items-center">
-                                        <div
-                                            class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                                            :class="step >= 1 ? 'bg-brand-600 dark:bg-wine-600 text-white' : 'bg-stone-200 dark:bg-night-600 text-stone-500 dark:text-stone-300'"
+                                    <div class="flex items-center justify-center gap-2 mt-8">
+                                        <button type="button" x-on:click="step = 2" :disabled="submitting" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                            Zurück
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            :disabled="submitting"
+                                            :class="submitting ? 'bg-stone-400 dark:bg-night-600 cursor-not-allowed shadow-none' : 'bg-green-600 hover:bg-green-700 shadow-warm hover:shadow-warm-lg'"
+                                            class="min-w-[11rem] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white rounded-full transition whitespace-nowrap"
                                         >
-                                            <svg x-show="step > 1" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                                            <span x-show="step <= 1">1</span>
-                                        </div>
-                                        <span class="text-[11px] mt-1 font-medium" :class="step >= 1 ? 'text-brand-700 dark:text-wine-300' : 'text-stone-400'">Angaben</span>
-                                    </div>
-                                    <div class="h-0.5 w-10 rounded-full mt-[13px]" :class="step >= 2 ? 'bg-brand-600 dark:bg-wine-600' : 'bg-stone-200 dark:bg-night-600'"></div>
-                                    <div class="flex flex-col items-center">
-                                        <div
-                                            class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                                            :class="step >= 2 ? 'bg-brand-600 dark:bg-wine-600 text-white' : 'bg-stone-200 dark:bg-night-600 text-stone-500 dark:text-stone-300'"
-                                        >2</div>
-                                        <span class="text-[11px] mt-1 font-medium" :class="step >= 2 ? 'text-brand-700 dark:text-wine-300' : 'text-stone-400'">Foto</span>
+                                            <svg x-show="submitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                            </svg>
+                                            <span x-text="submitting ? 'Wird gespeichert…' : 'Ausleihe bestätigen'"></span>
+                                        </button>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-night-800/50 border-t border-stone-100 dark:border-white/20">
-                                <button
-                                    type="button"
-                                    x-show="step === 2"
-                                    x-on:click="step = 1"
-                                    :disabled="submitting"
-                                    class="mr-auto inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
-                                >
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                                    Zurück
-                                </button>
-                                <button
-                                    type="button"
-                                    x-show="step === 1"
-                                    x-on:click="goToStep2()"
-                                    class="inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 rounded-full transition whitespace-nowrap"
-                                >
-                                    Weiter
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                                </button>
-                                <button
-                                    type="submit"
-                                    x-show="step === 2"
-                                    :disabled="submitting"
-                                    :class="submitting ? 'bg-stone-400 dark:bg-night-600 cursor-not-allowed shadow-none' : 'bg-green-600 hover:bg-green-700 shadow-warm hover:shadow-warm-lg'"
-                                    class="min-w-[11rem] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-full transition whitespace-nowrap"
-                                >
-                                    <svg x-show="submitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                                    </svg>
-                                    <span x-text="submitting ? 'Wird gespeichert…' : 'Ausleihe bestätigen'"></span>
-                                </button>
+                                </div>
                             </div>
                         </form>
                     </div>
