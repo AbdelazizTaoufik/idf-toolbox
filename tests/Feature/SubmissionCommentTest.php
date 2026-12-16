@@ -106,10 +106,12 @@ class SubmissionCommentTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.submission.comments.index', $submission));
 
         $response->assertOk();
-        // the sticky wrapper must sit directly before the comment form and carry an opaque
-        // page-coloured background so scrolled comments don't show through it
+        // `fixed` (not `sticky`) so the input pins to the viewport bottom even on a short
+        // thread - `sticky` only pins within its own parent's box, which on a short thread
+        // ends above the viewport bottom. The inner wrapper must carry an opaque
+        // page-coloured background so scrolled comments don't show through it.
         $response->assertSeeInOrder([
-            'sticky bottom-0',
+            'fixed inset-x-0 bottom-0',
             'bg-stone-50 dark:bg-night-950',
             route('admin.submission.comments.store', $submission),
         ], false);
