@@ -193,6 +193,18 @@
     visibility: visible;
   }
 
+  /* Gotcha hit once: for an SVG child element, percentage transform-origin
+     (Tailwind's `origin-center`) resolves against the whole SVG viewport by
+     default, not the individual element's own geometry - all three bars
+     share the same (12,12) pivot regardless of their own position. The top/
+     bottom bars' translate+rotate combo relies on rotating around *their
+     own* center (so the bar ends up re-centered exactly on the middle bar's
+     line, not arcing off to one side), which needs `transform-box:
+     fill-box` to make that percentage resolve per-element instead. */
+  .icon-morph-line {
+    transform-box: fill-box;
+  }
+
   /* .icon-morph-line and .menu-fade are placeholders: Task 7 puts these on
      the mobile hamburger-to-X icon's bars and the mobile menu panel so this
      guard has something to match (the menu panel's own fade/slide uses
