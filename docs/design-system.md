@@ -209,6 +209,27 @@ both registered in the existing `prefers-reduced-motion: reduce` guard:
   existing `--stagger-delay` convention (already used by
   `.animate-fade-slide-in` elsewhere) at `80ms` per step.
 
+- **Split-text mask reveal** (`resources/js/hero-text-reveal.js`) — the
+  homepage hero headline/subtitle, powered by the `motion` npm package
+  (the vanilla-JS "Motion" library) rather than CSS `@keyframes`. Each
+  character (headline) or word (subtitle) is split at runtime into a
+  `.reveal-mask` (an `overflow: hidden` window) wrapping a `.reveal-inner`
+  span; `animate()` + `stagger()` slide each inner span from
+  `translateY(110%)` to `0`, using the same `cubic-bezier(0.22, 1, 0.36, 1)`
+  easing as `.animate-liquid-in`. This is the project's first real use of
+  `motion` - prefer it over hand-rolled CSS `@keyframes`/WAAPI for any
+  *new* animation along these lines (per-element stagger, more elaborate
+  sequencing); existing `.animate-*` CSS utilities weren't migrated to it,
+  since the trigger for adopting `motion` was wanting this effect
+  specifically, not a performance problem with the existing ones (plain
+  CSS `transform`/`opacity` keyframes are already about as cheap as it
+  gets). Reduced motion is handled in JS, not CSS: `initHeroTextReveal()`
+  checks `prefers-reduced-motion` itself (same one-line
+  `matchMedia` check duplicated in `profile-modal-morph.js` - there's no
+  shared export, every animation module makes this same call) and simply
+  returns before touching the DOM, leaving the original plain text/line
+  breaks exactly as server-rendered.
+
 Gotcha already hit once: with `animation-delay` + `backwards` fill, content
 is invisible until its delay elapses. Keep `--stagger-delay` steps small
 (we use 0–6) — a long chain of staggered hero/card delays makes first paint

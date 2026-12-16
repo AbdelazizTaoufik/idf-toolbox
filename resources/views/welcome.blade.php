@@ -20,12 +20,16 @@
             <div class="pointer-events-none absolute -left-16 bottom-0 w-64 h-64 bg-black/10 rounded-full blur-3xl"></div>
 
             <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10">
-                <h1 class="animate-liquid-in text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[0.95]">
+                <h1
+                    data-hero-heading
+                    data-reveal-lines='["Islamische","Denkfabrik","Toolbox"]'
+                    class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[0.95]"
+                >
                     Islamische<br>
                     Denkfabrik<br>
                     Toolbox
                 </h1>
-                <p class="animate-liquid-in mt-6 max-w-xl text-lg font-medium text-white/80" style="--stagger-delay: 1">
+                <p data-hero-subtitle class="mt-6 max-w-xl text-lg font-medium text-white/80">
                     Deine zentrale Anlaufstelle für Verwaltungs- und Organisationswerkzeuge der Islamischen Denkfabrik e.V.
                 </p>
             </div>

@@ -98,6 +98,31 @@
     animation-delay: calc(var(--stagger-delay, 0) * 60ms);
   }
 
+  /* Split-text mask reveal (resources/js/hero-text-reveal.js, powered by
+     the `motion` package): each character/word is wrapped in a
+     `.reveal-mask` (the overflow:hidden "window") containing a
+     `.reveal-inner` span that Motion animates from translateY(110%) to 0.
+     No @keyframes/animation-* here - Motion drives this one via JS
+     animate() calls, not CSS. Only built when JS runs and the user hasn't
+     requested reduced motion; otherwise the plain, unsplit text these
+     classes would wrap stays exactly as rendered.
+
+     Gotcha hit once: `transform` has no effect on `display: inline` boxes
+     (the browser default for a bare <span>) - Motion's animate() still ran
+     and its `.finished` promise still resolved on schedule, but the
+     computed `transform` silently stayed at `none` the entire time, so the
+     text just snapped straight to its end state with no visible motion at
+     all. `.reveal-inner` (the element actually being animated, not just
+     its `.reveal-mask` window) must be `inline-block` too. */
+  .reveal-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .reveal-inner {
+    display: inline-block;
+  }
+
   /* Hyper-Saturated Fluid design system: slow vertical drift for glass
      cards ("Glass Drift"), and an elastic slide-up entrance for hero/card
      content ("Fluid Entrance") using the same cubic-bezier already used by
