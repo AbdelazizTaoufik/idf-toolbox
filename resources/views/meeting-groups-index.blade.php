@@ -34,6 +34,9 @@
                         if (this.name.trim() === '') { this.$refs.nameInput.focus(); return; }
                         this.step = 2;
                     },
+                    goToStep3() {
+                        this.step = 3;
+                    },
                     async submit() {
                         this.submitting = true;
                         this.errors = {};
@@ -59,7 +62,10 @@
                             this.cancel();
                         } else if (response.status === 422) {
                             this.errors = data.errors || {};
-                            this.step = (this.errors.weekday || this.errors.time) && !this.errors.name && !this.errors.description ? 2 : 1;
+                            if (this.errors.name) this.step = 1;
+                            else if (this.errors.description) this.step = 2;
+                            else if (this.errors.weekday || this.errors.time) this.step = 3;
+                            else this.step = 1;
                         } else {
                             showFlash('Ein Fehler ist aufgetreten.', true);
                         }
@@ -134,12 +140,18 @@
                         <form action="{{ route('meeting-groups.store') }}" method="POST" x-ref="createForm" x-on:submit.prevent="submit()">
                             @csrf
 
-                            <div class="p-6 pb-4">
-                                <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Neue Sitzungsgruppe</h3>
-                                <p class="text-xs text-stone-500 dark:text-stone-400 mb-5">Schritt <span x-text="step"></span> von 2</p>
+                            <div class="p-6 pb-6 text-center">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-5">Neue Sitzungsgruppe</p>
+
+                                <!-- Fortschritt: 3 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
+                                <div class="flex items-center justify-center gap-2 mb-8">
+                                    <div class="h-1.5 rounded-full transition-all duration-300" :class="step === 1 ? 'w-6 bg-brand-500 dark:bg-wine-500' : 'w-1.5 bg-stone-200 dark:bg-night-600'"></div>
+                                    <div class="h-1.5 rounded-full transition-all duration-300" :class="step === 2 ? 'w-6 bg-brand-500 dark:bg-wine-500' : 'w-1.5 bg-stone-200 dark:bg-night-600'"></div>
+                                    <div class="h-1.5 rounded-full transition-all duration-300" :class="step === 3 ? 'w-6 bg-brand-500 dark:bg-wine-500' : 'w-1.5 bg-stone-200 dark:bg-night-600'"></div>
+                                </div>
 
                                 <div class="grid">
-                                <!-- Schritt 1: Name & Beschreibung -->
+                                <!-- Schritt 1: Name -->
                                 <div
                                     x-show="step === 1"
                                     x-transition:enter="transition ease-out duration-500"
@@ -150,40 +162,28 @@
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
                                 >
-                                    <div class="mb-4">
-                                        <label for="meeting-group-name" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Name <span class="text-brand-600 dark:text-wine-400">*</span>
-                                        </label>
-                                        <input
-                                            type="text"
-                                            name="name"
-                                            id="meeting-group-name"
-                                            x-ref="nameInput"
-                                            x-model="name"
-                                            class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                            placeholder="z.B. Vorstand"
-                                        >
-                                        <p x-show="errors.name" x-text="errors.name && errors.name[0]" class="mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
-                                    </div>
-
-                                    <div class="mb-1">
-                                        <label for="description" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Beschreibung <span class="text-stone-400 dark:text-stone-500">(optional)</span>
-                                        </label>
-                                        <textarea
-                                            name="description"
-                                            id="description"
-                                            rows="2"
-                                            class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                            placeholder="Beschreibung der Gruppe..."
-                                        ></textarea>
-                                        <p x-show="errors.description" x-text="errors.description && errors.description[0]" class="mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
-                                    </div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-6 leading-snug">Wie soll die Gruppe<br>heißen?</p>
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        id="meeting-group-name"
+                                        x-ref="nameInput"
+                                        x-model="name"
+                                        x-on:keydown.enter.prevent="goToStep2()"
+                                        placeholder="z.B. Vorstand"
+                                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition text-center"
+                                    >
+                                    <p x-show="errors.name" x-text="errors.name && errors.name[0]" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
+                                    <button type="button" x-on:click="goToStep2()" class="mt-8 inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
+                                        Weiter
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                    </button>
                                 </div>
 
-                                <!-- Schritt 2: Termin & Sichtbarkeit -->
+                                <!-- Schritt 2: Beschreibung -->
                                 <div
                                     x-show="step === 2"
+                                    style="display: none;"
                                     x-transition:enter="transition ease-out duration-500"
                                     x-transition:enter-start="opacity-0 translate-x-6"
                                     x-transition:enter-end="opacity-100 translate-x-0"
@@ -192,41 +192,79 @@
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
                                 >
-                                    <div class="mb-4">
-                                        <label for="weekday" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Wochentag <span class="text-stone-400 dark:text-stone-500">(optional)</span>
-                                        </label>
-                                        <select
-                                            name="weekday"
-                                            id="weekday"
-                                            class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                        >
-                                            <option value="">-- Nicht festgelegt --</option>
-                                            @foreach($weekdays as $key => $label)
-                                                <option value="{{ $key }}">{{ $label }}</option>
-                                            @endforeach
-                                        </select>
-                                        <p x-show="errors.weekday" x-text="errors.weekday && errors.weekday[0]" class="mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Noch eine Beschreibung?</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Optional.</p>
+                                    <textarea
+                                        name="description"
+                                        id="description"
+                                        rows="2"
+                                        placeholder="Beschreibung der Gruppe…"
+                                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition resize-none text-center"
+                                    ></textarea>
+                                    <p x-show="errors.description" x-text="errors.description && errors.description[0]" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
+                                    <div class="flex items-center justify-center gap-2 mt-8">
+                                        <button type="button" x-on:click="step = 1" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                            Zurück
+                                        </button>
+                                        <button type="button" x-on:click="goToStep3()" class="inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
+                                            Weiter
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Schritt 3: Termin & Sichtbarkeit -->
+                                <div
+                                    x-show="step === 3"
+                                    style="display: none;"
+                                    x-transition:enter="transition ease-out duration-500"
+                                    x-transition:enter-start="opacity-0 translate-x-6"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    x-transition:leave="transition ease-in duration-300"
+                                    x-transition:leave-start="opacity-100 translate-x-0"
+                                    x-transition:leave-end="opacity-0 -translate-x-6"
+                                    class="col-start-1 row-start-1"
+                                >
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-6 leading-snug">Wann trifft sich<br>die Gruppe?</p>
+
+                                    <div class="grid grid-cols-2 gap-3 text-left">
+                                        <div>
+                                            <label for="weekday" class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">
+                                                Wochentag <span class="text-stone-400 dark:text-stone-500">(optional)</span>
+                                            </label>
+                                            <select
+                                                name="weekday"
+                                                id="weekday"
+                                                class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-base font-medium text-stone-900 dark:text-white py-2 transition"
+                                            >
+                                                <option value="" class="bg-white dark:bg-night-800 text-stone-900 dark:text-white">-- Nicht festgelegt --</option>
+                                                @foreach($weekdays as $key => $label)
+                                                    <option value="{{ $key }}" class="bg-white dark:bg-night-800 text-stone-900 dark:text-white">{{ $label }}</option>
+                                                @endforeach
+                                            </select>
+                                            <p x-show="errors.weekday" x-text="errors.weekday && errors.weekday[0]" class="mt-1 text-xs text-brand-600 dark:text-wine-400"></p>
+                                        </div>
+
+                                        <div>
+                                            <label for="time" class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">
+                                                Uhrzeit <span class="text-stone-400 dark:text-stone-500">(optional)</span>
+                                            </label>
+                                            <input
+                                                type="text"
+                                                name="time"
+                                                id="time"
+                                                oninput="window.maskTimeInput(event)"
+                                                inputmode="numeric"
+                                                maxlength="5"
+                                                placeholder="HH:MM"
+                                                class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-base font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition"
+                                            >
+                                            <p x-show="errors.time" x-text="errors.time && errors.time[0]" class="mt-1 text-xs text-brand-600 dark:text-wine-400"></p>
+                                        </div>
                                     </div>
 
-                                    <div class="mb-4">
-                                        <label for="time" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                                            Uhrzeit <span class="text-stone-400 dark:text-stone-500">(optional)</span>
-                                        </label>
-                                        <input
-                                            type="text"
-                                            name="time"
-                                            id="time"
-                                            oninput="window.maskTimeInput(event)"
-                                            inputmode="numeric"
-                                            maxlength="5"
-                                            placeholder="HH:MM"
-                                            class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                        >
-                                        <p x-show="errors.time" x-text="errors.time && errors.time[0]" class="mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
-                                    </div>
-
-                                    <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center gap-2 mt-6">
                                         <input
                                             type="checkbox"
                                             name="is_public"
@@ -236,68 +274,35 @@
                                             class="w-4 h-4 text-brand-600 rounded focus:ring-2 focus:ring-brand-500"
                                         >
                                         <label for="is_public" class="text-sm font-medium text-stone-700 dark:text-stone-300">
-                                            Öffentlich
+                                            Öffentlich sichtbar
                                         </label>
                                     </div>
-                                </div>
-                                </div>
 
-                                <!-- Fortschritt -->
-                                <div class="flex items-start justify-center gap-2 mt-6">
-                                    <div class="flex flex-col items-center">
-                                        <div
-                                            class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                                            :class="step >= 1 ? 'bg-brand-600 dark:bg-wine-600 text-white' : 'bg-stone-200 dark:bg-night-600 text-stone-500 dark:text-stone-300'"
+                                    <div class="flex items-center justify-center gap-2 mt-8">
+                                        <button
+                                            type="button"
+                                            x-on:click="step = 2"
+                                            :disabled="submitting"
+                                            class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
-                                            <svg x-show="step > 1" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                                            <span x-show="step <= 1">1</span>
-                                        </div>
-                                        <span class="text-[11px] mt-1 font-medium" :class="step >= 1 ? 'text-brand-700 dark:text-wine-300' : 'text-stone-400'">Angaben</span>
-                                    </div>
-                                    <div class="h-0.5 w-10 rounded-full mt-[13px]" :class="step >= 2 ? 'bg-brand-600 dark:bg-wine-600' : 'bg-stone-200 dark:bg-night-600'"></div>
-                                    <div class="flex flex-col items-center">
-                                        <div
-                                            class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                                            :class="step >= 2 ? 'bg-brand-600 dark:bg-wine-600 text-white' : 'bg-stone-200 dark:bg-night-600 text-stone-500 dark:text-stone-300'"
-                                        >2</div>
-                                        <span class="text-[11px] mt-1 font-medium" :class="step >= 2 ? 'text-brand-700 dark:text-wine-300' : 'text-stone-400'">Termin</span>
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                            Zurück
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            :disabled="submitting"
+                                            :class="submitting ? 'bg-stone-400 dark:bg-night-600 cursor-not-allowed shadow-none' : 'bg-green-600 hover:bg-green-700 shadow-warm hover:shadow-warm-lg'"
+                                            class="min-w-[11rem] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white rounded-full transition whitespace-nowrap"
+                                        >
+                                            <svg x-show="submitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                            </svg>
+                                            <span x-text="submitting ? 'Wird gespeichert…' : 'Hinzufügen'"></span>
+                                        </button>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="flex items-center justify-end gap-2 px-6 py-4 bg-stone-50 dark:bg-night-800/50 border-t border-stone-100 dark:border-white/20">
-                                <button
-                                    type="button"
-                                    x-show="step === 2"
-                                    x-on:click="step = 1"
-                                    :disabled="submitting"
-                                    class="mr-auto inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
-                                >
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                                    Zurück
-                                </button>
-                                <button
-                                    type="button"
-                                    x-show="step === 1"
-                                    x-on:click="goToStep2()"
-                                    class="inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 rounded-full transition whitespace-nowrap"
-                                >
-                                    Weiter
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                                </button>
-                                <button
-                                    type="submit"
-                                    x-show="step === 2"
-                                    :disabled="submitting"
-                                    :class="submitting ? 'bg-stone-400 dark:bg-night-600 cursor-not-allowed shadow-none' : 'bg-green-600 hover:bg-green-700 shadow-warm hover:shadow-warm-lg'"
-                                    class="min-w-[11rem] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-full transition whitespace-nowrap"
-                                >
-                                    <svg x-show="submitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                                    </svg>
-                                    <span x-text="submitting ? 'Wird gespeichert…' : 'Hinzufügen'"></span>
-                                </button>
+                                </div>
                             </div>
                         </form>
                     </div>
