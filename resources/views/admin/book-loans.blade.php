@@ -8,7 +8,7 @@
             </a>
 
             <a href="{{ route('admin.book-loans.history') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-brand-600 dark:bg-wine-600 rounded-full hover:bg-brand-700 dark:hover:bg-wine-700 transition shadow-warm">
+               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-brand-500 dark:bg-wine-500 rounded-full hover:bg-brand-600 dark:hover:bg-wine-600 transition shadow-warm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Historie
             </a>
@@ -31,7 +31,7 @@
                     @if(request('search'))
                         <a href="{{ route('admin.book-loans.index') }}" class="px-4 py-2 bg-stone-200 dark:bg-night-600 text-stone-700 dark:text-white rounded-full hover:bg-stone-300 dark:hover:bg-stone-500 transition duration-300 font-medium">Zurücksetzen</a>
                     @endif
-                    <button type="submit" class="px-6 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white rounded-full transition duration-300 font-medium">Filtern</button>
+                    <button type="submit" class="px-6 py-2 bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white rounded-full transition duration-300 font-medium">Filtern</button>
                 </div>
             </div>
         </form>

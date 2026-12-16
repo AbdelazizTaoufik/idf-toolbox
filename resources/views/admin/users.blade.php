@@ -58,7 +58,7 @@
 
             <div class="flex justify-end gap-2 mt-4">
                 <a href="{{ route('admin.users.index') }}" class="px-4 py-2 bg-stone-200 dark:bg-night-600 text-stone-700 dark:text-white rounded-full hover:bg-stone-300 dark:hover:bg-stone-500 transition duration-300 font-medium">Zurücksetzen</a>
-                <button type="submit" class="px-6 py-2 bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white rounded-full transition duration-300 font-medium">Filtern</button>
+                <button type="submit" class="px-6 py-2 bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white rounded-full transition duration-300 font-medium">Filtern</button>
             </div>
         </form>
 

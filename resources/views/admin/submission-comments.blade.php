@@ -98,7 +98,7 @@
                     type="submit"
                     :disabled="body.trim() === '' || sending"
                     title="Senden"
-                    class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     <svg x-show="!sending" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0121.485 12 59.768 59.768 0 013.27 20.875L5.999 12Zm0 0h7.5" />

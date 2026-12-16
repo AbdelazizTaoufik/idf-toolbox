@@ -150,7 +150,7 @@
                         type="button"
                         x-show="step === 1"
                         x-on:click="goToStep2()"
-                        class="w-full inline-flex items-center justify-center gap-2 text-white bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 font-semibold rounded-full text-sm px-5 py-2.5 text-center transition shadow-warm hover:shadow-warm-lg"
+                        class="w-full inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-5 py-2.5 text-center transition shadow-warm hover:shadow-warm-lg"
                     >
                         Weiter
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>

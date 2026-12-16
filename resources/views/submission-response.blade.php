@@ -12,7 +12,7 @@
             </div>
             <div class="px-6 pb-6">
                 <a href="/"
-                   class="inline-block w-full bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 text-white font-semibold py-3 rounded-full transition-all duration-300 shadow-warm hover:shadow-warm-lg">
+                   class="inline-block w-full bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white font-semibold py-3 rounded-full transition-all duration-300 shadow-warm hover:shadow-warm-lg">
                     Zurück zur Startseite
                 </a>
             </div>

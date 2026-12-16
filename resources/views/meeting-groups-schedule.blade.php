@@ -20,7 +20,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
             @foreach($weekdays as $key => $label)
                 <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 overflow-hidden flex flex-col">
-                    <div class="bg-brand-600 dark:bg-wine-600 text-white text-center font-semibold py-3">
+                    <div class="bg-brand-500 dark:bg-wine-500 text-white text-center font-semibold py-3">
                         {{ $label }}
                     </div>
                     <div class="p-3 flex-1 flex flex-col gap-3">

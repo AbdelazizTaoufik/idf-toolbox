@@ -47,7 +47,7 @@
 
                 <!-- Buttons -->
                 <div class="flex gap-2 md:col-span-4">
-                    <button type="submit" class="flex items-center justify-center gap-2 px-4 py-2 bg-brand-600 dark:bg-wine-600 text-white rounded-full hover:bg-brand-700 dark:hover:bg-wine-700 transition duration-300 font-medium flex-shrink-0">
+                    <button type="submit" class="flex items-center justify-center gap-2 px-4 py-2 bg-brand-500 dark:bg-wine-500 text-white rounded-full hover:bg-brand-600 dark:hover:bg-wine-600 transition duration-300 font-medium flex-shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
                         </svg>
@@ -82,19 +82,19 @@
                 $markedPill = request('marked');
             @endphp
             <a href="{{ request()->fullUrlWithQuery(['marked' => null, 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill ? 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' : 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill ? 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' : 'bg-brand-500 dark:bg-wine-500 text-white shadow-warm' }}">
                 Alle
             </a>
             <a href="{{ request()->fullUrlWithQuery(['marked' => 'any', 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'any' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'any' ? 'bg-brand-500 dark:bg-wine-500 text-white shadow-warm' : 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Markiert
             </a>
             <a href="{{ request()->fullUrlWithQuery(['marked' => 'mine', 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'mine' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'mine' ? 'bg-brand-500 dark:bg-wine-500 text-white shadow-warm' : 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Meine Markierungen
             </a>
             <a href="{{ request()->fullUrlWithQuery(['marked' => 'none', 'page' => null]) }}"
-               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'none' ? 'bg-brand-600 dark:bg-wine-600 text-white shadow-warm' : 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
+               class="px-4 py-2 rounded-full text-sm font-medium transition {{ $markedPill === 'none' ? 'bg-brand-500 dark:bg-wine-500 text-white shadow-warm' : 'bg-white/80 dark:bg-white/10 backdrop-blur-xl text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-night-600 hover:bg-stone-100 dark:hover:bg-night-800' }}">
                 Ohne Markierung
             </a>
         </div>

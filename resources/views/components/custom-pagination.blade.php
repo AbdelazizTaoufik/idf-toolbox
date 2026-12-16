@@ -5,7 +5,7 @@
             <span class="px-3 py-1 text-stone-400 bg-stone-100 dark:bg-night-900 dark:text-stone-600 rounded-2xl cursor-not-allowed">←</span>
         @else
             <a href="{{ $paginator->previousPageUrl() }}"
-               class="px-3 py-1 text-white bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 rounded-2xl transition duration-300">
+               class="px-3 py-1 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 rounded-2xl transition duration-300">
                 ←
             </a>
         @endif
@@ -22,7 +22,7 @@
                         <span class="px-3 py-1 text-white bg-brand-800 rounded-2xl">{{ $page }}</span>
                     @else
                         <a href="{{ $url }}"
-                           class="px-3 py-1 text-white bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 rounded-2xl transition duration-300">
+                           class="px-3 py-1 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 rounded-2xl transition duration-300">
                             {{ $page }}
                         </a>
                     @endif
@@ -33,7 +33,7 @@
         {{-- Nächste Seite --}}
         @if ($paginator->hasMorePages())
             <a href="{{ $paginator->nextPageUrl() }}"
-               class="px-3 py-1 text-white bg-brand-600 dark:bg-wine-600 hover:bg-brand-700 dark:hover:bg-wine-700 rounded-2xl transition duration-300">
+               class="px-3 py-1 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 rounded-2xl transition duration-300">
                 →
             </a>
         @else
