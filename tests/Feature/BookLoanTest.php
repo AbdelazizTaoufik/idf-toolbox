@@ -98,6 +98,46 @@ class BookLoanTest extends TestCase
         }
     }
 
+    public function test_store_responds_with_json_and_does_not_redirect_for_ajax_requests()
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post('/buecher', [
+            'title' => 'Ein echtes Buch',
+            'note' => 'Testnotiz',
+            'photo' => UploadedFile::fake()->image('cover.jpg'),
+        ], ['Accept' => 'application/json']);
+
+        $response->assertOk();
+        $response->assertJsonPath('success', true);
+        $loan = BookLoan::where('title', 'Ein echtes Buch')->firstOrFail();
+        $response->assertJsonPath('loan.id', $loan->id);
+        $response->assertJsonPath('loan.title', 'Ein echtes Buch');
+        $response->assertJsonPath('loan.note', 'Testnotiz');
+    }
+
+    public function test_return_responds_with_json_and_does_not_redirect_for_ajax_requests()
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $loan = BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Zurückzugebendes Buch',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->post("/buecher/{$loan->id}/return", [
+            'return_photo' => UploadedFile::fake()->image('shelf.jpg'),
+        ], ['Accept' => 'application/json']);
+
+        $response->assertOk();
+        $response->assertJsonPath('success', true);
+        $response->assertJsonPath('loan_id', $loan->id);
+        $this->assertTrue($loan->fresh()->isReturned());
+    }
+
     public function test_index_page_renders_lend_button_and_photo_instruction()
     {
         $user = User::factory()->create();

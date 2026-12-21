@@ -93,6 +93,80 @@ window.maskDateInput = function (event) {
     hidden.value = valid ? `${year}-${digits.slice(2, 4)}-${digits.slice(0, 2)}` : '';
 };
 
+// Submits a <form> (incl. file uploads) via fetch instead of a native
+// navigation, so the page never reloads. Backed by BookLoanController's
+// $request->expectsJson() branch - see book-loans-index.blade.php and
+// components/book-loan-card.blade.php for the callers.
+window.submitAjaxForm = async function (form) {
+    const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const error = new Error(data.message || 'Request failed');
+        error.status = response.status;
+        error.errors = data.errors || {};
+        throw error;
+    }
+    return data;
+};
+
+// Shows the green success banner at the top of the Bücher-Ausleihe page
+// without a page reload - see the x-on:book-loan-success.window listener in
+// book-loans-index.blade.php.
+window.showBookLoanSuccess = function (message) {
+    window.dispatchEvent(new CustomEvent('book-loan-success', { detail: { message } }));
+};
+
+// Inserts a freshly server-rendered <x-book-loan-card> (see
+// BookLoanController::store's card_html) at the top of the list with a
+// fade-in, and hides the "keine Bücher ausgeliehen" placeholder. Alpine's
+// mutation observer auto-initializes the new node's x-data.
+window.insertBookLoanCard = function (html) {
+    if (!html) return;
+    const list = document.querySelector('[data-book-loan-list]');
+    if (!list) return;
+
+    const empty = list.querySelector('[data-book-loan-empty]');
+    if (empty) empty.style.display = 'none';
+
+    const template = document.createElement('template');
+    template.innerHTML = html.trim();
+    const card = template.content.firstElementChild;
+    if (!card) return;
+
+    card.style.opacity = '0';
+    list.insertBefore(card, list.firstChild);
+    requestAnimationFrame(() => {
+        card.style.transition = 'opacity 300ms ease-in';
+        requestAnimationFrame(() => { card.style.opacity = '1'; });
+    });
+};
+
+// Fades out and removes a returned book's card - see
+// components/book-loan-card.blade.php's submitReturn(). Shows the "keine
+// Bücher ausgeliehen" placeholder again once the list is empty.
+window.removeBookLoanCard = function (descendantEl) {
+    const card = descendantEl.closest('[data-book-loan-id]');
+    if (!card) return;
+
+    const list = card.closest('[data-book-loan-list]');
+    card.style.transition = 'opacity 300ms ease-out';
+    card.style.opacity = '0';
+    setTimeout(() => {
+        card.remove();
+        const empty = list?.querySelector('[data-book-loan-empty]');
+        if (empty && !list.querySelector('[data-book-loan-id]')) {
+            empty.style.display = 'block';
+        }
+    }, 300);
+};
+
 // Disables every submit button in a form once it is submitted, and shows a
 // spinner, so slow requests (login, profile updates, deletions, ...) can't be
 // triggered twice by an impatient double-click. Forms that already manage

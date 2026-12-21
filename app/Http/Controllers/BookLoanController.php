@@ -51,17 +51,19 @@ class BookLoanController extends Controller
             'photo' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
         ]);
 
+        $message = 'Buch wurde erfolgreich als ausgeliehen vermerkt.';
         $lock = Cache::lock('book-loan-store:' . Auth::id(), 10);
 
         if (! $lock->get()) {
             // A previous submission from the same user is still being processed
             // (e.g. a double click) - treat this as a no-op instead of creating a duplicate loan.
-            return redirect()->route('book-loans.index')
-                ->with('success', 'Buch wurde erfolgreich als ausgeliehen vermerkt.');
+            return $request->expectsJson()
+                ? response()->json(['success' => true, 'message' => $message])
+                : redirect()->route('book-loans.index')->with('success', $message);
         }
 
         try {
-            BookLoan::create([
+            $loan = BookLoan::create([
                 'user_id' => Auth::id(),
                 'title' => $validated['title'],
                 'note' => $validated['note'] ?? null,
@@ -72,8 +74,22 @@ class BookLoanController extends Controller
             $lock->release();
         }
 
-        return redirect()->route('book-loans.index')
-            ->with('success', 'Buch wurde erfolgreich als ausgeliehen vermerkt.');
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'loan' => [
+                    'id' => $loan->id,
+                    'title' => $loan->title,
+                    'note' => $loan->note,
+                    'loaned_at' => $loan->loaned_at->format('d.m.Y H:i'),
+                    'photo_url' => route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']),
+                ],
+                'card_html' => view('components.book-loan-card', ['loan' => $loan, 'index' => 0])->render(),
+            ]);
+        }
+
+        return redirect()->route('book-loans.index')->with('success', $message);
     }
 
     public function returnBook(Request $request, BookLoan $bookLoan)
@@ -85,13 +101,15 @@ class BookLoanController extends Controller
             'return_photo' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
         ]);
 
+        $message = 'Buch wurde erfolgreich zurückgegeben.';
         $lock = Cache::lock('book-loan-return:' . $bookLoan->id, 10);
 
         if (! $lock->get()) {
             // A previous submission for this loan is still being processed
             // (e.g. a double click) - treat this as a no-op instead of overwriting it again.
-            return redirect()->route('book-loans.index')
-                ->with('success', 'Buch wurde erfolgreich zurückgegeben.');
+            return $request->expectsJson()
+                ? response()->json(['success' => true, 'message' => $message, 'loan_id' => $bookLoan->id])
+                : redirect()->route('book-loans.index')->with('success', $message);
         }
 
         try {
@@ -103,8 +121,11 @@ class BookLoanController extends Controller
             $lock->release();
         }
 
-        return redirect()->route('book-loans.index')
-            ->with('success', 'Buch wurde erfolgreich zurückgegeben.');
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true, 'message' => $message, 'loan_id' => $bookLoan->id]);
+        }
+
+        return redirect()->route('book-loans.index')->with('success', $message);
     }
 
     public function photo(BookLoan $bookLoan, string $type)
