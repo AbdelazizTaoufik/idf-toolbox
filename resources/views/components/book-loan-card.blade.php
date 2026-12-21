@@ -54,11 +54,13 @@
         covering the viewport (see docs/design-system.md).
     --}}
     <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-4 flex gap-4">
-        <img
-            src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
-            alt="Foto von {{ $loan->title }}"
-            class="w-20 h-20 object-cover rounded-2xl flex-shrink-0"
-        >
+        <button type="button" x-on:click="zoomed = true" class="flex-shrink-0 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <img
+                src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
+                alt="Foto von {{ $loan->title }} - antippen zum Vergrößern"
+                class="w-20 h-20 object-cover rounded-2xl border border-stone-100 dark:border-white/20"
+            >
+        </button>
 
         <div class="flex-1">
             <p class="font-semibold text-stone-900 dark:text-white">{{ $loan->title }}</p>
@@ -253,10 +255,19 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
     >
-        <img
-            src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
-            alt="Cover von {{ $loan->title }} (groß)"
-            class="max-w-full max-h-full rounded-xl"
-        >
+        {{--
+            Fixed w-full max-w-lg aspect-square box regardless of the photo's own
+            dimensions/aspect ratio - object-contain fits the image inside without
+            cropping, so the modal's footprint never changes from one cover photo
+            to the next (see resources/views/components/modals/photo.blade.php for
+            the same border treatment used on profile pictures).
+        --}}
+        <div class="w-full max-w-lg aspect-square bg-white/10 rounded-2xl border border-stone-100 dark:border-white/20 overflow-hidden flex items-center justify-center">
+            <img
+                src="{{ route('book-loans.photo', ['bookLoan' => $loan->id, 'type' => 'loan']) }}"
+                alt="Cover von {{ $loan->title }} (groß)"
+                class="w-full h-full object-contain"
+            >
+        </div>
     </div>
 </div>
