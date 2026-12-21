@@ -82,6 +82,11 @@
                 <a href="{{ route('book-loans.index') }}"
                    class="animate-liquid-in animate-float group relative bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] p-5 sm:p-7 shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 hover:shadow-warm-lg dark:hover:bg-white/15 hover:-translate-y-1 active:scale-[0.98] transition duration-300"
                    style="--stagger-delay: 5; --float-delay: 1.2;">
+                    @if($openBookLoansCount > 0)
+                        <span class="absolute -top-2 -right-2 min-w-[1.5rem] h-6 px-1.5 flex items-center justify-center rounded-full bg-red-600 text-white text-xs font-bold ring-2 ring-white dark:ring-night-950">
+                            {{ $openBookLoansCount }}
+                        </span>
+                    @endif
                     <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-red-50 dark:bg-red-500/20 flex items-center justify-center text-red-500 dark:text-red-400">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
                     </div>
