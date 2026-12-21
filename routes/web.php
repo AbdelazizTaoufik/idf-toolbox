@@ -8,6 +8,8 @@ use App\Http\Controllers\SubmissionCommentController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\SubmissionMarkController;
 use App\Http\Controllers\UserController;
+use App\Models\BookLoan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,7 +24,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    $openBookLoansCount = Auth::check()
+        ? BookLoan::where('user_id', Auth::id())->whereNull('returned_at')->count()
+        : 0;
+
+    return view('welcome', compact('openBookLoansCount'));
 })->name('welcome');
 
 
@@ -104,7 +110,6 @@ Route::middleware(['auth', 'verified'])->prefix('buecher')->group(function () {
     Route::get('/', [BookLoanController::class, 'index'])->name('book-loans.index');
     Route::get('/titles', [BookLoanController::class, 'titleSuggestions'])->name('book-loans.titles');
     Route::post('/', [BookLoanController::class, 'store'])->name('book-loans.store');
-    Route::post('/recognize-title', [BookLoanController::class, 'recognizeTitle'])->name('book-loans.recognize-title');
     Route::post('/{bookLoan}/return', [BookLoanController::class, 'returnBook'])->name('book-loans.return');
     Route::get('/{bookLoan}/photo/{type}', [BookLoanController::class, 'photo'])->name('book-loans.photo');
 });

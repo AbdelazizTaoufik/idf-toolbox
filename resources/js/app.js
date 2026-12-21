@@ -116,34 +116,6 @@ window.submitAjaxForm = async function (form) {
     return data;
 };
 
-// Sends a cover photo to the book-title OCR endpoint and resolves to
-// { title: string|null } - see recognizeTitleFromPhoto() in
-// book-loans-index.blade.php. Recognition failures (blurry photo, no
-// legible text, OCR unavailable) are indistinguishable from a genuine
-// request error here - both just resolve to a null title, since the title
-// field is meant to stay blank either way.
-window.recognizeBookTitle = async function (file, url) {
-    const formData = new FormData();
-    formData.append('photo', file);
-    const token = document.querySelector('meta[name="csrf-token"]')?.content;
-
-    try {
-        const response = await fetch(url, {
-            method: 'POST',
-            body: formData,
-            headers: {
-                Accept: 'application/json',
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-TOKEN': token || '',
-            },
-        });
-        if (!response.ok) return { title: null };
-        return await response.json();
-    } catch (e) {
-        return { title: null };
-    }
-};
-
 // Shows the green success banner at the top of the Bücher-Ausleihe page
 // without a page reload - see the x-on:book-loan-success.window listener in
 // book-loans-index.blade.php.

@@ -34,8 +34,6 @@
                     show: false,
                     step: 1,
                     title: '',
-                    titleEdited: false,
-                    recognizingTitle: false,
                     suggestions: [],
                     showSuggestions: false,
                     submitting: false,
@@ -49,8 +47,6 @@
                         this.photoMissing = false;
                         this.photoName = '';
                         this.title = '';
-                        this.titleEdited = false;
-                        this.recognizingTitle = false;
                         this.errors = { title: null, note: null, photo: null };
                         window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
                     },
@@ -66,29 +62,11 @@
                         this.photoMissing = false;
                         this.step = 2;
                         this.$nextTick(() => this.$refs.titleInput.focus());
-                        this.recognizeTitleFromPhoto();
                     },
                     goToStep3() {
                         if (this.title.trim() === '') { this.$refs.titleInput.focus(); return; }
                         this.showSuggestions = false;
                         this.step = 3;
-                    },
-                    // Fires right after the photo step, in parallel with already moving on to
-                    // the title step - never blocks navigation. If OCR finds nothing, or the
-                    // user has already started typing their own title by the time it resolves,
-                    // the field is left exactly as the user sees it.
-                    recognizeTitleFromPhoto() {
-                        const file = this.$refs.photoInput.files[0];
-                        if (!file) return;
-                        this.recognizingTitle = true;
-                        window.recognizeBookTitle(file, '{{ route('book-loans.recognize-title') }}')
-                            .then((data) => {
-                                if (!this.titleEdited && data.title) {
-                                    this.title = data.title;
-                                    this.fetchSuggestions();
-                                }
-                            })
-                            .finally(() => { this.recognizingTitle = false; });
                     },
                     async submit(event) {
                         this.submitting = true;
@@ -101,7 +79,6 @@
                             window.insertBookLoanCard(data.card_html);
                             event.target.reset();
                             this.title = '';
-                            this.titleEdited = false;
                             this.photoName = '';
                         } catch (e) {
                             this.submitting = false;
@@ -123,7 +100,6 @@
                     },
                     selectSuggestion(value) {
                         this.title = value;
-                        this.titleEdited = true;
                         this.showSuggestions = false;
                     },
                 }"
@@ -133,7 +109,7 @@
                         Buch ausleihen
                     </h2>
                     <p class="text-sm text-stone-500 dark:text-stone-400 mb-4">
-                        Vorderseite fotografieren – der Titel wird automatisch erkannt.
+                        Vorderseite fotografieren, dann Titel &amp; Notiz eingeben.
                     </p>
                     <button
                         type="button"
@@ -218,7 +194,7 @@
                                     class="col-start-1 row-start-1"
                                 >
                                     <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Fotografiere das Cover</p>
-                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Damit der Titel automatisch erkannt werden kann.</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Damit der Titel gut erkennbar ist.</p>
 
                                     <div>
                                         <p class="text-sm text-stone-500 dark:text-stone-400 mb-3" x-text="photoName || 'Keine Datei ausgewählt'"></p>
@@ -293,7 +269,6 @@
                                             </template>
                                         </div>
                                     </div>
-                                    <p x-show="recognizingTitle" style="display: none;" class="mt-2 text-xs text-stone-400 dark:text-stone-500">Titel wird aus dem Foto erkannt…</p>
                                     <p x-show="errors.title" x-text="errors.title" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
                                     <div class="flex items-center justify-center gap-2 mt-8">
                                         <button type="button" x-on:click="step = 1" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition">

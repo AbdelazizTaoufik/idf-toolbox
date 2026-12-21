@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\BookLoan;
 use App\Models\User;
 use App\Services\BookLoanPhotoStorage;
-use App\Services\BookTitleOcrService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -13,10 +12,8 @@ use Illuminate\Support\Facades\Storage;
 
 class BookLoanController extends Controller
 {
-    public function __construct(
-        private BookLoanPhotoStorage $photoStorage,
-        private BookTitleOcrService $titleOcr,
-    ) {
+    public function __construct(private BookLoanPhotoStorage $photoStorage)
+    {
     }
 
     public function index()
@@ -93,15 +90,6 @@ class BookLoanController extends Controller
         }
 
         return redirect()->route('book-loans.index')->with('success', $message);
-    }
-
-    public function recognizeTitle(Request $request)
-    {
-        $request->validate([
-            'photo' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
-        ]);
-
-        return response()->json(['title' => $this->titleOcr->recognize($request->file('photo'))]);
     }
 
     public function returnBook(Request $request, BookLoan $bookLoan)

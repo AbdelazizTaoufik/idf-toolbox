@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\BookLoan;
 use App\Models\User;
-use App\Services\BookTitleOcrService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
@@ -137,47 +136,6 @@ class BookLoanTest extends TestCase
         $response->assertJsonPath('success', true);
         $response->assertJsonPath('loan_id', $loan->id);
         $this->assertTrue($loan->fresh()->isReturned());
-    }
-
-    public function test_recognize_title_returns_the_services_best_guess()
-    {
-        Storage::fake('local');
-        $user = User::factory()->create();
-
-        $this->mock(BookTitleOcrService::class, function ($mock) {
-            $mock->shouldReceive('recognize')->once()->andReturn('Der Steppenwolf');
-        });
-
-        $response = $this->actingAs($user)->post('/buecher/recognize-title', [
-            'photo' => UploadedFile::fake()->image('cover.jpg'),
-        ]);
-
-        $response->assertOk();
-        $response->assertJson(['title' => 'Der Steppenwolf']);
-    }
-
-    public function test_recognize_title_returns_a_null_title_when_nothing_was_recognized()
-    {
-        Storage::fake('local');
-        $user = User::factory()->create();
-
-        $this->mock(BookTitleOcrService::class, function ($mock) {
-            $mock->shouldReceive('recognize')->once()->andReturn(null);
-        });
-
-        $response = $this->actingAs($user)->post('/buecher/recognize-title', [
-            'photo' => UploadedFile::fake()->image('cover.jpg'),
-        ]);
-
-        $response->assertOk();
-        $response->assertJson(['title' => null]);
-    }
-
-    public function test_recognize_title_requires_authentication()
-    {
-        $this->post('/buecher/recognize-title', [
-            'photo' => UploadedFile::fake()->image('cover.jpg'),
-        ])->assertRedirect('/login');
     }
 
     public function test_index_page_renders_lend_button_and_photo_instruction()
