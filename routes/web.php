@@ -104,6 +104,7 @@ Route::middleware(['auth', 'verified'])->prefix('buecher')->group(function () {
     Route::get('/', [BookLoanController::class, 'index'])->name('book-loans.index');
     Route::get('/titles', [BookLoanController::class, 'titleSuggestions'])->name('book-loans.titles');
     Route::post('/', [BookLoanController::class, 'store'])->name('book-loans.store');
+    Route::post('/recognize-title', [BookLoanController::class, 'recognizeTitle'])->name('book-loans.recognize-title');
     Route::post('/{bookLoan}/return', [BookLoanController::class, 'returnBook'])->name('book-loans.return');
     Route::get('/{bookLoan}/photo/{type}', [BookLoanController::class, 'photo'])->name('book-loans.photo');
 });

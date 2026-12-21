@@ -34,6 +34,8 @@
                     show: false,
                     step: 1,
                     title: '',
+                    titleEdited: false,
+                    recognizingTitle: false,
                     suggestions: [],
                     showSuggestions: false,
                     submitting: false,
@@ -46,8 +48,10 @@
                         this.submitting = false;
                         this.photoMissing = false;
                         this.photoName = '';
+                        this.title = '';
+                        this.titleEdited = false;
+                        this.recognizingTitle = false;
                         this.errors = { title: null, note: null, photo: null };
-                        this.$nextTick(() => this.$refs.titleInput.focus());
                         window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
                     },
                     cancel() {
@@ -55,31 +59,49 @@
                         window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
                     },
                     goToStep2() {
-                        if (this.title.trim() === '') { this.$refs.titleInput.focus(); return; }
-                        this.showSuggestions = false;
-                        this.step = 2;
-                    },
-                    goToStep3() {
-                        this.step = 3;
-                    },
-                    async submit(event) {
-                        const form = event.target;
-                        const photoInput = form.querySelector('#photo');
-                        if (photoInput && photoInput.files.length === 0) {
-                            this.step = 3;
+                        if (this.$refs.photoInput.files.length === 0) {
                             this.photoMissing = true;
                             return;
                         }
+                        this.photoMissing = false;
+                        this.step = 2;
+                        this.$nextTick(() => this.$refs.titleInput.focus());
+                        this.recognizeTitleFromPhoto();
+                    },
+                    goToStep3() {
+                        if (this.title.trim() === '') { this.$refs.titleInput.focus(); return; }
+                        this.showSuggestions = false;
+                        this.step = 3;
+                    },
+                    // Fires right after the photo step, in parallel with already moving on to
+                    // the title step - never blocks navigation. If OCR finds nothing, or the
+                    // user has already started typing their own title by the time it resolves,
+                    // the field is left exactly as the user sees it.
+                    recognizeTitleFromPhoto() {
+                        const file = this.$refs.photoInput.files[0];
+                        if (!file) return;
+                        this.recognizingTitle = true;
+                        window.recognizeBookTitle(file, '{{ route('book-loans.recognize-title') }}')
+                            .then((data) => {
+                                if (!this.titleEdited && data.title) {
+                                    this.title = data.title;
+                                    this.fetchSuggestions();
+                                }
+                            })
+                            .finally(() => { this.recognizingTitle = false; });
+                    },
+                    async submit(event) {
                         this.submitting = true;
                         this.errors = { title: null, note: null, photo: null };
                         try {
-                            const data = await window.submitAjaxForm(form);
+                            const data = await window.submitAjaxForm(event.target);
                             this.show = false;
                             window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
                             window.showBookLoanSuccess(data.message);
                             window.insertBookLoanCard(data.card_html);
-                            form.reset();
+                            event.target.reset();
                             this.title = '';
+                            this.titleEdited = false;
                             this.photoName = '';
                         } catch (e) {
                             this.submitting = false;
@@ -87,9 +109,9 @@
                                 this.errors.title = e.errors.title ? e.errors.title[0] : null;
                                 this.errors.note = e.errors.note ? e.errors.note[0] : null;
                                 this.errors.photo = e.errors.photo ? e.errors.photo[0] : null;
-                                if (this.errors.title) this.step = 1;
-                                else if (this.errors.note) this.step = 2;
-                                else if (this.errors.photo) this.step = 3;
+                                if (this.errors.photo) this.step = 1;
+                                else if (this.errors.title) this.step = 2;
+                                else if (this.errors.note) this.step = 3;
                             }
                         }
                     },
@@ -101,6 +123,7 @@
                     },
                     selectSuggestion(value) {
                         this.title = value;
+                        this.titleEdited = true;
                         this.showSuggestions = false;
                     },
                 }"
@@ -110,7 +133,7 @@
                         Buch ausleihen
                     </h2>
                     <p class="text-sm text-stone-500 dark:text-stone-400 mb-4">
-                        Titel &amp; Notiz eingeben, dann die Vorderseite des Buches fotografieren.
+                        Vorderseite fotografieren – der Titel wird automatisch erkannt.
                     </p>
                     <button
                         type="button"
@@ -183,7 +206,7 @@
                                 </div>
 
                                 <div class="grid">
-                                <!-- Schritt 1: Titel -->
+                                <!-- Schritt 1: Foto -->
                                 <div
                                     x-show="step === 1"
                                     x-transition:enter="transition ease-out duration-500"
@@ -194,93 +217,8 @@
                                     x-transition:leave-end="opacity-0 -translate-x-6"
                                     class="col-start-1 row-start-1"
                                 >
-                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-6 leading-snug">Wie heißt das Buch?</p>
-                                    <div class="relative">
-                                        <input
-                                            type="text"
-                                            name="title"
-                                            id="title"
-                                            x-ref="titleInput"
-                                            x-model="title"
-                                            x-on:input.debounce.300ms="fetchSuggestions()"
-                                            x-on:focus="fetchSuggestions()"
-                                            x-on:click.outside="showSuggestions = false"
-                                            x-on:keydown.enter.prevent="goToStep2()"
-                                            autocomplete="off"
-                                            placeholder="Titel des Buches…"
-                                            class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition text-center"
-                                        >
-                                        <div
-                                            x-show="showSuggestions"
-                                            style="display: none;"
-                                            class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-xl shadow-warm overflow-hidden z-10 text-left"
-                                        >
-                                            <template x-for="suggestion in suggestions" :key="suggestion">
-                                                <button
-                                                    type="button"
-                                                    x-on:click="selectSuggestion(suggestion)"
-                                                    x-text="suggestion"
-                                                    class="w-full text-left px-4 py-2 text-sm text-stone-700 dark:text-stone-200 hover:bg-brand-50 dark:hover:bg-night-600"
-                                                ></button>
-                                            </template>
-                                        </div>
-                                    </div>
-                                    <p x-show="errors.title" x-text="errors.title" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
-                                    <button type="button" x-on:click="goToStep2()" class="mt-8 inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
-                                        Weiter
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                                    </button>
-                                </div>
-
-                                <!-- Schritt 2: Notiz -->
-                                <div
-                                    x-show="step === 2"
-                                    style="display: none;"
-                                    x-transition:enter="transition ease-out duration-500"
-                                    x-transition:enter-start="opacity-0 translate-x-6"
-                                    x-transition:enter-end="opacity-100 translate-x-0"
-                                    x-transition:leave="transition ease-in duration-300"
-                                    x-transition:leave-start="opacity-100 translate-x-0"
-                                    x-transition:leave-end="opacity-0 -translate-x-6"
-                                    class="col-start-1 row-start-1"
-                                >
-                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Noch eine Notiz?</p>
-                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Optional, z.B. Zustand oder Autor.</p>
-                                    <textarea
-                                        name="note"
-                                        id="note"
-                                        x-ref="note"
-                                        rows="2"
-                                        placeholder="z.B. Zustand, Autor …"
-                                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition resize-none text-center"
-                                    ></textarea>
-                                    <p x-show="errors.note" x-text="errors.note" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
-                                    <div class="flex items-center justify-center gap-2 mt-8">
-                                        <button type="button" x-on:click="step = 1" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                                            Zurück
-                                        </button>
-                                        <button type="button" x-on:click="goToStep3()" class="inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
-                                            Weiter
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Schritt 3: Foto -->
-                                <div
-                                    x-show="step === 3"
-                                    style="display: none;"
-                                    x-transition:enter="transition ease-out duration-500"
-                                    x-transition:enter-start="opacity-0 translate-x-6"
-                                    x-transition:enter-end="opacity-100 translate-x-0"
-                                    x-transition:leave="transition ease-in duration-300"
-                                    x-transition:leave-start="opacity-100 translate-x-0"
-                                    x-transition:leave-end="opacity-0 -translate-x-6"
-                                    class="col-start-1 row-start-1"
-                                >
                                     <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Fotografiere das Cover</p>
-                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Damit der Titel gut erkennbar ist.</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Damit der Titel automatisch erkannt werden kann.</p>
 
                                     <div>
                                         <p class="text-sm text-stone-500 dark:text-stone-400 mb-3" x-text="photoName || 'Keine Datei ausgewählt'"></p>
@@ -305,6 +243,93 @@
                                     <p class="mt-3 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
                                     <p x-show="photoMissing" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400">Bitte wähle ein Foto des Buches aus.</p>
                                     <p x-show="errors.photo" x-text="errors.photo" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
+                                    <button type="button" x-on:click="goToStep2()" class="mt-8 inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
+                                        Weiter
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                    </button>
+                                </div>
+
+                                <!-- Schritt 2: Titel -->
+                                <div
+                                    x-show="step === 2"
+                                    style="display: none;"
+                                    x-transition:enter="transition ease-out duration-500"
+                                    x-transition:enter-start="opacity-0 translate-x-6"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    x-transition:leave="transition ease-in duration-300"
+                                    x-transition:leave-start="opacity-100 translate-x-0"
+                                    x-transition:leave-end="opacity-0 -translate-x-6"
+                                    class="col-start-1 row-start-1"
+                                >
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-6 leading-snug">Wie heißt das Buch?</p>
+                                    <div class="relative">
+                                        <input
+                                            type="text"
+                                            name="title"
+                                            id="title"
+                                            x-ref="titleInput"
+                                            x-model="title"
+                                            x-on:input="titleEdited = true"
+                                            x-on:input.debounce.300ms="fetchSuggestions()"
+                                            x-on:focus="fetchSuggestions()"
+                                            x-on:click.outside="showSuggestions = false"
+                                            x-on:keydown.enter.prevent="goToStep3()"
+                                            autocomplete="off"
+                                            placeholder="Titel des Buches…"
+                                            class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition text-center"
+                                        >
+                                        <div
+                                            x-show="showSuggestions"
+                                            style="display: none;"
+                                            class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-xl shadow-warm overflow-hidden z-10 text-left"
+                                        >
+                                            <template x-for="suggestion in suggestions" :key="suggestion">
+                                                <button
+                                                    type="button"
+                                                    x-on:click="selectSuggestion(suggestion)"
+                                                    x-text="suggestion"
+                                                    class="w-full text-left px-4 py-2 text-sm text-stone-700 dark:text-stone-200 hover:bg-brand-50 dark:hover:bg-night-600"
+                                                ></button>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <p x-show="recognizingTitle" style="display: none;" class="mt-2 text-xs text-stone-400 dark:text-stone-500">Titel wird aus dem Foto erkannt…</p>
+                                    <p x-show="errors.title" x-text="errors.title" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
+                                    <div class="flex items-center justify-center gap-2 mt-8">
+                                        <button type="button" x-on:click="step = 1" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                            Zurück
+                                        </button>
+                                        <button type="button" x-on:click="goToStep3()" class="inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
+                                            Weiter
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Schritt 3: Notiz -->
+                                <div
+                                    x-show="step === 3"
+                                    style="display: none;"
+                                    x-transition:enter="transition ease-out duration-500"
+                                    x-transition:enter-start="opacity-0 translate-x-6"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    x-transition:leave="transition ease-in duration-300"
+                                    x-transition:leave-start="opacity-100 translate-x-0"
+                                    x-transition:leave-end="opacity-0 -translate-x-6"
+                                    class="col-start-1 row-start-1"
+                                >
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Noch eine Notiz?</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Optional, z.B. Zustand oder Autor.</p>
+                                    <textarea
+                                        name="note"
+                                        id="note"
+                                        x-ref="note"
+                                        rows="2"
+                                        placeholder="z.B. Zustand, Autor …"
+                                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition resize-none text-center"
+                                    ></textarea>
+                                    <p x-show="errors.note" x-text="errors.note" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
                                     <div class="flex items-center justify-center gap-2 mt-8">
                                         <button type="button" x-on:click="step = 2" :disabled="submitting" class="inline-flex items-center gap-1 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-full hover:bg-stone-100 dark:hover:bg-night-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
