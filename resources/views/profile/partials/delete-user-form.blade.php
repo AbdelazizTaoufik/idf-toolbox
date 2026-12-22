@@ -46,21 +46,13 @@
                     Abbrechen
                 </x-secondary-button>
 
-                <p id="hold-to-delete-hint" class="sr-only">
-                    5 Sekunden gedrückt halten, um die Löschung zu bestätigen.
-                </p>
-
                 <div
                     x-data="{
                         holding: false,
                         completed: false,
-                        showHint: false,
                         timeoutId: null,
-                        hintTimeoutId: null,
                         start() {
                             if (this.completed) return;
-                            this.showHint = false;
-                            clearTimeout(this.hintTimeoutId);
                             this.holding = true;
                             this.timeoutId = setTimeout(() => {
                                 this.completed = true;
@@ -69,11 +61,6 @@
                         },
                         cancel() {
                             if (this.completed) return;
-                            if (this.holding) {
-                                this.showHint = true;
-                                clearTimeout(this.hintTimeoutId);
-                                this.hintTimeoutId = setTimeout(() => this.showHint = false, 4000);
-                            }
                             clearTimeout(this.timeoutId);
                             this.holding = false;
                         },
@@ -102,18 +89,11 @@
                         <span class="relative">Konto löschen</span>
                     </button>
 
-                    <p
-                        x-show="showHint"
-                        x-transition:enter="transition ease-out duration-200"
-                        x-transition:enter-start="opacity-0"
-                        x-transition:enter-end="opacity-100"
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100"
-                        x-transition:leave-end="opacity-0"
-                        aria-hidden="true"
-                        class="mt-2 max-w-xs text-right text-sm text-red-600 dark:text-red-400"
-                        style="display: none;"
-                    >
+                    {{-- Always visible (issue #53) - previously only appeared
+                         after a user had already pressed and released the
+                         button early, so a first-time user saw no reaction
+                         at all on a normal click. --}}
+                    <p id="hold-to-delete-hint" class="mt-2 max-w-xs text-right text-sm text-stone-500 dark:text-stone-400">
                         Bitte halte den Button 5 Sekunden lang gedrückt, um dein Konto zu löschen.
                     </p>
                 </div>

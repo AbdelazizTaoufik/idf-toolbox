@@ -112,6 +112,24 @@ class ProfileTest extends TestCase
         $this->assertStringContainsString('x-on:click="cancelCrop()"', $html);
     }
 
+    public function test_hold_to_delete_hint_is_always_visible_not_only_after_a_failed_attempt(): void
+    {
+        // Issue #53: the hint explaining the 5-second hold-to-delete gesture
+        // was hidden by default (x-show="showHint", starts false) and only
+        // appeared after a user had already pressed and released the
+        // button early. A first-time user saw no reaction at all.
+        $user = User::factory()->create();
+
+        $html = $this->actingAs($user)->get('/profile')->assertOk()->getContent();
+
+        $this->assertStringContainsString('id="hold-to-delete-hint"', $html);
+        $this->assertStringNotContainsString('x-show="showHint"', $html);
+        $this->assertMatchesRegularExpression(
+            '/<p id="hold-to-delete-hint" class="[^"]*">\s*Bitte halte den Button 5 Sekunden lang gedrückt/',
+            $html
+        );
+    }
+
     public function test_preset_avatar_image_src_binding_avoids_preset_null_requests(): void
     {
         // Issue #51: the hidden preset <img>'s :src was always bound to
