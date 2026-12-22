@@ -149,6 +149,23 @@ class BookLoanTest extends TestCase
         $response->assertSee('Vorderseite (Cover)', false);
     }
 
+    public function test_title_suggestions_dropdown_is_teleported_to_avoid_modal_clipping(): void
+    {
+        // Issue #38: the suggestions dropdown used to live inside the modal
+        // panel's overflow-hidden box and got hard-clipped. It must now be
+        // teleported to <body> and positioned via fixed coordinates taken
+        // from the title input's own rect, with its own scroll as a fallback
+        // for long suggestion lists.
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/buecher');
+
+        $response->assertOk();
+        $html = $response->getContent();
+        $this->assertStringContainsString('positionSuggestions()', $html);
+        $this->assertStringContainsString('class="fixed max-h-48 overflow-y-auto', $html);
+    }
+
     public function test_title_suggestions_requires_authentication()
     {
         $this->get('/buecher/titles?q=Herr')->assertRedirect('/login');

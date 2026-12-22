@@ -29,6 +29,7 @@
                     photoMissing: false,
                     photoName: '',
                     errors: { title: null, note: null, photo: null },
+                    suggestionsRect: { top: 0, left: 0, width: 0 },
                     open() {
                         this.show = true;
                         this.step = 1;
@@ -86,6 +87,14 @@
                         const response = await fetch('{{ route('book-loans.titles') }}?q=' + encodeURIComponent(this.title));
                         this.suggestions = await response.json();
                         this.showSuggestions = this.suggestions.length > 0;
+                        if (this.showSuggestions) this.positionSuggestions();
+                    },
+                    positionSuggestions() {
+                        // Teleported to <body> (see the suggestions dropdown below) so it
+                        // can't be clipped by the modal panel's overflow-hidden - positioned
+                        // in fixed coordinates taken straight from the input's own rect.
+                        const rect = this.$refs.titleInput.getBoundingClientRect();
+                        this.suggestionsRect = { top: rect.bottom + 4, left: rect.left, width: rect.width };
                     },
                     selectSuggestion(value) {
                         this.title = value;
@@ -243,20 +252,31 @@
                                             placeholder="Titel des Buches…"
                                             class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-lg font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition text-center"
                                         >
-                                        <div
-                                            x-show="showSuggestions"
-                                            style="display: none;"
-                                            class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-xl shadow-warm overflow-hidden z-10 text-left"
-                                        >
-                                            <template x-for="suggestion in suggestions" :key="suggestion">
-                                                <button
-                                                    type="button"
-                                                    x-on:click="selectSuggestion(suggestion)"
-                                                    x-text="suggestion"
-                                                    class="w-full text-left px-4 py-2 text-sm text-stone-700 dark:text-stone-200 hover:bg-brand-50 dark:hover:bg-night-600"
-                                                ></button>
-                                            </template>
-                                        </div>
+                                        {{--
+                                            Teleported to body: the modal panel has
+                                            overflow-hidden (for the shared-element morph),
+                                            which hard-clipped this dropdown whenever the
+                                            suggestion list reached its bottom edge (#38).
+                                            Positioned in fixed coordinates computed from the
+                                            input's own rect in positionSuggestions() above.
+                                        --}}
+                                        <template x-teleport="body">
+                                            <div
+                                                x-show="showSuggestions"
+                                                style="display: none;"
+                                                :style="{ top: suggestionsRect.top + 'px', left: suggestionsRect.left + 'px', width: suggestionsRect.width + 'px' }"
+                                                class="fixed max-h-48 overflow-y-auto bg-white dark:bg-night-800 border border-stone-200 dark:border-night-600 rounded-xl shadow-warm z-[60] text-left"
+                                            >
+                                                <template x-for="suggestion in suggestions" :key="suggestion">
+                                                    <button
+                                                        type="button"
+                                                        x-on:click="selectSuggestion(suggestion)"
+                                                        x-text="suggestion"
+                                                        class="w-full text-left px-4 py-2 text-sm text-stone-700 dark:text-stone-200 hover:bg-brand-50 dark:hover:bg-night-600"
+                                                    ></button>
+                                                </template>
+                                            </div>
+                                        </template>
                                     </div>
                                     <p x-show="errors.title" x-text="errors.title" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
                                     <div class="flex items-center justify-center gap-2 mt-8">
