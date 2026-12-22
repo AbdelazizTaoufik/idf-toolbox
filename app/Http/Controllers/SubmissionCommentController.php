@@ -34,9 +34,11 @@ class SubmissionCommentController extends Controller
     public function destroy(Submission $submission, SubmissionComment $comment)
     {
         abort_if($comment->submission_id !== $submission->id, 404);
-        abort_if($comment->user_id === null, 403);
-        abort_unless((int) $comment->user_id === (int) auth()->id(), 403);
 
+        // Reaching this action already requires admin + the submissions
+        // module (see routes/web.php), the same access level that lets an
+        // admin manage every other record in the admin area - comments are
+        // no longer restricted to only the admin who wrote them (issue #54).
         $comment->delete();
 
         return redirect()->route('admin.submission.comments.index', $submission);

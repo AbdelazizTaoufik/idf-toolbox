@@ -50,8 +50,14 @@ class SubmissionCommentTest extends TestCase
         ]);
     }
 
-    public function test_only_author_can_delete_own_comment(): void
+    public function test_any_admin_with_access_can_delete_another_admins_comment(): void
     {
+        // Issue #54: comment deletion used to be restricted to the comment's
+        // own author, unlike every other admin area (Benutzerverwaltung,
+        // Sitzungsgruppen) where any admin with module access manages all
+        // records. Reaching this route already requires admin + submissions
+        // module access (asserted by test_comment_routes_require_submissions_module_access
+        // below), so that's the only authorization that should apply here.
         $admin = $this->adminWithSubmissionsAccess();
         $otherAdmin = $this->adminWithSubmissionsAccess();
         $submission = Submission::create(['title' => 't', 'text' => 'x']);
@@ -59,13 +65,35 @@ class SubmissionCommentTest extends TestCase
 
         $this->actingAs($otherAdmin)
             ->delete(route('admin.submission.comments.destroy', [$submission, $comment]))
-            ->assertForbidden();
-        $this->assertNotNull($comment->fresh());
+            ->assertRedirect();
+        $this->assertNull($comment->fresh());
+    }
+
+    public function test_admin_can_delete_an_orphaned_comment_from_a_deleted_user(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        $author = User::factory()->create();
+        $submission = Submission::create(['title' => 't', 'text' => 'x']);
+        $comment = $submission->comments()->create(['user_id' => $author->id, 'body' => 'x']);
+        $author->delete(); // nullOnDelete leaves the comment with user_id = null
 
         $this->actingAs($admin)
             ->delete(route('admin.submission.comments.destroy', [$submission, $comment]))
             ->assertRedirect();
         $this->assertNull($comment->fresh());
+    }
+
+    public function test_delete_button_is_shown_for_every_comment_not_just_the_viewers_own(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        $otherAdmin = $this->adminWithSubmissionsAccess();
+        $submission = Submission::create(['title' => 't', 'text' => 'x']);
+        $otherComment = $submission->comments()->create(['user_id' => $otherAdmin->id, 'body' => 'Fremder Kommentar']);
+
+        $response = $this->actingAs($admin)->get(route('admin.submission.comments.index', $submission));
+
+        $response->assertOk();
+        $response->assertSee(route('admin.submission.comments.destroy', [$submission, $otherComment]), false);
     }
 
     public function test_comment_routes_require_submissions_module_access(): void
