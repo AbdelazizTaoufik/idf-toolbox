@@ -262,3 +262,33 @@ document.addEventListener('submit', (event) => {
         }
     });
 }, false);
+
+// Toggles a submission's "Markieren" state via AJAX instead of a full page
+// reload - see components/submission-mark-button.blade.php (the
+// data-submission-mark-form this targets) and
+// components/submission-mark-section.blade.php. Both the button and the
+// "Markiert von:" section are swapped in as fresh server-rendered HTML
+// rather than reimplemented in JS, so there's a single source of truth for
+// that markup. Registered after the generic spinner listener above (not
+// opted out via x-on:submit/@submit), so that listener still disables the
+// button and shows a spinner first - this one only takes over once that has
+// already run.
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-submission-mark-form')) return;
+    event.preventDefault();
+
+    window.submitAjaxForm(form).then((data) => {
+        const card = form.closest('[data-submission-id]');
+        const markSection = card?.querySelector('[data-submission-mark-section]');
+        if (markSection) markSection.innerHTML = data.markSectionHtml;
+        form.outerHTML = data.markButtonHtml;
+    }).catch((error) => {
+        console.error('Error:', error);
+        form.querySelectorAll('button, input[type="submit"]').forEach((el) => {
+            el.disabled = false;
+            el.classList.remove('opacity-60', 'cursor-not-allowed');
+            el.querySelector('.js-submit-spinner')?.remove();
+        });
+    });
+});
