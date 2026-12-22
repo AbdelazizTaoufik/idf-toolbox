@@ -512,7 +512,7 @@
                 <h3 class="text-lg font-bold text-stone-900 dark:text-white">
                     Sitzungsgruppe bearbeiten
                 </h3>
-                <button type="button" class="text-stone-400 bg-transparent hover:bg-stone-100 hover:text-stone-900 rounded-full text-sm w-8 h-8 inline-flex justify-center items-center dark:hover:bg-night-800 dark:hover:text-white transition duration-150" x-on:click="$dispatch('close')">
+                <button type="button" class="w-8 h-8 flex items-center justify-center rounded-full bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 text-white transition duration-150" x-on:click="$dispatch('close')">
                     <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                     </svg>
@@ -532,7 +532,7 @@
                         type="text"
                         name="name"
                         id="editName"
-                        class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-base font-medium text-stone-900 dark:text-white py-2 transition"
                         required
                     >
                     <p id="editNameError" class="hidden mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
@@ -546,7 +546,7 @@
                         name="description"
                         id="editDescription"
                         rows="2"
-                        class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-base font-medium text-stone-900 dark:text-white py-2 transition resize-none"
                     ></textarea>
                     <p id="editDescriptionError" class="hidden mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
                 </div>
@@ -558,11 +558,11 @@
                     <select
                         name="weekday"
                         id="editWeekday"
-                        class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-base font-medium text-stone-900 dark:text-white py-2 transition"
                     >
-                        <option value="">-- Nicht festgelegt --</option>
+                        <option value="" class="bg-white dark:bg-night-800 text-stone-900 dark:text-white">-- Nicht festgelegt --</option>
                         @foreach($weekdays as $key => $label)
-                            <option value="{{ $key }}">{{ $label }}</option>
+                            <option value="{{ $key }}" class="bg-white dark:bg-night-800 text-stone-900 dark:text-white">{{ $label }}</option>
                         @endforeach
                     </select>
                     <p id="editWeekdayError" class="hidden mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
@@ -580,7 +580,7 @@
                         inputmode="numeric"
                         maxlength="5"
                         placeholder="HH:MM"
-                        class="w-full px-4 py-2 border border-stone-200 dark:border-night-600 rounded-xl bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+                        class="w-full bg-transparent border-0 border-b-2 border-stone-300 dark:border-night-600 focus:border-brand-500 dark:focus:border-wine-400 focus:ring-0 text-base font-medium text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 py-2 transition"
                     >
                     <p id="editTimeError" class="hidden mt-1 text-sm text-brand-600 dark:text-wine-400"></p>
                 </div>

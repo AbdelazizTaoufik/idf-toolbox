@@ -143,6 +143,25 @@ class AnimationMarkupTest extends TestCase
         $response->assertDontSee('data-modal-target="editModal"', false);
     }
 
+    public function test_meeting_group_edit_modal_shares_the_create_wizards_input_and_close_button_style(): void
+    {
+        // Issue #42: the edit form used boxed, bordered inputs and a plain
+        // gray close button, while the create wizard right next to it used
+        // underline inputs and a circular brand-colored close button -
+        // two different UI languages for the exact same fields.
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $admin->adminModules()->attach(\App\Models\AdminModule::where('key', \App\Models\AdminModule::MEETING_GROUPS)->firstOrFail());
+
+        $response = $this->actingAs($admin)->get('/admin/meeting-groups');
+
+        $response->assertOk();
+        $html = $response->getContent();
+
+        $this->assertStringContainsString('id="editName"', $html);
+        $this->assertStringContainsString('border-0 border-b-2 border-stone-300', $html);
+        $this->assertStringNotContainsString('bg-stone-50 dark:bg-night-800 text-stone-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500', $html);
+    }
+
     public function test_edit_buttons_carry_each_rows_own_data(): void
     {
         $admin = \App\Models\User::factory()->create(['is_admin' => true]);
