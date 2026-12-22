@@ -19,10 +19,14 @@
             @if (is_array($element))
                 @foreach ($element as $page => $url)
                     @if ($page == $paginator->currentPage())
-                        <span class="px-3 py-1 text-white bg-brand-800 rounded-2xl">{{ $page }}</span>
+                        {{-- The active page must be the most prominent element, not
+                             the links away from it (issue #60) - full brand color
+                             plus a ring, with an explicit dark: variant so it isn't
+                             nearly invisible against the dark background. --}}
+                        <span class="px-3 py-1 text-white font-bold bg-brand-500 dark:bg-wine-500 rounded-2xl ring-2 ring-brand-300 dark:ring-wine-300 ring-offset-2 dark:ring-offset-night-900" aria-current="page">{{ $page }}</span>
                     @else
                         <a href="{{ $url }}"
-                           class="px-3 py-1 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 rounded-2xl transition duration-300">
+                           class="px-3 py-1 text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-night-800 hover:bg-stone-200 dark:hover:bg-night-700 rounded-2xl transition duration-300">
                             {{ $page }}
                         </a>
                     @endif
