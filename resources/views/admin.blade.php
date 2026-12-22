@@ -18,7 +18,25 @@
             </h1>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full max-w-4xl">
+        @php
+            // md:grid-cols-3 left an orphaned, left-aligned last card whenever
+            // all 4 modules were unlocked - size the grid to the actual
+            // (variable, permission-dependent) module count instead.
+            $visibleModuleCount = collect([
+                \App\Models\AdminModule::USERS,
+                \App\Models\AdminModule::SUBMISSIONS,
+                \App\Models\AdminModule::MEETING_GROUPS,
+                \App\Models\AdminModule::BOOK_LOANS,
+            ])->filter(fn ($module) => $user->hasModuleAccess($module))->count();
+
+            $mdGridCols = match ($visibleModuleCount) {
+                1 => 'md:grid-cols-1',
+                2 => 'md:grid-cols-2',
+                4 => 'md:grid-cols-4',
+                default => 'md:grid-cols-3',
+            };
+        @endphp
+        <div class="grid grid-cols-1 {{ $mdGridCols }} gap-4 sm:gap-6 w-full max-w-4xl">
             @if($user->hasModuleAccess(\App\Models\AdminModule::USERS))
                 <x-admin-card
                     url="{{ route('admin.users.index') }}"

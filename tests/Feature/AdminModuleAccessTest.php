@@ -42,6 +42,41 @@ class AdminModuleAccessTest extends TestCase
         $this->actingAs($admin)->get('/admin/meeting-groups')->assertForbidden();
     }
 
+    public function test_admin_hub_grid_sizes_columns_to_the_unlocked_module_count()
+    {
+        // Issue #40: md:grid-cols-3 left an orphaned, left-aligned last card
+        // whenever all 4 modules were unlocked for an admin.
+        $admin = User::factory()->create(['is_admin' => true]);
+        $admin->adminModules()->attach(AdminModule::whereIn('key', [
+            AdminModule::USERS,
+            AdminModule::SUBMISSIONS,
+            AdminModule::MEETING_GROUPS,
+            AdminModule::BOOK_LOANS,
+        ])->get());
+
+        $response = $this->actingAs($admin)->get('/admin');
+
+        $response->assertOk();
+        $response->assertSee('md:grid-cols-4', false);
+        $response->assertDontSee('md:grid-cols-3', false);
+    }
+
+    public function test_admin_hub_grid_uses_three_columns_for_three_modules()
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $admin->adminModules()->attach(AdminModule::whereIn('key', [
+            AdminModule::USERS,
+            AdminModule::SUBMISSIONS,
+            AdminModule::MEETING_GROUPS,
+        ])->get());
+
+        $response = $this->actingAs($admin)->get('/admin');
+
+        $response->assertOk();
+        $response->assertSee('md:grid-cols-3', false);
+        $response->assertDontSee('md:grid-cols-4', false);
+    }
+
     public function test_admin_home_has_a_back_to_start_page_link()
     {
         $admin = User::factory()->create(['is_admin' => true]);
