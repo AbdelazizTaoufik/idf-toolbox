@@ -33,6 +33,22 @@ class WelcomePageBookLoanBadgeTest extends TestCase
         $this->assertMatchesRegularExpression('/bg-red-600[^>]*>\s*2\s*</', $response->getContent());
     }
 
+    public function test_badge_uses_a_smaller_offset_on_mobile_to_avoid_viewport_clipping()
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        BookLoan::create([
+            'user_id' => $user->id,
+            'title' => 'Buch eins',
+            'loan_photo_path' => 'book-loans/a.jpg',
+            'loaned_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertOk();
+        $response->assertSee('-top-1.5 -right-1.5 sm:-top-2 sm:-right-2', false);
+    }
+
     public function test_does_not_show_a_badge_when_the_user_has_no_open_loans()
     {
         $user = User::factory()->create(['email_verified_at' => now()]);

@@ -87,7 +87,10 @@
                    class="animate-liquid-in animate-float group relative bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] p-5 sm:p-7 shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 hover:shadow-warm-lg dark:hover:bg-white/15 hover:-translate-y-1 active:scale-[0.98] transition duration-300"
                    style="--stagger-delay: 5; --float-delay: 1.2;">
                     @if($openBookLoansCount > 0)
-                        <span class="absolute -top-2 -right-2 min-w-[1.5rem] h-6 px-1.5 flex items-center justify-center rounded-full bg-red-600 text-white text-xs font-bold ring-2 ring-white dark:ring-night-950">
+                        {{-- Smaller offset on mobile keeps the badge inside the
+                             card's own bounds instead of bleeding into the
+                             clipped edge of the overflow-hidden section. --}}
+                        <span class="absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 min-w-[1.5rem] h-6 px-1.5 flex items-center justify-center rounded-full bg-red-600 text-white text-xs font-bold ring-2 ring-white dark:ring-night-950">
                             {{ $openBookLoansCount }}
                         </span>
                     @endif
