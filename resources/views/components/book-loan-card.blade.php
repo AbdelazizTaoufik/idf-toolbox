@@ -32,7 +32,7 @@
                 const data = await window.submitAjaxForm(event.target);
                 this.show = false;
                 window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
-                window.showBookLoanSuccess(data.message);
+                window.showToast(data.message);
                 window.removeBookLoanCard(this.$el);
             } catch (e) {
                 this.submitting = false;
@@ -67,7 +67,7 @@
             @if($loan->note)
                 <p class="text-sm text-stone-600 dark:text-stone-400">{{ $loan->note }}</p>
             @endif
-            <p class="text-xs text-stone-400 dark:text-stone-500 mt-1">
+            <p class="text-xs text-stone-400 dark:text-stone-400 mt-1">
                 Ausgeliehen am {{ $loan->loaned_at->format('d.m.Y H:i') }} Uhr
             </p>
 
@@ -132,7 +132,7 @@
                 @csrf
 
                 <div class="p-6 pb-6 text-center">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-5">Buch zurückgeben</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-400 mb-5">Buch zurückgeben</p>
 
                     <!-- Fortschritt: 2 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
                     <div class="flex items-center justify-center gap-2 mb-8">
@@ -166,7 +166,7 @@
                         @if($loan->note)
                             <p class="text-sm text-stone-600 dark:text-stone-400">{{ $loan->note }}</p>
                         @endif
-                        <p class="text-xs text-stone-400 dark:text-stone-500 mt-2">
+                        <p class="text-xs text-stone-400 dark:text-stone-400 mt-2">
                             Ausgeliehen am {{ $loan->loaned_at->format('d.m.Y H:i') }} Uhr
                         </p>
 
@@ -189,7 +189,7 @@
                         class="col-start-1 row-start-1"
                     >
                         <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Fotografiere es<br>zurück im Regal</p>
-                        <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Zur Bestätigung der Rückgabe.</p>
+                        <p class="text-sm text-stone-400 dark:text-stone-400 mb-6">Zur Bestätigung der Rückgabe.</p>
 
                         <p class="text-sm text-stone-500 dark:text-stone-400 mb-3" x-text="returnPhotoName || 'Keine Datei ausgewählt'"></p>
                         <button
@@ -209,7 +209,7 @@
                             class="sr-only"
                             required
                         >
-                        <p class="mt-3 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
+                        <p class="mt-3 text-xs text-stone-400 dark:text-stone-400">Große Fotos werden automatisch komprimiert.</p>
                         <p x-show="errors.return_photo" x-text="errors.return_photo" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
 
                         <div class="flex items-center justify-center gap-2 mt-8">

@@ -6,6 +6,7 @@ import 'flowbite';
 
 import { initProfileModalMorph, animateModalMorphOpen, animateModalMorphClose } from './profile-modal-morph';
 import { initHeroTextReveal } from './hero-text-reveal';
+import { initAvatarCropper } from './avatar-cropper';
 
 window.Alpine = Alpine;
 // Exposed for inline Alpine expressions (x-data methods) that want the same
@@ -17,6 +18,7 @@ window.animateModalMorphClose = animateModalMorphClose;
 Alpine.start();
 initProfileModalMorph();
 initHeroTextReveal();
+initAvatarCropper();
 
 const SPINNER_SVG_MARKUP = '<svg class="js-submit-spinner inline-block w-4 h-4 mr-2 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>';
 
@@ -116,16 +118,10 @@ window.submitAjaxForm = async function (form) {
     return data;
 };
 
-// Shows the green success banner at the top of the Bücher-Ausleihe page
-// without a page reload - see the x-on:book-loan-success.window listener in
-// book-loans-index.blade.php.
-window.showBookLoanSuccess = function (message) {
-    window.dispatchEvent(new CustomEvent('book-loan-success', { detail: { message } }));
-};
-
 // Shows the global <x-toast/> (mounted once in layout.blade.php) without a
 // page reload - see components/modals/delete-item.blade.php for the first
-// caller.
+// caller, and book-loans-index.blade.php/book-loan-card.blade.php for the
+// loan/return success messages.
 window.showToast = function (message) {
     window.dispatchEvent(new CustomEvent('toast:show', { detail: { message } }));
 };
