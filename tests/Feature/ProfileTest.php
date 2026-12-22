@@ -97,4 +97,18 @@ class ProfileTest extends TestCase
         $this->assertStringContainsString('<template x-teleport="body">', $html);
         $this->assertStringContainsString('aria-label="Schließen"', $html);
     }
+
+    public function test_avatar_picker_includes_a_mandatory_crop_dialog(): void
+    {
+        // Issue #34: picking a new avatar file must never upload the raw
+        // original straight away - a crop dialog (1:1, client-compressed via
+        // canvas) always gates the file before it reaches the preview/input.
+        $user = User::factory()->create();
+
+        $html = $this->actingAs($user)->get('/profile')->assertOk()->getContent();
+
+        $this->assertStringContainsString('x-ref="cropperImage"', $html);
+        $this->assertStringContainsString('x-on:click="confirmCrop()"', $html);
+        $this->assertStringContainsString('x-on:click="cancelCrop()"', $html);
+    }
 }

@@ -20,6 +20,7 @@
         "vite": "^7.1.10"
     },
     "dependencies": {
+        "cropperjs": "^1.7.0",
         "motion": "^15.0.3"
     }
 }

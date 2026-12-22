@@ -18,6 +18,7 @@
                 selectedPreset: @js($user->avatar_preset),
                 removeAvatar: false,
                 zoomed: false,
+                cropping: false,
                 avatarUrl: @js($user->avatar_url),
                 presetUrl(id) { return '{{ asset('images/avatars') }}/preset-' + id + '.svg'; },
                 currentImage() {
@@ -33,9 +34,32 @@
                 },
                 pickFile(event) {
                     const file = event.target.files[0];
-                    this.preview = file ? URL.createObjectURL(file) : null;
+                    if (!file) return;
+                    // Every picked file is routed through the crop dialog first (see
+                    // the x-teleport block below) - the preview/file input are only
+                    // ever updated from confirmCrop(), never directly from here.
+                    this.cropping = true;
+                    this.$nextTick(() => window.AvatarCropper.open(this.$refs.cropperImage, file));
+                },
+                async confirmCrop() {
+                    const blob = await window.AvatarCropper.getCroppedBlob();
+                    window.AvatarCropper.close();
+                    this.cropping = false;
+                    if (!blob) return;
+
+                    const file = new File([blob], 'avatar.jpg', { type: 'image/jpeg' });
+                    const transfer = new DataTransfer();
+                    transfer.items.add(file);
+                    this.$refs.avatarFileInput.files = transfer.files;
+
+                    this.preview = URL.createObjectURL(blob);
                     this.selectedPreset = null;
                     this.removeAvatar = false;
+                },
+                cancelCrop() {
+                    window.AvatarCropper.close();
+                    this.cropping = false;
+                    this.$refs.avatarFileInput.value = '';
                 },
             }" class="space-y-4">
             <input type="hidden" name="avatar_preset" :value="selectedPreset">
@@ -86,6 +110,47 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                         <img :src="currentImage()" alt="Profilbild (groß)" class="max-w-full max-h-full rounded-xl">
+                    </div>
+                </template>
+
+                <!--
+                    Mandatory crop dialog (issue #34) - gates every picked avatar
+                    file before it reaches the preview/form input. Deliberately a
+                    dedicated full-screen overlay rather than the shared modal
+                    component (components/modal.blade.php): that component is
+                    closable/dismissable by design, while this dialog always runs
+                    to a Confirm/Cancel decision for whatever file was just picked.
+                    Teleported to body for the same containing-block reason as the
+                    zoom overlay above.
+                -->
+                <template x-teleport="body">
+                    <div
+                        x-show="cropping"
+                        style="display: none;"
+                        class="fixed inset-0 z-[70] bg-black/90 flex flex-col items-center justify-center p-4"
+                        x-transition:enter="ease-out duration-200"
+                        x-transition:enter-start="opacity-0"
+                        x-transition:enter-end="opacity-100"
+                        x-transition:leave="ease-in duration-150"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                    >
+                        <div class="w-full max-w-md">
+                            <p class="mb-3 text-center text-sm font-medium text-stone-200">Bildausschnitt wählen</p>
+                            <div class="aspect-square w-full overflow-hidden rounded-xl bg-night-900">
+                                <img x-ref="cropperImage" class="block max-w-full" alt="Bildausschnitt wählen">
+                            </div>
+                            <div class="mt-4 flex items-center justify-end gap-3">
+                                <button type="button" x-on:click="cancelCrop()"
+                                        class="px-4 py-2 rounded-full text-sm font-medium text-stone-200 hover:bg-white/10 transition">
+                                    Abbrechen
+                                </button>
+                                <button type="button" x-on:click="confirmCrop()"
+                                        class="px-4 py-2 rounded-full text-sm font-medium bg-brand-600 hover:bg-brand-500 text-white transition">
+                                    Übernehmen
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </template>
 
