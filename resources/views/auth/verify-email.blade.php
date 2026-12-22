@@ -34,7 +34,7 @@
 
                 <div class="text-center">
                     <p class="text-xs text-stone-500 dark:text-stone-400">
-                        Sie können sich jederzeit abmelden, indem Sie den Logout-Button in der Navigation verwenden.
+                        Sie können sich jederzeit abmelden, indem Sie oben rechts auf Ihr Profil und anschließend auf "Abmelden" klicken.
                     </p>
                 </div>
             </section>

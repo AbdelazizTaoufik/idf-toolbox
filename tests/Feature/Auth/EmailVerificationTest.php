@@ -25,6 +25,21 @@ class EmailVerificationTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_verify_email_notice_describes_how_to_actually_reach_logout(): void
+    {
+        // Issue #56: the hint said "den Logout-Button in der Navigation",
+        // but the logout button lives inside the profile-edit modal, not
+        // directly visible in the navbar - users taking it literally
+        // couldn't find a button.
+        $user = User::factory()->create(['email_verified_at' => null]);
+
+        $response = $this->actingAs($user)->get('/verify-email');
+
+        $response->assertOk();
+        $response->assertDontSee('Logout-Button in der Navigation');
+        $response->assertSee('auf Ihr Profil und anschließend auf "Abmelden"', false);
+    }
+
     public function test_email_can_be_verified(): void
     {
         $user = User::factory()->create([
