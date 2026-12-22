@@ -112,6 +112,18 @@ class ProfileTest extends TestCase
         $this->assertStringContainsString('x-on:click="cancelCrop()"', $html);
     }
 
+    public function test_profile_modal_logout_button_is_labeled_in_german(): void
+    {
+        // Issue #45: the only way to log out was labeled "Logout", an
+        // English leftover in an otherwise consistently German app.
+        $user = User::factory()->create();
+
+        $html = $this->actingAs($user)->get('/profile')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Abmelden', $html);
+        $this->assertStringNotContainsString('>Logout<', $html);
+    }
+
     public function test_crop_dialog_confirm_button_follows_the_green_primary_action_convention(): void
     {
         // Issue #37: "Übernehmen" is a confirming, non-destructive action and
