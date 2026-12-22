@@ -55,21 +55,39 @@
                     </div>
                 </button>
 
-                <!-- Profilbild vergrößert - nur für eigene Bilder/Standard-Profilbilder, nicht für "kein Profilbild" -->
-                <div
-                    x-show="zoomed"
-                    x-on:click="zoomed = false"
-                    style="display: none;"
-                    class="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4"
-                    x-transition:enter="ease-out duration-300"
-                    x-transition:enter-start="opacity-0"
-                    x-transition:enter-end="opacity-100"
-                    x-transition:leave="ease-in duration-200"
-                    x-transition:leave-start="opacity-100"
-                    x-transition:leave-end="opacity-0"
-                >
-                    <img :src="currentImage()" alt="Profilbild (groß)" class="max-w-full max-h-full rounded-xl">
-                </div>
+                <!--
+                    Profilbild vergrößert - nur für eigene Bilder/Standard-Profilbilder, nicht für "kein Profilbild".
+                    Teleported to the body element: this lives inside the shared modal component's panel (see
+                    components/modal.blade.php), which carries Tailwind's `transform` utility for the shared-element
+                    morph - even with no translate/scale/rotate actually applied, that alone makes the panel a
+                    containing block for `position: fixed` descendants (same gotcha documented in
+                    docs/design-system.md), so this overlay's `fixed inset-0` would only cover the modal panel's box
+                    instead of the full viewport without x-teleport.
+                -->
+                <template x-teleport="body">
+                    <div
+                        x-show="zoomed"
+                        x-on:click="zoomed = false"
+                        style="display: none;"
+                        class="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4"
+                        x-transition:enter="ease-out duration-300"
+                        x-transition:enter-start="opacity-0"
+                        x-transition:enter-end="opacity-100"
+                        x-transition:leave="ease-in duration-200"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                    >
+                        <button
+                            type="button"
+                            x-on:click.stop="zoomed = false"
+                            aria-label="Schließen"
+                            class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                        <img :src="currentImage()" alt="Profilbild (groß)" class="max-w-full max-h-full rounded-xl">
+                    </div>
+                </template>
 
                 <div class="space-y-2">
                     <div class="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">

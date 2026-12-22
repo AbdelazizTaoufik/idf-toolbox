@@ -78,4 +78,23 @@ class ProfileTest extends TestCase
 
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_avatar_zoom_overlay_is_teleported_and_has_a_close_button(): void
+    {
+        // Regression test: the navbar's profile-edit modal (<x-modal
+        // transition-id="profile-card">) gives its panel Tailwind's
+        // `transform` utility for the shared-element morph - even with no
+        // translate/scale/rotate actually applied, that alone makes the
+        // panel a containing block for `position: fixed` descendants, so
+        // the avatar zoom-in's `fixed inset-0` dark backdrop only covered
+        // the modal panel's box instead of the full viewport without
+        // x-teleport (see docs/design-system.md). It also had no explicit
+        // close button, relying on click-anywhere-to-dismiss alone.
+        $user = User::factory()->create();
+
+        $html = $this->actingAs($user)->get('/profile')->assertOk()->getContent();
+
+        $this->assertStringContainsString('<template x-teleport="body">', $html);
+        $this->assertStringContainsString('aria-label="Schließen"', $html);
+    }
 }
