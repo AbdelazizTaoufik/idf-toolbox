@@ -9,8 +9,6 @@
             </a>
         </div>
 
-        <x-admin-tabs />
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
             <!-- Neue Sitzungsgruppe: Einstieg + 2-Schritt-Modal -->
             <div class="lg:col-span-1"
