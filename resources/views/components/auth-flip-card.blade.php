@@ -149,9 +149,11 @@
                                         name="password"
                                         required autocomplete="new-password" />
                         <x-input-error :messages="$errors->get('password')" class="mt-2" />
-                        <p class="mt-2 text-xs text-stone-400 dark:text-white/50">
-                            Mindestens 8 Zeichen, ein Großbuchstabe und eine Zahl erforderlich
-                        </p>
+                        @unless($errors->has('password'))
+                            <p class="mt-2 text-xs text-stone-400 dark:text-white/50">
+                                Mindestens 8 Zeichen, ein Großbuchstabe und eine Zahl erforderlich
+                            </p>
+                        @endunless
                     </div>
 
                     <div>

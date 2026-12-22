@@ -24,11 +24,16 @@ class StoreRegistrationRequest extends FormRequest
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => [
                 'required',
-                'confirmed',
                 'min:8',
                 'regex:/[A-Z]/',  // At least one uppercase
                 'regex:/[0-9]/',  // At least one number
             ],
+            // 'confirmed' attaches its mismatch error to the base 'password'
+            // field, not 'password_confirmation' - users then suspect a
+            // typo in the wrong field (issue #55). 'same:password' on the
+            // confirmation field itself attaches the error where the user
+            // is actually looking.
+            'password_confirmation' => ['required', 'same:password'],
         ];
     }
 
