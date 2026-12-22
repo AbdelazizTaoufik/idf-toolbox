@@ -236,6 +236,23 @@ class AnimationMarkupTest extends TestCase
         $this->assertStringContainsString('window.showToast', $html);
     }
 
+    public function test_remove_submission_card_ignores_bubbled_transitionend_from_descendants(): void
+    {
+        // Regression test: the submission card contains the delete-confirmation
+        // modal (.modal-fade), which Flowbite closes by adding its own `hidden`
+        // class synchronously on click - starting a 200ms opacity/visibility
+        // transition on that descendant, independently of and before this
+        // helper's own 300ms collapse transition. transitionend bubbles, so an
+        // unfiltered `{ once: true }` listener on the card could be consumed by
+        // the modal's bubbled event instead of the card's own, cutting the
+        // collapse short whenever fetch() resolved faster than those 200ms -
+        // intermittent by construction. The listener must check the event's
+        // target before reacting.
+        $js = file_get_contents(resource_path('js/app.js'));
+
+        $this->assertStringContainsString('if (event.target !== card) return;', $js);
+    }
+
     public function test_remove_submission_card_helper_exists_and_is_reduced_motion_aware(): void
     {
         $js = file_get_contents(resource_path('js/app.js'));

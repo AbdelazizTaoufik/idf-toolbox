@@ -215,7 +215,25 @@ window.removeSubmissionCard = function (descendantEl) {
     card.style.marginBottom = '0px';
     card.style.opacity = '0';
 
-    card.addEventListener('transitionend', finish, { once: true });
+    // Not { once: true } on its own: transitionend bubbles, and this card
+    // contains the delete-confirmation modal (.modal-fade), which Flowbite
+    // closes by synchronously adding its own `hidden` class the instant the
+    // button is clicked - well before this fetch resolves. That starts the
+    // modal's own 200ms opacity/visibility transition (app.css's .modal-fade
+    // rule), independently of the 300ms collapse started above. If this
+    // listener reacted to any transitionend reaching `card`, a fetch that
+    // resolves faster than those 200ms would let the *modal's* bubbled
+    // transitionend reach this listener first, consuming it and calling
+    // finish() before the collapse had time to actually play - the bug this
+    // comment is pinning down. Only an event whose target is the card itself
+    // (its own collapsing height/margin/opacity, not a descendant's) may
+    // trigger removal.
+    const onTransitionEnd = (event) => {
+        if (event.target !== card) return;
+        card.removeEventListener('transitionend', onTransitionEnd);
+        finish();
+    };
+    card.addEventListener('transitionend', onTransitionEnd);
     setTimeout(finish, 350);
 };
 
