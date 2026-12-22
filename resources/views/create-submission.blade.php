@@ -71,7 +71,7 @@
                 x-on:submit="handleSubmit($event)"
             >
                 @csrf
-                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 text-center mb-5">Kummerkasten</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-400 text-center mb-5">Kummerkasten</p>
 
                 <!-- Fortschritt: 3 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
                 <div class="flex items-center justify-center gap-2 mb-8">

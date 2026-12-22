@@ -161,7 +161,7 @@
                             @csrf
 
                             <div class="p-6 pb-6 text-center">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-5">Buch ausleihen</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-400 mb-5">Buch ausleihen</p>
 
                                 <!-- Fortschritt: 3 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
                                 <div class="flex items-center justify-center gap-2 mb-8">
@@ -183,7 +183,7 @@
                                     class="col-start-1 row-start-1"
                                 >
                                     <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Fotografiere das Cover</p>
-                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Damit der Titel gut erkennbar ist.</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-400 mb-6">Damit der Titel gut erkennbar ist.</p>
 
                                     <div>
                                         <p class="text-sm text-stone-500 dark:text-stone-400 mb-3" x-text="photoName || 'Keine Datei ausgewählt'"></p>
@@ -205,7 +205,7 @@
                                             class="sr-only"
                                         >
                                     </div>
-                                    <p class="mt-3 text-xs text-stone-400 dark:text-stone-500">Große Fotos werden automatisch komprimiert.</p>
+                                    <p class="mt-3 text-xs text-stone-400 dark:text-stone-400">Große Fotos werden automatisch komprimiert.</p>
                                     <p x-show="photoMissing" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400">Bitte wähle ein Foto des Buches aus.</p>
                                     <p x-show="errors.photo" x-text="errors.photo" style="display: none;" class="mt-2 text-sm text-brand-600 dark:text-wine-400"></p>
                                     <button type="button" x-on:click="goToStep2()" class="mt-8 inline-flex items-center justify-center gap-2 text-white bg-brand-500 dark:bg-wine-500 hover:bg-brand-600 dark:hover:bg-wine-600 font-semibold rounded-full text-sm px-6 py-2.5 transition shadow-warm hover:shadow-warm-lg">
@@ -284,7 +284,7 @@
                                     class="col-start-1 row-start-1"
                                 >
                                     <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Noch eine Notiz?</p>
-                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Optional, z.B. Zustand oder Autor.</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-400 mb-6">Optional, z.B. Zustand oder Autor.</p>
                                     <textarea
                                         name="note"
                                         id="note"

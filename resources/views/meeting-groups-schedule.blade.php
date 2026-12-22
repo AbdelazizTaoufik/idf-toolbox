@@ -35,7 +35,7 @@
                                 @endif
                             </div>
                         @empty
-                            <p class="text-sm text-stone-400 dark:text-stone-500 text-center italic my-auto">Keine Termine</p>
+                            <p class="text-sm text-stone-400 dark:text-stone-400 text-center italic my-auto">Keine Termine</p>
                         @endforelse
                     </div>
                 </div>
