@@ -203,6 +203,18 @@ class AnimationMarkupTest extends TestCase
         $response->assertSee(':aria-expanded', false);
     }
 
+    public function test_hamburger_button_label_is_german_and_toggles_with_menu_state(): void
+    {
+        // Issue #58: the sr-only label was a static English "Open main menu"
+        // that never updated after the menu opened, even though
+        // aria-expanded was already wired correctly.
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee("x-text=\"mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'\"", false);
+        $response->assertDontSee('Open main menu');
+    }
+
     public function test_logout_form_is_not_nested_inside_profile_update_form(): void
     {
         // Regression test for a bug where the Logout <form> was nested inside

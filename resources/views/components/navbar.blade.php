@@ -95,7 +95,7 @@
                     :aria-expanded="mobileMenuOpen.toString()"
                     class="md:hidden inline-flex items-center justify-center p-2 rounded-full text-stone-700 dark:text-white hover:bg-stone-900/5 dark:hover:bg-white/10 focus:outline-none transition"
                     aria-controls="mobile-menu">
-                <span class="sr-only">Open main menu</span>
+                <span class="sr-only" x-text="mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'">Menü öffnen</span>
                 <!-- Hamburger/X icon: 3 bars that morph into an X -->
                 <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                      viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
