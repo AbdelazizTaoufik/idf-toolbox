@@ -19,6 +19,36 @@ class PasswordResetTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_forgot_password_page_uses_the_same_hero_band_as_login_and_register(): void
+    {
+        // Issue #44: /forgot-password and /reset-password/{token} had no
+        // hero band at all, unlike /login and /register which are part of
+        // the same auth page family - looked like two different development
+        // stages of the same flow.
+        $response = $this->get('/forgot-password');
+
+        $response->assertOk();
+        $response->assertSee('bg-red-500 rounded-b-[72px] sm:rounded-br-[170px] sm:rounded-bl-[56px]', false);
+    }
+
+    public function test_reset_password_page_uses_the_same_hero_band_as_login_and_register(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        $this->post('/forgot-password', ['email' => $user->email]);
+
+        Notification::assertSentTo($user, ResetPassword::class, function ($notification) {
+            $response = $this->get('/reset-password/'.$notification->token);
+
+            $response->assertOk();
+            $response->assertSee('bg-red-500 rounded-b-[72px] sm:rounded-br-[170px] sm:rounded-bl-[56px]', false);
+
+            return true;
+        });
+    }
+
     public function test_reset_password_link_can_be_requested(): void
     {
         Notification::fake();
