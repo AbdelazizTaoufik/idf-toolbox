@@ -226,4 +226,23 @@ class AnimationMarkupTest extends TestCase
         $this->assertStringContainsString('.animate-card-toss', $guardBlock);
         $this->assertStringContainsString('.animate-confirm-drop', $guardBlock);
     }
+
+    public function test_delete_item_modal_no_longer_reloads_the_page(): void
+    {
+        $html = view('components.modals.delete-item', ['id' => 1])->render();
+
+        $this->assertStringNotContainsString('location.reload()', $html);
+        $this->assertStringContainsString('window.removeSubmissionCard', $html);
+        $this->assertStringContainsString('window.showToast', $html);
+    }
+
+    public function test_remove_submission_card_helper_exists_and_is_reduced_motion_aware(): void
+    {
+        $js = file_get_contents(resource_path('js/app.js'));
+
+        $this->assertStringContainsString('window.removeSubmissionCard = function', $js);
+        $this->assertStringContainsString('data-submission-id', $js);
+        $this->assertStringContainsString('data-submission-empty', $js);
+        $this->assertStringContainsString('prefers-reduced-motion', $js);
+    }
 }

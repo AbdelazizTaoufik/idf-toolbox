@@ -55,5 +55,6 @@
         @endunless
 
         <x-confirm-dialog/>
+        <x-toast/>
     </body>
 </html>

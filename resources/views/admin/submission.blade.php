@@ -69,13 +69,6 @@
 
 
     <div class="max-w-screen-lg mx-auto px-4">
-        @if(session('success'))
-            <div class="mb-6 p-4 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-100 rounded-2xl flex items-center gap-2">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                {{ session('success') }}
-            </div>
-        @endif
-
         <!-- Filter-Pillen -->
         <div class="flex flex-wrap gap-2 mb-6">
             @php
@@ -99,16 +92,17 @@
             </a>
         </div>
 
-        <div class="space-y-4">
-            @forelse($submissions as $submission)
-                <div class="animate-fade-slide-in" style="--stagger-delay: {{ min($loop->index, 10) }}">
-                    <x-submission-card :submission="$submission" :last-viewed="$lastViewedMap[$submission->id] ?? null" />
-                </div>
-            @empty
-                <div class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-6 sm:p-8 text-center text-stone-500 dark:text-stone-400">
-                    Keine Beiträge gefunden.
-                </div>
-            @endforelse
+        <div class="space-y-4" data-submission-list>
+            @foreach($submissions as $submission)
+                <x-submission-card :submission="$submission" :last-viewed="$lastViewedMap[$submission->id] ?? null" :index="$loop->index" />
+            @endforeach
+            <div
+                class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-6 sm:p-8 text-center text-stone-500 dark:text-stone-400"
+                data-submission-empty
+                style="display: {{ $submissions->isEmpty() ? 'block' : 'none' }};"
+            >
+                Keine Beiträge gefunden.
+            </div>
         </div>
 
         <!-- Pagination -->

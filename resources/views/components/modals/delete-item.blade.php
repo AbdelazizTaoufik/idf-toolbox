@@ -55,14 +55,17 @@
             }
         }).then(response => {
             if (response.ok) {
-            	location.reload();
-        } else if (response.status === 404) {
-            alert("Dieser Beitrag wurde bereits entfernt.");
-            location.reload();
-        } else {
-            alert("Fehler beim Löschen!");
-            location.reload();
-        }
+                window.removeSubmissionCard(submitButton);
+                window.showToast("Der Beitrag wurde erfolgreich gelöscht.");
+            } else if (response.status === 404) {
+                alert("Dieser Beitrag wurde bereits entfernt.");
+                submitButton.disabled = false;
+                submitButton.querySelector('.delete-submit-spinner')?.classList.add('hidden');
+            } else {
+                alert("Fehler beim Löschen!");
+                submitButton.disabled = false;
+                submitButton.querySelector('.delete-submit-spinner')?.classList.add('hidden');
+            }
         }).catch(error => console.error("Error:", error));
     });
 </script>

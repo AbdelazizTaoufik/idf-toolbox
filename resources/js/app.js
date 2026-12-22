@@ -123,6 +123,13 @@ window.showBookLoanSuccess = function (message) {
     window.dispatchEvent(new CustomEvent('book-loan-success', { detail: { message } }));
 };
 
+// Shows the global <x-toast/> (mounted once in layout.blade.php) without a
+// page reload - see components/modals/delete-item.blade.php for the first
+// caller.
+window.showToast = function (message) {
+    window.dispatchEvent(new CustomEvent('toast:show', { detail: { message } }));
+};
+
 // Inserts a freshly server-rendered <x-book-loan-card> (see
 // BookLoanController::store's card_html) at the top of the list with a
 // fade-in, and hides the "keine Bücher ausgeliehen" placeholder. Alpine's
@@ -165,6 +172,51 @@ window.removeBookLoanCard = function (descendantEl) {
             empty.style.display = 'block';
         }
     }, 300);
+};
+
+// Collapses (height/margin/opacity) and removes a deleted submission's card -
+// see components/modals/delete-item.blade.php. Shows the "keine Beiträge
+// gefunden" placeholder again once the list is empty. Unlike
+// removeBookLoanCard's plain opacity fade, this also collapses layout space
+// so the cards below visibly slide up into the gap (issue #32), and checks
+// prefers-reduced-motion itself (each animation module in this app duplicates
+// that one-liner rather than sharing it - see hero-text-reveal.js).
+window.removeSubmissionCard = function (descendantEl) {
+    const card = descendantEl.closest('[data-submission-id]');
+    if (!card) return;
+
+    const list = card.closest('[data-submission-list]');
+    const finish = () => {
+        card.remove();
+        const empty = list?.querySelector('[data-submission-empty]');
+        if (empty && !list.querySelector('[data-submission-id]')) {
+            empty.style.display = 'block';
+        }
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finish();
+        return;
+    }
+
+    const { height, marginTop, marginBottom } = window.getComputedStyle(card);
+    card.style.height = height;
+    card.style.marginTop = marginTop;
+    card.style.marginBottom = marginBottom;
+    card.style.overflow = 'hidden';
+    // Force a reflow so the browser registers the explicit start values above
+    // before they're transitioned to 0 - otherwise it collapses the computed
+    // "auto" height instantly instead of animating from it.
+    void card.offsetHeight;
+
+    card.style.transition = 'height 300ms ease-out, margin 300ms ease-out, opacity 300ms ease-out';
+    card.style.height = '0px';
+    card.style.marginTop = '0px';
+    card.style.marginBottom = '0px';
+    card.style.opacity = '0';
+
+    card.addEventListener('transitionend', finish, { once: true });
+    setTimeout(finish, 350);
 };
 
 // Disables every submit button in a form once it is submitted, and shows a

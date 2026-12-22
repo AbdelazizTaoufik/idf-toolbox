@@ -1,4 +1,4 @@
-@props(['submission', 'lastViewed' => null])
+@props(['submission', 'lastViewed' => null, 'index' => 0])
 
 @php
     $isMarked = $submission->activeMarks->contains('user_id', auth()->id());
@@ -13,7 +13,11 @@
      <x-modals.delete-item>, whose fixed inset-0 overlays would otherwise be
      trapped inside this card's bounds instead of covering the viewport
      (see docs/design-system.md). --}}
-<div class="bg-white/80 dark:bg-white/10 rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-5">
+<div
+    data-submission-id="{{ $submission->id }}"
+    class="animate-fade-slide-in bg-white/80 dark:bg-white/10 rounded-3xl shadow-warm border border-stone-100 dark:border-white/20 p-5"
+    style="--stagger-delay: {{ min($index, 10) }}"
+>
     <h3 class="font-semibold text-stone-900 dark:text-white break-words">
         {{ $submission->title }}
     </h3>

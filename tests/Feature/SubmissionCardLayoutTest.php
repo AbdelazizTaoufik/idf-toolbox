@@ -66,6 +66,57 @@ class SubmissionCardLayoutTest extends TestCase
         return substr($html, $start, $end - $start);
     }
 
+    public function test_cards_carry_a_stable_submission_id_and_list_has_empty_placeholder(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        $submission = Submission::create(['title' => 'x', 'text' => 'x']);
+
+        $response = $this->actingAs($admin)->get('/admin/submissions');
+
+        $response->assertOk();
+        $response->assertSee('data-submission-list', false);
+        $response->assertSee('data-submission-id="' . $submission->id . '"', false);
+        $response->assertSee('data-submission-empty', false);
+    }
+
+    public function test_empty_placeholder_is_hidden_when_submissions_exist(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        Submission::create(['title' => 'x', 'text' => 'x']);
+
+        $html = $this->actingAs($admin)->get('/admin/submissions')->getContent();
+
+        $start = strpos($html, 'data-submission-empty');
+        $tagStart = strrpos(substr($html, 0, $start), '<div');
+        $tagEnd = strpos($html, '>', $start);
+        $this->assertStringContainsString('display: none', substr($html, $tagStart, $tagEnd - $tagStart));
+    }
+
+    public function test_empty_placeholder_is_visible_when_no_submissions_exist(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+
+        $html = $this->actingAs($admin)->get('/admin/submissions')->getContent();
+
+        $start = strpos($html, 'data-submission-empty');
+        $tagStart = strrpos(substr($html, 0, $start), '<div');
+        $tagEnd = strpos($html, '>', $start);
+        $this->assertStringContainsString('display: block', substr($html, $tagStart, $tagEnd - $tagStart));
+    }
+
+    public function test_old_session_flash_banner_is_removed(): void
+    {
+        $admin = $this->adminWithSubmissionsAccess();
+        Submission::create(['title' => 'x', 'text' => 'x']);
+
+        $html = $this->actingAs($admin)
+            ->withSession(['success' => 'Der Beitrag wurde erfolgreich gelöscht.'])
+            ->get('/admin/submissions')
+            ->getContent();
+
+        $this->assertStringNotContainsString('bg-green-100 dark:bg-green-900 text-green-700', $html);
+    }
+
     public function test_filter_pills_for_marked_and_mine_are_present(): void
     {
         $admin = $this->adminWithSubmissionsAccess();
