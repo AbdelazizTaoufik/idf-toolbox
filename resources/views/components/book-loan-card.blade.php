@@ -18,9 +18,9 @@
             this.errors = { return_photo: null };
             window.animateModalMorphOpen(this.$refs.trigger, this.$refs.panel);
         },
-        cancel() {
+        async cancel() {
             if (this.step === 2 && this.returnPhotoName) {
-                if (!confirm('Eingaben verwerfen?')) return;
+                if (!(await window.confirmDialog('Eingaben verwerfen?'))) return;
             }
             this.show = false;
             window.animateModalMorphClose(this.$refs.panel, this.$refs.trigger);
