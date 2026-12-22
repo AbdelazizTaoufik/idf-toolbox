@@ -1,7 +1,17 @@
+@php
+    // Persistent navigation between the main areas (issue #47) - mirrors the
+    // card links on the start page. Admin-Bereich uses a path check since it
+    // covers several route-name prefixes (admin.*, meeting-groups.*).
+    $mainNavLinks = [
+        ['route' => 'create.submission.view', 'label' => 'Kummerkasten'],
+        ['route' => 'schedule.index', 'label' => 'Wochenplan'],
+        ['route' => 'book-loans.index', 'label' => 'Bücher-Ausleihe'],
+    ];
+@endphp
 <nav x-data="{ mobileMenuOpen: false }" class="bg-white/90 dark:bg-night-950/90 backdrop-blur-xl shadow-warm dark:shadow-2xl sticky top-0 z-40 border-b border-stone-200 dark:border-white/10">
-    <div class="flex items-center justify-between mx-auto max-w-screen-xl px-4 md:px-6 py-3">
+    <div class="flex items-center justify-between mx-auto max-w-screen-xl px-4 md:px-6 py-3 gap-4">
         {{-- Logo --}}
-        <a href="/" class="flex items-center gap-3 rtl:space-x-reverse group">
+        <a href="/" class="flex items-center gap-3 rtl:space-x-reverse group shrink-0">
             <img src="{{ asset('images/idf-logo.png') }}"
                  class="h-10 md:h-12 rounded-md transition duration-300 ease-in-out group-hover:scale-105"
                  alt="Islamische Denkfabrik Logo" />
@@ -10,7 +20,25 @@
             </span>
         </a>
 
-        <div class="flex items-center space-x-4">
+        {{-- Hauptnavigation (ab md sichtbar) --}}
+        <div class="hidden md:flex items-center gap-1 text-sm font-medium">
+            @foreach($mainNavLinks as $link)
+                <a href="{{ route($link['route']) }}"
+                   class="px-3 py-2 rounded-full transition {{ request()->routeIs($link['route']) ? 'bg-red-500 text-black font-bold' : 'text-stone-700 dark:text-white/80 hover:bg-stone-900/5 dark:hover:bg-white/10' }}">
+                    {{ $link['label'] }}
+                </a>
+            @endforeach
+            @auth
+                @if(Auth::user()->is_admin)
+                    <a href="{{ route('admin.view') }}"
+                       class="px-3 py-2 rounded-full transition {{ request()->is('admin*') ? 'bg-red-500 text-black font-bold' : 'text-stone-700 dark:text-white/80 hover:bg-stone-900/5 dark:hover:bg-white/10' }}">
+                        Admin-Bereich
+                    </a>
+                @endif
+            @endauth
+        </div>
+
+        <div class="flex items-center space-x-4 ml-auto">
             {{-- Dark Mode Toggle --}}
             <button id="theme-toggle" type="button"
                     class="inline-flex items-center justify-center p-2 rounded-full text-stone-700 dark:text-white hover:bg-stone-900/5 dark:hover:bg-white/10 focus:outline-none transition"
@@ -96,6 +124,21 @@
          x-transition:leave-end="opacity-0 -translate-y-2"
          class="menu-fade md:hidden px-4 pb-4">
         <div class="flex flex-col space-y-3 bg-white/90 dark:bg-night-950/90 backdrop-blur-xl border border-stone-200 dark:border-white/10 rounded-[28px] p-4 text-stone-900 dark:text-white">
+            @foreach($mainNavLinks as $link)
+                <a href="{{ route($link['route']) }}"
+                   class="w-full text-center px-4 py-2 rounded-full transition font-semibold {{ request()->routeIs($link['route']) ? 'bg-red-500 text-black' : 'bg-stone-900/5 hover:bg-stone-900/10 dark:bg-white/10 dark:hover:bg-white/20' }}">
+                    {{ $link['label'] }}
+                </a>
+            @endforeach
+            @auth
+                @if(Auth::user()->is_admin)
+                    <a href="{{ route('admin.view') }}"
+                       class="w-full text-center px-4 py-2 rounded-full transition font-semibold {{ request()->is('admin*') ? 'bg-red-500 text-black' : 'bg-stone-900/5 hover:bg-stone-900/10 dark:bg-white/10 dark:hover:bg-white/20' }}">
+                        Admin-Bereich
+                    </a>
+                @endif
+            @endauth
+
             @guest
                 <a href="{{ route('login') }}"
                    class="w-full text-center px-4 py-2 bg-stone-900/5 hover:bg-stone-900/10 dark:bg-white/10 dark:hover:bg-white/20 rounded-full transition font-semibold">
