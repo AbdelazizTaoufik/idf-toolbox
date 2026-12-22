@@ -97,16 +97,30 @@
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </span>
                 </a>
-                @else
-                <div title="Bitte zuerst registrieren und die E-Mail-Adresse bestätigen."
+                @elseif(Auth::check())
+                <div title="Bitte zuerst die E-Mail-Adresse bestätigen."
                      class="animate-liquid-in relative bg-stone-100/60 dark:bg-white/5 rounded-[32px] p-5 sm:p-7 border border-dashed border-stone-200 dark:border-white/10 cursor-not-allowed select-none"
                      style="--stagger-delay: 5;">
                     <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-stone-200/60 dark:bg-white/5 flex items-center justify-center text-stone-400 dark:text-white/20">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
                     </div>
                     <h3 class="mt-3 sm:mt-5 text-base sm:text-lg font-bold text-stone-400 dark:text-white/30">Bücher-Ausleihe</h3>
-                    <p class="mt-1 text-sm text-stone-400 dark:text-white/20">Registrierung & E-Mail-Bestätigung nötig.</p>
+                    <p class="mt-1 text-sm text-stone-400 dark:text-white/20">E-Mail-Bestätigung nötig.</p>
                 </div>
+                @else
+                <a href="{{ route('book-loans.index') }}"
+                   class="animate-liquid-in animate-float group relative bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] p-5 sm:p-7 shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 hover:shadow-warm-lg dark:hover:bg-white/15 hover:-translate-y-1 active:scale-[0.98] transition duration-300"
+                   style="--stagger-delay: 5; --float-delay: 1.2;">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-red-50 dark:bg-red-500/20 flex items-center justify-center text-red-500 dark:text-red-400">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                    </div>
+                    <h3 class="mt-3 sm:mt-5 text-base sm:text-lg font-bold text-stone-900 dark:text-white">Bücher-Ausleihe</h3>
+                    <p class="mt-1 text-sm text-stone-500 dark:text-white/50">Bücher ausleihen und zurückgeben.</p>
+                    <span class="mt-5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-500 text-black text-xs font-bold">
+                        Öffnen
+                        <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </span>
+                </a>
                 @endif
 
                 {{-- Admin-Bereich --}}

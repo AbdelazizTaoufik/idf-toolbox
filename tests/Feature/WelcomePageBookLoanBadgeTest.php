@@ -65,4 +65,28 @@ class WelcomePageBookLoanBadgeTest extends TestCase
     {
         $this->get('/')->assertOk();
     }
+
+    public function test_guests_see_a_clickable_book_loans_tile_instead_of_a_disabled_one()
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee(route('book-loans.index'), false);
+        $response->assertDontSee('cursor-not-allowed');
+    }
+
+    public function test_guests_are_redirected_to_login_when_opening_book_loans()
+    {
+        $this->get(route('book-loans.index'))->assertRedirect(route('login'));
+    }
+
+    public function test_unverified_users_still_see_the_disabled_tile()
+    {
+        $user = User::factory()->create(['email_verified_at' => null]);
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertOk();
+        $response->assertSee('cursor-not-allowed', false);
+    }
 }
