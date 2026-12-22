@@ -46,7 +46,11 @@
         <div class="pointer-events-none absolute right-10 bottom-0 w-64 h-64 bg-red-300/40 dark:bg-red-800/20 rounded-full blur-3xl"></div>
 
         <div class="relative max-w-5xl mx-auto px-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {{-- lg:grid-cols-3 leaves an orphaned last card whenever a 4th
+                 (role-dependent) card is visible - size the grid to the
+                 actual card count instead of a fixed 3 columns. --}}
+            @php $lgGridCols = Auth::check() && Auth::user()->is_admin ? 'lg:grid-cols-4' : 'lg:grid-cols-3'; @endphp
+            <div class="grid grid-cols-1 sm:grid-cols-2 {{ $lgGridCols }} gap-4 sm:gap-6">
                 {{-- Kummerkasten --}}
                 <a href="{{ route('create.submission.view') }}"
                    class="animate-liquid-in animate-float group relative bg-white dark:bg-white/10 backdrop-blur-2xl rounded-[32px] p-5 sm:p-7 shadow-warm dark:shadow-2xl border border-stone-100 dark:border-white/20 hover:shadow-warm-lg dark:hover:bg-white/15 hover:-translate-y-1 active:scale-[0.98] transition duration-300"
