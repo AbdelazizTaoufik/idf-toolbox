@@ -51,12 +51,12 @@
                             data = await response.json().catch(() => ({}));
                         } catch (e) {
                             this.submitting = false;
-                            showFlash('Verbindungsfehler. Bitte erneut versuchen.', true);
+                            showFlash('Verbindungsfehler. Bitte erneut versuchen.');
                             return;
                         }
                         if (response.ok) {
                             addGroupRow(data.meetingGroup);
-                            showFlash(data.message);
+                            window.showToast(data.message);
                             form.reset();
                             this.name = '';
                             this.cancel();
@@ -67,7 +67,7 @@
                             else if (this.errors.weekday || this.errors.time) this.step = 3;
                             else this.step = 1;
                         } else {
-                            showFlash('Ein Fehler ist aufgetreten.', true);
+                            showFlash('Ein Fehler ist aufgetreten.');
                         }
                         this.submitting = false;
                     },
@@ -141,7 +141,7 @@
                             @csrf
 
                             <div class="p-5 sm:p-6 pb-5 sm:pb-6 text-center">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-5">Neue Sitzungsgruppe</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-400 mb-5">Neue Sitzungsgruppe</p>
 
                                 <!-- Fortschritt: 3 schlichte Punkte statt nummerierter Kreise - passt zum zurückhaltenden Konversations-Stil -->
                                 <div class="flex items-center justify-center gap-2 mb-8">
@@ -193,7 +193,7 @@
                                     class="col-start-1 row-start-1"
                                 >
                                     <p class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white mb-1 leading-snug">Noch eine Beschreibung?</p>
-                                    <p class="text-sm text-stone-400 dark:text-stone-500 mb-6">Optional.</p>
+                                    <p class="text-sm text-stone-400 dark:text-stone-400 mb-6">Optional.</p>
                                     <textarea
                                         name="description"
                                         id="description"
@@ -231,7 +231,7 @@
                                     <div class="grid grid-cols-2 gap-3 text-left">
                                         <div>
                                             <label for="weekday" class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">
-                                                Wochentag <span class="text-stone-400 dark:text-stone-500">(optional)</span>
+                                                Wochentag <span class="text-stone-400 dark:text-stone-400">(optional)</span>
                                             </label>
                                             <select
                                                 name="weekday"
@@ -248,7 +248,7 @@
 
                                         <div>
                                             <label for="time" class="block text-xs font-medium text-stone-500 dark:text-stone-400 mb-1">
-                                                Uhrzeit <span class="text-stone-400 dark:text-stone-500">(optional)</span>
+                                                Uhrzeit <span class="text-stone-400 dark:text-stone-400">(optional)</span>
                                             </label>
                                             <input
                                                 type="text"
@@ -311,9 +311,13 @@
 
             <!-- Tabelle mit existierenden Gruppen -->
             <div class="lg:col-span-2">
-                <div id="flashMessage" class="{{ session('success') ? '' : 'hidden' }} mb-6 p-4 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-100 rounded-2xl flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                    <span id="flashMessageText">{{ session('success') }}</span>
+                @if(session('success'))
+                    <div x-data x-init="window.showToast(@js(session('success')))"></div>
+                @endif
+
+                <div id="flashMessage" class="hidden mb-6 p-4 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-100 rounded-2xl flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                    <span id="flashMessageText"></span>
                 </div>
 
                 {{--
@@ -343,7 +347,7 @@
                                     {{ $group->weekday ? $weekdays[$group->weekday] . ($group->time ? ', ' . $group->time->format('H:i') . ' Uhr' : '') : 'Kein Wochentag festgelegt' }}
                                 </p>
                             </div>
-                            <svg class="w-5 h-5 text-stone-400 dark:text-stone-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                            <svg class="w-5 h-5 text-stone-400 dark:text-stone-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </button>
                     @empty
                     @endforelse
@@ -361,7 +365,7 @@
                             <p class="font-medium text-stone-900 dark:text-white truncate" data-field="mobile-name"></p>
                             <p class="text-sm text-stone-500 dark:text-stone-400" data-field="mobile-schedule"></p>
                         </div>
-                        <svg class="w-5 h-5 text-stone-400 dark:text-stone-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                        <svg class="w-5 h-5 text-stone-400 dark:text-stone-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                     </button>
                 </template>
 
@@ -701,13 +705,10 @@
             toggleEmptyStates();
         }
 
-        function showFlash(message, isError = false) {
+        function showFlash(message) {
             const el = document.getElementById('flashMessage');
             document.getElementById('flashMessageText').textContent = message;
-            el.classList.remove('hidden', 'bg-green-100', 'dark:bg-green-900', 'text-green-700', 'dark:text-green-100', 'bg-red-100', 'dark:bg-red-900', 'text-red-700', 'dark:text-red-100');
-            el.classList.add(...(isError
-                ? ['bg-red-100', 'dark:bg-red-900', 'text-red-700', 'dark:text-red-100']
-                : ['bg-green-100', 'dark:bg-green-900', 'text-green-700', 'dark:text-green-100']));
+            el.classList.remove('hidden');
             clearTimeout(flashTimeout);
             flashTimeout = setTimeout(() => el.classList.add('hidden'), 4000);
         }
@@ -761,13 +762,13 @@
                 const data = await response.json().catch(() => ({}));
                 if (response.ok) {
                     removeGroupRow(id);
-                    showFlash(data.message);
+                    window.showToast(data.message);
                     if (closeModal) closeEditModal();
                 } else {
-                    showFlash('Löschen fehlgeschlagen.', true);
+                    showFlash('Löschen fehlgeschlagen.');
                 }
             } catch (e) {
-                showFlash('Verbindungsfehler. Bitte erneut versuchen.', true);
+                showFlash('Verbindungsfehler. Bitte erneut versuchen.');
             } finally {
                 if (triggerEl) triggerEl.disabled = false;
             }
@@ -788,15 +789,15 @@
                 const data = await response.json().catch(() => ({}));
                 if (response.ok) {
                     updateGroupRow(data.meetingGroup);
-                    showFlash(data.message);
+                    window.showToast(data.message);
                     closeEditModal();
                 } else if (response.status === 422) {
                     applyEditErrors(data.errors || {});
                 } else {
-                    showFlash('Speichern fehlgeschlagen.', true);
+                    showFlash('Speichern fehlgeschlagen.');
                 }
             } catch (e) {
-                showFlash('Verbindungsfehler. Bitte erneut versuchen.', true);
+                showFlash('Verbindungsfehler. Bitte erneut versuchen.');
             } finally {
                 saveBtn.disabled = false;
             }
