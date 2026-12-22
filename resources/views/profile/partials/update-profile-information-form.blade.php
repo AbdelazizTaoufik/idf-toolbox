@@ -145,10 +145,9 @@
                                         class="px-4 py-2 rounded-full text-sm font-medium text-stone-200 hover:bg-white/10 transition">
                                     Abbrechen
                                 </button>
-                                <button type="button" x-on:click="confirmCrop()"
-                                        class="px-4 py-2 rounded-full text-sm font-medium bg-brand-600 hover:bg-brand-500 text-white transition">
+                                <x-primary-button type="button" x-on:click="confirmCrop()">
                                     Übernehmen
-                                </button>
+                                </x-primary-button>
                             </div>
                         </div>
                     </div>

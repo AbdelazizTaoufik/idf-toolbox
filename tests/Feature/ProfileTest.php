@@ -111,4 +111,17 @@ class ProfileTest extends TestCase
         $this->assertStringContainsString('x-on:click="confirmCrop()"', $html);
         $this->assertStringContainsString('x-on:click="cancelCrop()"', $html);
     }
+
+    public function test_crop_dialog_confirm_button_follows_the_green_primary_action_convention(): void
+    {
+        // Issue #37: "Übernehmen" is a confirming, non-destructive action and
+        // must use the shared green primary-button styling, not the red
+        // brand color reserved for danger/destructive actions.
+        $user = User::factory()->create();
+
+        $html = $this->actingAs($user)->get('/profile')->assertOk()->getContent();
+
+        $this->assertStringContainsString('bg-green-600', $html);
+        $this->assertStringNotContainsString('bg-brand-600 hover:bg-brand-500', $html);
+    }
 }
