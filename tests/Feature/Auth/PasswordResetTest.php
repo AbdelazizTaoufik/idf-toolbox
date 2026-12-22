@@ -77,6 +77,37 @@ class PasswordResetTest extends TestCase
         });
     }
 
+    public function test_reset_password_page_shows_a_hint_for_an_invalid_token(): void
+    {
+        // Issue #57: an invalid/expired token used to render the full form
+        // with no upfront hint - the user only found out after filling it
+        // out completely and submitting.
+        $user = User::factory()->create();
+
+        $response = $this->get('/reset-password/not-a-real-token?email='.urlencode($user->email));
+
+        $response->assertOk();
+        $response->assertSee('Dieser Link zum Zurücksetzen des Passworts ist ungültig.');
+    }
+
+    public function test_reset_password_page_shows_no_hint_for_a_valid_token(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        $this->post('/forgot-password', ['email' => $user->email]);
+
+        Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user) {
+            $response = $this->get('/reset-password/'.$notification->token.'?email='.urlencode($user->email));
+
+            $response->assertOk();
+            $response->assertDontSee('Dieser Link zum Zurücksetzen des Passworts ist ungültig.');
+
+            return true;
+        });
+    }
+
     public function test_password_can_be_reset_with_valid_token(): void
     {
         Notification::fake();

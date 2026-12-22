@@ -16,6 +16,14 @@
                     </h2>
                 </div>
 
+                @unless($tokenIsValid)
+                    <div class="bg-brand-50 dark:bg-wine-900/30 border border-brand-100 dark:border-wine-800 rounded-2xl p-4">
+                        <p class="text-sm text-stone-700 dark:text-stone-300">
+                            {{ __('passwords.token') }} Bitte fordern Sie <a href="{{ route('password.request') }}" class="font-semibold underline">einen neuen Link</a> an.
+                        </p>
+                    </div>
+                @endunless
+
                 <form method="POST" action="{{ route('password.store') }}" class="space-y-5">
                     @csrf
 

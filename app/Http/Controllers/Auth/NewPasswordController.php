@@ -19,7 +19,18 @@ class NewPasswordController extends Controller
      */
     public function create(Request $request): View
     {
-        return view('auth.reset-password', ['request' => $request]);
+        // Lightweight, non-authoritative check (issue #57) - an invalid or
+        // expired token still only ever fails for real on submit via
+        // Password::reset() below. This just lets the GET request show an
+        // upfront hint instead of silently rendering a form that was always
+        // going to fail, so users don't fill it out for nothing.
+        $tokenIsValid = true;
+        if ($request->email) {
+            $user = \App\Models\User::where('email', $request->email)->first();
+            $tokenIsValid = $user && Password::tokenExists($user, $request->route('token'));
+        }
+
+        return view('auth.reset-password', ['request' => $request, 'tokenIsValid' => $tokenIsValid]);
     }
 
     /**
