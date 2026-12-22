@@ -8,6 +8,8 @@
             </a>
         </div>
 
+        <x-admin-tabs />
+
         <form method="GET" action="{{ route('admin.submission.view') }}" class="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl shadow-warm border border-stone-100 dark:border-white/20 p-4 sm:p-6 mb-6 sm:mb-8">
             <input type="hidden" name="marked" value="{{ request('marked') }}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">

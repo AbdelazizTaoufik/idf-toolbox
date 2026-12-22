@@ -9,6 +9,8 @@
             </a>
         </div>
 
+        <x-admin-tabs />
+
         <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white mb-6">Benutzerverwaltung</h1>
 
         <!-- Filter & Suche -->
