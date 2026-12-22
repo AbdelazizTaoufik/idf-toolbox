@@ -32,17 +32,24 @@ function wrapInMask(text) {
 // keeping the given hard line breaks (the headline is 3 short fixed words,
 // not reflowing text, so forced breaks - not responsive wrapping - are the
 // right call here, same as the plain <br> tags this replaces).
+// The per-character spans are wrapped in a single aria-hidden container
+// (standard split-text a11y pattern, issue #50) - `el` itself keeps an
+// aria-label with the real text, set by the caller, so screen readers never
+// see the text as a sequence of individual characters.
 function splitCharsPreservingLines(el, lines) {
-    el.textContent = '';
+    const wrapper = document.createElement('span');
+    wrapper.setAttribute('aria-hidden', 'true');
     const spans = [];
     lines.forEach((line, lineIndex) => {
         [...line].forEach((char) => {
             const { mask, inner } = wrapInMask(char === ' ' ? ' ' : char);
-            el.appendChild(mask);
+            wrapper.appendChild(mask);
             spans.push(inner);
         });
-        if (lineIndex < lines.length - 1) el.appendChild(document.createElement('br'));
+        if (lineIndex < lines.length - 1) wrapper.appendChild(document.createElement('br'));
     });
+    el.textContent = '';
+    el.appendChild(wrapper);
     return spans;
 }
 
@@ -50,16 +57,21 @@ function splitCharsPreservingLines(el, lines) {
 // between the masked words so the browser's normal line-wrapping still
 // works at any viewport width - this sentence genuinely reflows, unlike
 // the headline's 3 fixed lines.
+// Same aria-hidden-wrapper pattern as splitCharsPreservingLines() above
+// (issue #50) - `el` itself keeps an aria-label with the real text.
 function splitWords(el) {
     const words = el.textContent.trim().split(/\s+/);
-    el.textContent = '';
+    const wrapper = document.createElement('span');
+    wrapper.setAttribute('aria-hidden', 'true');
     const spans = [];
     words.forEach((word, i) => {
         const { mask, inner } = wrapInMask(word);
-        el.appendChild(mask);
+        wrapper.appendChild(mask);
         spans.push(inner);
-        if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        if (i < words.length - 1) wrapper.appendChild(document.createTextNode(' '));
     });
+    el.textContent = '';
+    el.appendChild(wrapper);
     return spans;
 }
 
@@ -73,6 +85,12 @@ export function initHeroTextReveal() {
     if (prefersReducedMotion()) return;
 
     const lines = JSON.parse(heading.dataset.revealLines);
+
+    // Set before the destructive split below, so screen readers always get
+    // the real text instead of the per-character/per-word spans (issue #50).
+    heading.setAttribute('aria-label', lines.join(' '));
+    subtitle.setAttribute('aria-label', subtitle.textContent.trim());
+
     const headingSpans = splitCharsPreservingLines(heading, lines);
     const subtitleSpans = splitWords(subtitle);
 
