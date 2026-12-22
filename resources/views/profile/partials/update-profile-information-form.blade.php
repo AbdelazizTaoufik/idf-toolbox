@@ -73,7 +73,7 @@
                         :aria-label="currentImage() ? 'Profilbild vergrößern' : false"
                         class="h-28 w-28 shrink-0 rounded-full overflow-hidden block focus:outline-none">
                     <img x-show="preview" :src="preview" class="h-28 w-28 rounded-full object-cover">
-                    <img x-show="!preview && selectedPreset" :src="presetUrl(selectedPreset)" class="h-28 w-28 rounded-full object-cover">
+                    <img x-show="!preview && selectedPreset" :src="selectedPreset ? presetUrl(selectedPreset) : null" class="h-28 w-28 rounded-full object-cover">
                     <div x-show="!preview && !selectedPreset">
                         <x-avatar :user="$user" size="xl" />
                     </div>

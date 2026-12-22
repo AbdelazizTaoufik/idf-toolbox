@@ -112,6 +112,20 @@ class ProfileTest extends TestCase
         $this->assertStringContainsString('x-on:click="cancelCrop()"', $html);
     }
 
+    public function test_preset_avatar_image_src_binding_avoids_preset_null_requests(): void
+    {
+        // Issue #51: the hidden preset <img>'s :src was always bound to
+        // presetUrl(selectedPreset), which builds "preset-null.svg" (and
+        // 404s) whenever selectedPreset is null - the default for every
+        // user without a chosen preset - on every single page load (the
+        // navbar renders this form's modal globally).
+        $user = User::factory()->create();
+
+        $html = $this->actingAs($user)->get('/profile')->assertOk()->getContent();
+
+        $this->assertStringContainsString(':src="selectedPreset ? presetUrl(selectedPreset) : null"', $html);
+    }
+
     public function test_profile_modal_logout_button_is_labeled_in_german(): void
     {
         // Issue #45: the only way to log out was labeled "Logout", an
